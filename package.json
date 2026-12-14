@@ -15,7 +15,9 @@
     "lib",
     "template",
     "skill.md",
-    "llms.txt"
+    "llms.txt",
+    "skills",
+    ".well-known"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",

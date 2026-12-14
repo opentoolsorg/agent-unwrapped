@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "name": "agent-unwrapped",
+      "description": "Create a local-first Wrapped story for Claude Code, Codex, OpenCode, and other AI coding agents.",
+      "entrypoint": "skills/agent-unwrapped/SKILL.md",
+      "command": "npx --yes agent-unwrapped --yes",
+      "privacy": "local-first; no raw prompts, transcripts, code, repository contents, or logs uploaded"
+    }
+  ]
+}

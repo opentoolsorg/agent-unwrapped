@@ -16,6 +16,7 @@ test('normalizes unified ccusage rows into the canonical story model', () => {
   assert.equal(story.agents[0].tokens, 2300);
   assert.equal(story.agents[1].id, 'codex');
   assert.equal(story.models.length, 2);
+  assert.equal(story.models.find((m) => m.name === 'claude-sonnet-4-20250514').tokens, 2300);
   assert.equal(story.highlights.topAgent.id, 'claude');
   assert.equal(story.highlights.cacheShare, 0.3333);
   assert.equal(story.range.days, 1);
