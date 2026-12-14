@@ -29,4 +29,5 @@ test('render includes player controls and share canvas', () => {
   assert.ok(html.includes('prefers-reduced-motion'));
   assert.ok(html.includes('compact(s.totals.tokens)'));
   assert.ok(html.includes('measureText(next).width'));
+  assert.ok(html.includes("btn.textContent='copied!'"));
 });
