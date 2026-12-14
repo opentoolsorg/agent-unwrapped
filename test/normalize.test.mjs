@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { normalizeCcusage } from '../lib/normalize.mjs';
 import { ccusageArgs } from '../lib/ccusage.mjs';
+import { startOfDayForDays } from '../lib/dates.mjs';
 
 const fixture = JSON.parse(readFileSync(new URL('../fixtures/ccusage-report.json', import.meta.url)));
 
@@ -35,4 +36,12 @@ test('builds privacy-preserving offline ccusage arguments', () => {
   assert.ok(args.includes('--by-agent'));
   assert.ok(args.includes('--offline'));
   assert.equal(args[args.indexOf('--since') + 1], '2026-04-02');
+});
+
+test('day windows stay at local midnight across daylight-saving changes', () => {
+  const now = new Date('2026-03-10T12:00:00');
+  const start = startOfDayForDays(7, now);
+  assert.equal(start.getHours(), 0);
+  assert.equal(start.getMinutes(), 0);
+  assert.equal(start.getDate(), 4);
 });
