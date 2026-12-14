@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { main, parseArgs } from '../lib/cli.mjs';
@@ -51,4 +51,5 @@ test('html mode writes the rendered story', async () => {
   assert.equal(result.exitCode, 0);
   assert.equal(result.out, out);
   assert.match(result.stdout, /story:/);
+  assert.equal(statSync(out).mode & 0o777, 0o600);
 });

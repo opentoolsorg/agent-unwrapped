@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, existsSync, writeFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { captionFor, cardSvg, exportStory } from '../lib/export.mjs';
@@ -24,6 +24,8 @@ test('export writes core artifacts even without a browser', async () => {
   assert.ok(existsSync(join(dir, 'out', 'story.html')));
   assert.ok(existsSync(join(dir, 'out', 'post.txt')));
   assert.ok(existsSync(join(dir, 'out', 'card.svg')));
+  assert.equal(statSync(join(dir, 'out', 'story.html')).mode & 0o777, 0o600);
+  assert.equal(statSync(join(dir, 'out')).mode & 0o777, 0o700);
 });
 
 test('export uses injected screenshot implementation when browser exists', async () => {
