@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { main, parseArgs } from '../lib/cli.mjs';
+import { buildStory, main, parseArgs } from '../lib/cli.mjs';
 import { demoStory } from '../lib/demo.mjs';
 import { terminalSummary } from '../lib/terminal.mjs';
 
@@ -52,4 +52,16 @@ test('html mode writes the rendered story', async () => {
   assert.equal(result.out, out);
   assert.match(result.stdout, /story:/);
   assert.equal(statSync(out).mode & 0o777, 0o600);
+});
+
+test('custom Claude dirs are passed to both ccusage and extras collection', async () => {
+  let collectOptions;
+  let extrasOptions;
+  await buildStory({ dirs: ['/tmp/claude-a', '/tmp/claude-b'], days: 30 }, {
+    collectCcusage: async (options) => { collectOptions = options; return {}; },
+    normalizeCcusage: () => ({ totals: {}, agents: [], models: [], daily: [], monthly: [], highlights: {} }),
+    readClaudeExtras: async (options) => { extrasOptions = options; return null; },
+  });
+  assert.equal(collectOptions.env.CLAUDE_CONFIG_DIR, '/tmp/claude-a,/tmp/claude-b');
+  assert.deepEqual(extrasOptions.roots, ['/tmp/claude-a', '/tmp/claude-b']);
 });
