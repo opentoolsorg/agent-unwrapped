@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, existsSync, writeFileSync, statSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, chmodSync, readFileSync, existsSync, writeFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { captionFor, cardSvg, exportStory } from '../lib/export.mjs';
@@ -41,4 +41,13 @@ test('export uses injected screenshot implementation when browser exists', async
   assert.equal(result.slides.length, 2);
   assert.equal(calls.length, 3);
   assert.match(readFileSync(join(dir, 'out', 'post.txt'), 'utf8'), /agent-unwrapped/);
+});
+
+test('export does not chmod a preexisting shared export directory', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'agent-unwrapped-export-existing-'));
+  const dir = join(root, 'shared');
+  mkdirSync(dir, { mode: 0o755 });
+  chmodSync(dir, 0o755);
+  await exportStory(demoStory({ now: 1800000000000 }), '<html></html>', dir, { browser: null });
+  assert.equal(statSync(dir).mode & 0o777, 0o755);
 });
