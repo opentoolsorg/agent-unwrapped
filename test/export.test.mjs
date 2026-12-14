@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { captionFor, cardSvg, exportStory } from '../lib/export.mjs';
+import { demoStory } from '../lib/demo.mjs';
+
+test('caption and card SVG escape user-influenced text', () => {
+  const story = demoStory({ now: 1800000000000 });
+  story.highlights.topAgent.id = '<script>alert(1)</script>';
+  assert.match(captionFor(story), /tokens across/);
+  const svg = cardSvg(story);
+  assert.ok(!svg.includes('<script>alert'));
+  assert.ok(svg.includes('&lt;script&gt;'));
+});
+
+test('export writes core artifacts even without a browser', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'agent-unwrapped-export-'));
+  const story = demoStory({ now: 1800000000000 });
+  const result = await exportStory(story, '<html>story</html>', join(dir, 'out'), { browser: null });
+  assert.equal(result.browser, false);
+  assert.match(result.warning, /Chrome/);
+  assert.ok(existsSync(join(dir, 'out', 'story.html')));
+  assert.ok(existsSync(join(dir, 'out', 'post.txt')));
+  assert.ok(existsSync(join(dir, 'out', 'card.svg')));
+});
+
+test('export uses injected screenshot implementation when browser exists', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'agent-unwrapped-export-'));
+  const story = demoStory({ now: 1800000000000 });
+  const calls = [];
+  const result = await exportStory(story, '<html>story</html>', join(dir, 'out'), {
+    browser: '/bin/true',
+    slideCount: 2,
+    screenshotFile: async (browser, url, output) => { calls.push({ browser, url, output }); writeFileSync(output, 'png'); },
+  });
+  assert.equal(result.browser, true);
+  assert.equal(result.slides.length, 2);
+  assert.equal(calls.length, 3);
+  assert.match(readFileSync(join(dir, 'out', 'post.txt'), 'utf8'), /agent-unwrapped/);
+});
