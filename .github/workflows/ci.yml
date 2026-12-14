@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, devin/base-scaffold, devin/integration]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: CLI smoke test
+        run: node bin/agent-unwrapped.mjs --demo --json --no-open > /tmp/agent-unwrapped-smoke.json && node -e "const x=require('/tmp/agent-unwrapped-smoke.json'); if(!x.totals) process.exit(1)"
