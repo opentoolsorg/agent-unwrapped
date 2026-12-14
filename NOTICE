@@ -1,0 +1,11 @@
+agent-unwrapped
+
+This project uses ccusage as a dependency for multi-agent local usage collection.
+ccusage is MIT licensed: https://github.com/ccusage/ccusage
+
+Some Claude Code log-analysis ideas and algorithms may be adapted from
+claude-unwrapped, MIT licensed: https://github.com/himanshuSri24/claude-unwrapped
+Copyright (c) devwithcoffee / claude-unwrapped contributors
+
+This project is not affiliated with or endorsed by Anthropic, OpenAI, ccusage,
+or claude-unwrapped.

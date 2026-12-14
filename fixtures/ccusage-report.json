@@ -1,0 +1,60 @@
+{
+  "daily": [
+    {
+      "agent": "all",
+      "agents": [
+        {
+          "agent": "claude",
+          "cacheCreationTokens": 100,
+          "cacheReadTokens": 900,
+          "inputTokens": 1000,
+          "modelBreakdowns": [
+            {"modelName": "claude-sonnet-4-20250514", "inputTokens": 1000, "outputTokens": 300, "cacheCreationTokens": 100, "cacheReadTokens": 900, "cost": 0.2}
+          ],
+          "modelsUsed": ["claude-sonnet-4-20250514"],
+          "outputTokens": 300,
+          "totalCost": 0.2,
+          "totalTokens": 2300
+        },
+        {
+          "agent": "codex",
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "inputTokens": 500,
+          "modelBreakdowns": [
+            {"modelName": "gpt-5-codex", "inputTokens": 500, "outputTokens": 200, "cacheCreationTokens": 0, "cacheReadTokens": 0, "cost": 0.1}
+          ],
+          "modelsUsed": ["gpt-5-codex"],
+          "outputTokens": 200,
+          "totalCost": 0.1,
+          "totalTokens": 700
+        }
+      ],
+      "cacheCreationTokens": 100,
+      "cacheReadTokens": 900,
+      "inputTokens": 1500,
+      "metadata": {"agents": ["claude", "codex"]},
+      "modelBreakdowns": [],
+      "modelsUsed": ["claude-sonnet-4-20250514", "gpt-5-codex"],
+      "outputTokens": 500,
+      "period": "2026-04-21",
+      "totalCost": 0.3,
+      "totalTokens": 3000
+    }
+  ],
+  "monthly": [
+    {"agent": "all", "period": "2026-04", "totalCost": 0.3, "totalTokens": 3000}
+  ],
+  "session": [
+    {"agent": "claude", "period": "session-a", "totalCost": 0.2, "totalTokens": 2300, "inputTokens": 1000, "outputTokens": 300, "cacheCreationTokens": 100, "cacheReadTokens": 900, "modelBreakdowns": [{"modelName": "claude-sonnet-4-20250514", "inputTokens": 1000, "outputTokens": 300, "cacheCreationTokens": 100, "cacheReadTokens": 900, "cost": 0.2}]},
+    {"agent": "codex", "period": "session-b", "totalCost": 0.1, "totalTokens": 700, "inputTokens": 500, "outputTokens": 200, "cacheCreationTokens": 0, "cacheReadTokens": 0, "modelBreakdowns": [{"modelName": "gpt-5-codex", "inputTokens": 500, "outputTokens": 200, "cacheCreationTokens": 0, "cacheReadTokens": 0, "cost": 0.1}]}
+  ],
+  "totals": {
+    "cacheCreationTokens": 100,
+    "cacheReadTokens": 900,
+    "inputTokens": 1500,
+    "outputTokens": 500,
+    "totalCost": 0.3,
+    "totalTokens": 3000
+  }
+}
