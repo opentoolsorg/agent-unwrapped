@@ -51,3 +51,12 @@ test('export does not chmod a preexisting shared export directory', async () => 
   await exportStory(demoStory({ now: 1800000000000 }), '<html></html>', dir, { browser: null });
   assert.equal(statSync(dir).mode & 0o777, 0o755);
 });
+
+test('export clears numbered slides left by an older longer story', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'agent-unwrapped-export-stale-'));
+  const dir = join(root, 'out');
+  mkdirSync(join(dir, 'slides'), { recursive: true });
+  writeFileSync(join(dir, 'slides', '99.png'), 'old');
+  await exportStory(demoStory({ now: 1800000000000 }), '<html></html>', dir, { browser: null });
+  assert.equal(existsSync(join(dir, 'slides', '99.png')), false);
+});
