@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, statSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildStory, main, parseArgs } from '../lib/cli.mjs';
@@ -64,4 +64,27 @@ test('custom Claude dirs are passed to both ccusage and extras collection', asyn
   });
   assert.equal(collectOptions.env.CLAUDE_CONFIG_DIR, '/tmp/claude-a,/tmp/claude-b');
   assert.deepEqual(extrasOptions.roots, ['/tmp/claude-a', '/tmp/claude-b']);
+});
+
+test('CLI reads fixture Claude logs through the real ccusage dependency', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'agent-unwrapped-real-logs-'));
+  mkdirSync(join(dir, 'projects', 'fixture'), { recursive: true });
+  const day = (offset, hour) => {
+    const d = new Date(Date.now() - offset * 24 * 60 * 60 * 1000);
+    d.setUTCHours(hour, 0, 0, 0);
+    return d.toISOString();
+  };
+  const rows = (session, message, request, input, output, at) => ([
+    { uuid: `${session}-user`, type: 'user', timestamp: at, sessionId: session, message: { content: 'please fix this bug' } },
+    { uuid: `${session}-assistant`, type: 'assistant', timestamp: at, sessionId: session, requestId: request, message: { id: message, model: 'claude-sonnet-4-20250514', content: [], usage: { input_tokens: input, output_tokens: output } } },
+  ]);
+  writeFileSync(join(dir, 'projects', 'fixture', 'session-a.jsonl'), rows('session-a', 'msg-a', 'req-a', 1000, 500, day(2, 10)).map(JSON.stringify).join('\n'));
+  writeFileSync(join(dir, 'projects', 'fixture', 'session-b.jsonl'), rows('session-b', 'msg-b', 'req-b', 2000, 1000, day(1, 11)).map(JSON.stringify).join('\n'));
+  const result = await main(['--dir', dir, '--yes', '--json', '--no-open'], {});
+  assert.equal(result.exitCode, 0);
+  const parsed = JSON.parse(result.stdout);
+  assert.equal(parsed.totals.tokens, 4500);
+  assert.equal(parsed.totals.sessions, 2);
+  assert.equal(parsed.totals.activeDays, 2);
+  assert.equal(parsed.claudeExtras.sessions, 2);
 });
