@@ -27,4 +27,6 @@ test('render includes player controls and share canvas', () => {
   assert.ok(html.includes('save image'));
   assert.ok(html.includes('copy caption'));
   assert.ok(html.includes('prefers-reduced-motion'));
+  assert.ok(html.includes('compact(s.totals.tokens)'));
+  assert.ok(html.includes('measureText(next).width'));
 });
