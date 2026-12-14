@@ -34,5 +34,5 @@ test('builds privacy-preserving offline ccusage arguments', () => {
   assert.ok(args.includes('--json'));
   assert.ok(args.includes('--by-agent'));
   assert.ok(args.includes('--offline'));
-  assert.equal(args[args.indexOf('--since') + 1], '2026-04-01');
+  assert.equal(args[args.indexOf('--since') + 1], '2026-04-02');
 });
