@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, chmodSync, readFileSync, existsSync, writeFileSync, statSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, chmodSync, readFileSync, existsSync, writeFileSync, statSync, unlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { captionFor, cardSvg, exportStory } from '../lib/export.mjs';
@@ -59,4 +59,15 @@ test('export clears numbered slides left by an older longer story', async () => 
   writeFileSync(join(dir, 'slides', '99.png'), 'old');
   await exportStory(demoStory({ now: 1800000000000 }), '<html></html>', dir, { browser: null });
   assert.equal(existsSync(join(dir, 'slides', '99.png')), false);
+});
+
+test('overwriting a readable story artifact leaves the replacement private', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'agent-unwrapped-export-overwrite-'));
+  const dir = join(root, 'out');
+  mkdirSync(dir);
+  writeFileSync(join(dir, 'story.html'), 'old', { mode: 0o644 });
+  chmodSync(join(dir, 'story.html'), 0o644);
+  await exportStory(demoStory({ now: 1800000000000 }), '<html>new</html>', dir, { browser: null });
+  assert.equal(statSync(join(dir, 'story.html')).mode & 0o777, 0o600);
+  assert.equal(readFileSync(join(dir, 'story.html'), 'utf8'), '<html>new</html>');
 });
