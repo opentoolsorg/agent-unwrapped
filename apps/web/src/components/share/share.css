@@ -1,9 +1,128 @@
-.aw-share {
-  margin-top: 1.5rem;
-  padding: 1rem 1.1rem;
+.aw-ending {
+  margin-top: 1.25rem;
+}
+
+.aw-ending-primary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.aw-ending-cta {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 900;
+  min-height: 48px;
+  border-radius: 999px;
   border: 1.5px solid var(--aw-ink, #eae7f2);
-  border-radius: 1rem;
-  background: color-mix(in srgb, var(--aw-bg, #090913) 94%, var(--aw-ink, #fff) 6%);
+  cursor: pointer;
+}
+
+.aw-ending-cta.primary {
+  background: var(--aw-lime, #b7ff4d);
+  color: var(--aw-bg, #090913);
+  border-color: var(--aw-lime, #b7ff4d);
+}
+
+.aw-ending-cta.outline {
+  background: transparent;
+  color: inherit;
+}
+
+.aw-ending-secondary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.aw-ending-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+}
+
+.aw-ending-link.make {
+  color: var(--aw-lime, #b7ff4d);
+}
+
+.aw-ending-note {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  opacity: 0.82;
+}
+
+.aw-ending-compact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.aw-ending-compact .aw-ending-cta {
+  min-height: 40px;
+  font-size: 0.82rem;
+}
+
+.aw-sheet-root {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+}
+
+.aw-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+.aw-sheet {
+  position: relative;
+  width: min(100%, 420px);
+  max-height: min(88vh, 640px);
+  overflow: auto;
+  background: #f4f2eb;
+  color: #10110e;
+  border-radius: 20px 20px 0 0;
+  padding: 18px 16px 24px;
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.aw-sheet-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.aw-sheet-kicker {
+  margin: 0 0 12px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
 }
 
 .aw-share-label {
@@ -12,57 +131,94 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 0.5rem;
+  margin-bottom: 8px;
 }
 
-.aw-share textarea {
+.aw-share-label textarea,
+.aw-sheet textarea {
   width: 100%;
-  min-height: 4.5rem;
+  min-height: 72px;
   resize: vertical;
-  border: 1.5px solid var(--aw-ink, #eae7f2);
-  border-radius: 0.65rem;
-  padding: 0.55rem 0.65rem;
+  border: 1.5px solid currentColor;
+  border-radius: 12px;
+  padding: 10px 12px;
   font: inherit;
-  color: inherit;
-  background: var(--aw-bg, #090913);
-}
-
-.aw-share-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 0.65rem;
-}
-
-.aw-share-actions button,
-.aw-share-actions a {
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 800;
-  border: 1.5px solid var(--aw-ink, #eae7f2);
   background: transparent;
-  color: inherit;
+}
+
+.aw-share-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.aw-share-grid button {
+  min-height: 40px;
+  border: 1.5px solid currentColor;
   border-radius: 999px;
-  padding: 0.35rem 0.75rem;
+  background: transparent;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.78rem;
   cursor: pointer;
+}
+
+.aw-sheet-action {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: #10110e;
+  color: #f4f2eb;
+  font: inherit;
+  font-weight: 800;
+  text-align: center;
   text-decoration: none;
-  display: inline-flex;
-  align-items: center;
+  line-height: 46px;
+  cursor: pointer;
 }
 
-.aw-share-actions button:hover,
-.aw-share-actions a:hover {
-  background: var(--aw-ink, #eae7f2);
-  color: var(--aw-bg, #090913);
-}
-
-.aw-share-hint {
-  margin: 0.65rem 0 0;
+.aw-sheet-note {
   font-size: 0.78rem;
   line-height: 1.45;
-  opacity: 0.8;
+  margin: 12px 0 0;
+  opacity: 0.78;
 }
 
-.aw-share-compact .aw-share-actions {
-  margin-top: 0;
+.aw-save-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.aw-save-tiles button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 64px;
+  border: 1.5px solid currentColor;
+  border-radius: 14px;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.aw-save-tiles button.on {
+  background: #10110e;
+  color: #f4f2eb;
+}
+
+.aw-save-tiles b {
+  font-size: 0.82rem;
+}
+
+.aw-save-tiles small {
+  font-size: 0.65rem;
+  opacity: 0.8;
 }

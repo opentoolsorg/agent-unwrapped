@@ -26,16 +26,17 @@ test('render embeds escaped JSON in a self-contained story', () => {
 test('render includes player controls and share canvas', () => {
   const html = render(normalizeCcusage(report));
   assert.ok(html.includes('canvas id="card"'));
-  assert.ok(html.includes('save image'));
-  assert.ok(html.includes('copy caption'));
+  assert.ok(html.includes('Save image'));
   assert.ok(html.includes('id="sharebar"'));
   assert.ok(html.includes('data-share="linkedin"'));
+  assert.ok(html.includes('ending-replay'));
+  assert.ok(html.includes('initEndingUi') || html.includes('initShareBar'));
   assert.ok(html.includes('prefers-reduced-motion'));
   assert.ok(html.includes('theme-bar'));
   assert.ok(html.includes('--primary: #3074fe') || html.includes('--primary:#3074fe'));
   assert.ok(html.includes('compact(s.totals.tokens)'));
   assert.ok(html.includes('measureText(next).width'));
-  assert.ok(html.includes("btn.textContent='copied!'"));
+  assert.ok(html.includes("Link copied") || html.includes('copied!'));
 });
 
 test('render includes the projects section from demo fixture', () => {

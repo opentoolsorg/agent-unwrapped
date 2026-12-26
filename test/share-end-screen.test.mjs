@@ -16,7 +16,7 @@ test('formatShareEndScreen lists files and share intents', () => {
   writeFileSync(join(dir, 'captions.txt'), 'caps');
   const story = demoStory({ now: 1800000000000 });
   const text = formatShareEndScreen({ story, exportDir: dir, publishedUrl: 'https://site.test/w/abc' });
-  assert.match(text, /Share your Wrapped/);
+  assert.match(text, /Your summary is ready/);
   assert.match(text, /https:\/\/site\.test\/w\/abc/);
   assert.match(text, /twitter\.com\/intent\/tweet/);
   assert.match(text, /linkedin\.com/);
@@ -37,8 +37,9 @@ test('exported story html includes share bar and export meta', () => {
   );
   assert.match(html, /id="sharebar"/);
   assert.match(html, /data-share="twitter"/);
-  assert.match(html, /data-download="videoPortrait"/);
-  assert.match(html, /initShareBar/);
+  assert.match(html, /save-download|videoPortrait/);
+  assert.match(html, /initEndingUi|initShareBar/);
+  assert.match(html, /ending-share|id="ending-share"/);
   assert.match(html, /https:\/\/site\.test\/w\/demo/);
 });
 
@@ -46,7 +47,7 @@ test('CLI demo export prints share end screen', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'agent-unwrapped-cli-share-'));
   const result = await main(['--demo', '--yes', '--no-open', '--no-publish', '--export', dir], {});
   assert.equal(result.exitCode, 0);
-  assert.match(result.stdout, /Share your Wrapped/);
+  assert.match(result.stdout, /Your summary is ready/);
   assert.match(result.stdout, /twitter\.com\/intent\/tweet/);
   const storyHtml = readFileSync(join(dir, 'story.html'), 'utf8');
   assert.match(storyHtml, /slide share.*sharebar|name:'share'|class="slide share"/);

@@ -1,5 +1,5 @@
 import { chmodSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { spawn } from 'node:child_process';
 import { collectCcusage, readClaudeExtras } from '@agent-unwrapped/collectors';
 import {
@@ -242,6 +242,7 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
       story,
       exportDir,
       publishedUrl,
+      storyPath: join(exportDir, 'story.html'),
       skipInteractive: !interactive || opts.yes,
     });
   }
