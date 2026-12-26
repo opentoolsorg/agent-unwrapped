@@ -10,7 +10,7 @@ const fixture = JSON.parse(readFileSync(new URL('../fixtures/ccusage-report.json
 test('normalizes unified ccusage rows into the canonical story model', () => {
   const story = normalizeCcusage(fixture, { now: '2026-05-01T00:00:00Z' });
   assert.equal(story.totals.tokens, 3000);
-  assert.equal(story.totals.cost, 0.3);
+  assert.equal(story.totals.cost, 0.01182);
   assert.equal(story.totals.sessions, 2);
   assert.equal(story.totals.activeDays, 1);
   assert.equal(story.agents[0].id, 'claude');
@@ -18,6 +18,8 @@ test('normalizes unified ccusage rows into the canonical story model', () => {
   assert.equal(story.agents[1].id, 'codex');
   assert.equal(story.models.length, 2);
   assert.equal(story.models.find((m) => m.name === 'claude-sonnet-4-20250514').tokens, 2300);
+  assert.equal(story.models.find((m) => m.name === 'claude-sonnet-4-20250514').estimated, true);
+  assert.equal(story.pricing.models.percentPriced, 1);
   assert.equal(story.highlights.topAgent.id, 'claude');
   assert.equal(story.highlights.cacheShare, 0.3333);
   assert.equal(story.range.days, 1);
