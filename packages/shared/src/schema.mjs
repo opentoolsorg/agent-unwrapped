@@ -62,6 +62,36 @@ const highlightsSchema = z.object({
   estimatedModels: z.array(z.string()).optional(),
 });
 
+const hourlySchema = z.object({
+  hoursOfDay: z.array(z.number()),
+  weekdays: z.array(z.number()),
+  peakHour: z.number(),
+  peakHourLabel: z.string(),
+  nightShare: z.number(),
+  busiestDay: z.object({ day: z.string(), hours: z.number() }).nullable(),
+  latestNight: z.number().nullable(),
+  promptCount: z.number(),
+});
+
+const conversationSchema = z.object({
+  prompts: z.number(),
+  promptWords: z.number(),
+  avgPromptWords: z.number(),
+  medianPromptWords: z.number(),
+  claudeWords: z.number(),
+  wordsPerPromptWord: z.number().nullable(),
+  thinkingBlocks: z.number(),
+  catchphrase: z.unknown().nullable(),
+  interrupts: z.number(),
+  rejections: z.number(),
+  steerRate: z.number(),
+  nightRate: z.number(),
+  politeRate: z.number(),
+  phrases: z.record(z.number()),
+  webSearches: z.number(),
+  subagents: z.number(),
+});
+
 /** Full local Wrapped model produced by core + collectors. */
 export const wrappedModelSchema = z.object({
   version: z.literal(WRAPPED_VERSION),
@@ -74,6 +104,8 @@ export const wrappedModelSchema = z.object({
   daily: z.array(dailyRowSchema),
   monthly: z.array(monthlyRowSchema),
   highlights: highlightsSchema,
+  hourly: hourlySchema.nullable(),
+  conversation: conversationSchema.nullable(),
   claudeExtras: z.record(z.unknown()).nullable(),
 });
 

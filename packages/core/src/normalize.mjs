@@ -1,4 +1,6 @@
 import { WRAPPED_VERSION } from '@agent-unwrapped/shared';
+import { buildHourly } from './hourly.mjs';
+import { buildConversationInsights } from './conversation-insights.mjs';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -161,10 +163,18 @@ export function normalizeCcusage(report, options = {}) {
       unpricedModels: totals.unpricedModels || [],
       estimatedModels: totals.estimatedModels || [],
     },
+    hourly: null,
+    conversation: null,
     claudeExtras: null,
   };
 }
 
 export function mergeClaudeExtras(story, claudeExtras) {
-  return { ...story, claudeExtras: claudeExtras || null };
+  const extras = claudeExtras || null;
+  return {
+    ...story,
+    claudeExtras: extras,
+    hourly: buildHourly(extras),
+    conversation: buildConversationInsights(extras),
+  };
 }

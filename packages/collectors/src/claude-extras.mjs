@@ -14,6 +14,15 @@ const INTERRUPTED = /^\[Request interrupted by user/;
 const REJECTED = /(doesn't want to proceed with this tool use|user rejected|tool use was rejected)/i;
 const SHELL_NOISE = new Set(['cd', 'echo', 'for', 'if', 'while', 'export', 'set', 'true', 'false', 'sleep', 'test', '[', 'then', 'do']);
 
+const PHRASE_PATTERNS = {
+  please: /\b(please|pls|plz)\b/i,
+  thanks: /\b(thank(s| you)|thx|ty)\b/i,
+  stillBroken: /\b(still (not|doesn'?t|isn'?t|broken|failing|wrong)|not working|doesn'?t work|didn'?t work)\b/i,
+  swears: /\b(wtf|wth|fuck\w*|shit\w*|damn)\b/i,
+  sorry: /\b(sorry|my bad)\b/i,
+  why: /^\s*why\b/i,
+};
+
 export function defaultRoots(env = process.env, home = homedir()) {
   const roots = [];
   if (env.CLAUDE_CONFIG_DIR) for (const d of env.CLAUDE_CONFIG_DIR.split(/[;,]/)) if (d.trim()) roots.push(d.trim());
@@ -325,13 +334,30 @@ export function buildClaudeExtras(tot, { privateMode = false } = {}) {
   const wallMs = unionMs(myStretches);
   const sessionMs = myStretches.reduce((sum, [a, b]) => sum + b - a, 0);
   const peak = peakOverlap(allStretches);
+  const perDayMs = {};
+  for (const [a, b] of myStretches) perDayMs[dayKey(a)] = (perDayMs[dayKey(a)] || 0) + (b - a);
+  const busiestEntry = Object.entries(perDayMs).sort((x, y) => y[1] - x[1])[0] || null;
   const promptDays = {};
   const hourCounts = Array(24).fill(0);
+  const weekdays = Array(7).fill(0);
+  const phrases = Object.fromEntries(Object.keys(PHRASE_PATTERNS).map((k) => [k, 0]));
+  let latestNight = null;
   for (const prompt of tot.prompts) {
     const key = dayKey(prompt.t);
     promptDays[key] = (promptDays[key] || 0) + 1;
-    hourCounts[new Date(prompt.t).getHours()] += 1;
+    const d = new Date(prompt.t);
+    hourCounts[d.getHours()] += 1;
+    weekdays[d.getDay()] += 1;
+    for (const [name, re] of Object.entries(PHRASE_PATTERNS)) {
+      if (re.test(prompt.text)) phrases[name] += 1;
+    }
+    const h = d.getHours() + d.getMinutes() / 60;
+    const lateness = h < 5 ? h + 24 : h;
+    if (lateness >= 23 && (!latestNight || lateness > latestNight.lateness)) {
+      latestNight = { t: prompt.t, lateness };
+    }
   }
+  const peakHour = hourCounts.indexOf(Math.max(...hourCounts));
   const files = Object.entries(tot.fileEdits).sort((a, b) => b[1] - a[1]);
   const topFile = files[0] ? { name: privateMode ? 'one file' : baseName(files[0][0]), edits: files[0][1] } : null;
   let projects = Object.entries(tot.projectEdits).map(([name, edits]) => ({ name, edits })).sort((a, b) => b.edits - a.edits);
@@ -371,6 +397,11 @@ export function buildClaudeExtras(tot, { privateMode = false } = {}) {
     webSearches: tot.webSearches,
     activeDays: Object.keys(promptDays).length,
     hourCounts,
+    weekdays,
+    peakHour,
+    busiestDay: busiestEntry ? { day: busiestEntry[0], hours: busiestEntry[1] / 3.6e6 } : null,
+    latestNight: latestNight ? latestNight.t : null,
+    phrases,
   };
 }
 
