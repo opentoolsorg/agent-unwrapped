@@ -13,6 +13,7 @@
   "dependencies": {
     "@agent-unwrapped/collectors": "*",
     "@agent-unwrapped/core": "*",
+    "@agent-unwrapped/shared": "*",
     "@agent-unwrapped/story": "*"
   },
   "scripts": {

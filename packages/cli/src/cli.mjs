@@ -9,7 +9,7 @@ import { render } from '@agent-unwrapped/story';
 import { terminalSummary } from './terminal.mjs';
 
 export function parseArgs(argv) {
-  const opts = { dirs: [], export: false, private: false, demo: false, json: false, noOpen: false, yes: false, help: false, noVideo: false };
+  const opts = { dirs: [], export: false, private: false, demo: false, json: false, noOpen: false, yes: false, help: false, noVideo: false, noPublish: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--days') opts.days = Number(argv[++i]);
@@ -24,7 +24,11 @@ export function parseArgs(argv) {
     else if (a === '--json') opts.json = true;
     else if (a === '--no-open') opts.noOpen = true;
     else if (a === '--yes' || a === '-y') opts.yes = true;
-    else if (a === '--help' || a === '-h') opts.help = true;
+    else if (a === '--no-publish') opts.noPublish = true;
+    else if (a === '--publish') {
+      if (argv[i + 1] && !argv[i + 1].startsWith('-')) opts.publish = argv[++i];
+      else opts.publish = '';
+    } else if (a === '--help' || a === '-h') opts.help = true;
     else throw new Error(`unknown option: ${a}`);
   }
   if (opts.days != null && (!Number.isFinite(opts.days) || opts.days <= 0)) throw new Error('--days must be a positive number');
@@ -40,6 +44,8 @@ Options:
   --dir <path>     Claude config folder to read (repeatable)
   --private        hide project and file names
   --export [dir]   write a ready-to-post export folder
+  --publish [mode] after export: local, unlisted, or community (skips prompt)
+  --no-publish     skip the post-export sharing prompt
   --no-video       accepted for compatibility; video export is not in this MVP
   --demo           made-up demo data, no logs needed
   --out <file>     where to write the story (default: agent-unwrapped.html)
@@ -101,6 +107,13 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
       const { exportStory } = await import('./export.mjs');
       const exported = await exportStory(story, html, opts.exportDir || 'agent-unwrapped-export');
       exportMessage = `\n  export: ${exported.dir}`;
+      const { maybePublishAfterExport } = await import('./publish.mjs');
+      exportMessage += await maybePublishAfterExport({
+        opts,
+        story,
+        exportDir: exported.dir,
+        ask: deps.ask || ask,
+      });
     } catch (error) {
       exportMessage = `\n  export skipped: ${error.message}`;
     }
