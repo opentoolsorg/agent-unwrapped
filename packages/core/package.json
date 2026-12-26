@@ -9,7 +9,9 @@
     "./dates": "./src/dates.mjs",
     "./normalize": "./src/normalize.mjs",
     "./demo": "./src/demo.mjs",
-    "./archetype": "./src/archetype.mjs"
+    "./periods": "./src/periods.mjs",
+    "./archetype": "./src/archetype.mjs",
+    "./team": "./src/team.mjs"
   },
   "files": [
     "src"
