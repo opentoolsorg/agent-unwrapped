@@ -4,40 +4,42 @@
   "description": "Your AI coding agents, unwrapped: a local-first Wrapped for Claude Code, Codex, OpenCode, and more.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/opentoolsorg/agent-unwrapped.git"
+  },
+  "homepage": "https://github.com/opentoolsorg/agent-unwrapped#readme",
+  "bugs": {
+    "url": "https://github.com/opentoolsorg/agent-unwrapped/issues"
+  },
   "workspaces": [
     "packages/*",
     "apps/*"
   ],
   "bin": {
-    "agent-unwrapped": "bin/agent-unwrapped.mjs"
+    "agent-unwrapped": "dist/bin/agent-unwrapped.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "files": [
-    "bin",
-    "lib",
-    "packages",
-    "fixtures",
-    "skill.md",
-    "llms.txt",
-    "skills",
-    ".well-known"
+    "dist",
+    "NOTICE",
+    "skill.md"
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "build:web": "npm run build -w @agent-unwrapped/web",
     "test": "node --test test/*.test.mjs",
     "start": "node bin/agent-unwrapped.mjs",
-    "video:studio": "npm run studio -w @agent-unwrapped/video"
+    "video:studio": "npm run studio -w @agent-unwrapped/video",
+    "build:cli": "node scripts/build-cli.mjs",
+    "test:pack": "npm run build:cli && node scripts/smoke-pack.mjs",
+    "prepack": "npm run build:cli",
+    "release": "npm run test:pack && npm publish --access public"
   },
   "dependencies": {
-    "@agent-unwrapped/cli": "*",
-    "@agent-unwrapped/collectors": "*",
-    "@agent-unwrapped/core": "*",
-    "@agent-unwrapped/design": "*",
-    "@agent-unwrapped/shared": "*",
-    "@agent-unwrapped/story": "*"
+    "ccusage": "^20.1.3"
   },
   "keywords": [
     "claude-code",
@@ -46,5 +48,8 @@
     "ai-agents",
     "usage",
     "wrapped"
-  ]
+  ],
+  "devDependencies": {
+    "esbuild": "^0.28.1"
+  }
 }

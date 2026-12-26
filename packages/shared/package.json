@@ -1,6 +1,7 @@
 {
   "name": "@agent-unwrapped/shared",
   "version": "0.1.0",
+  "private": true,
   "description": "Canonical Wrapped JSON schema and validation for Agent Wrapped",
   "type": "module",
   "license": "MIT",

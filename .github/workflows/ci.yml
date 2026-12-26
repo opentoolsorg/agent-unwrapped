@@ -23,3 +23,20 @@ jobs:
       - run: npm test
       - name: CLI smoke test
         run: node bin/agent-unwrapped.mjs --demo --json --no-open > "${{ runner.temp }}/agent-unwrapped-smoke.json" && node -e "const x=require('${{ runner.temp }}/agent-unwrapped-smoke.json'); if(!x.totals) process.exit(1)"
+
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        node: [20, 22]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Install and run the packed CLI
+        run: npm run test:pack
