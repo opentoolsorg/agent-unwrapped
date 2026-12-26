@@ -61,6 +61,8 @@ export async function launch(executable) {
   const { join } = await import('node:path');
   const profile = mkdtempSync(join(tmpdir(), 'agent-unwrapped-browser-'));
   const proc = spawn(executable, [
+    // The profile is temporary, so Chrome must not ask for the user's macOS keychain.
+    '--use-mock-keychain',
     '--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-default-browser-check',
     '--hide-scrollbars', '--mute-audio', '--force-color-profile=srgb', '--disable-gpu',
     `--user-data-dir=${profile}`, 'about:blank',
@@ -178,6 +180,7 @@ export async function captureScreenshot(browser, url, output, { width = 1080, he
 export async function screenshotFile(browser, url, output, { width = 1080, height = 1350, timeout = 15000 } = {}) {
   const args = [
     '--headless=new',
+    '--use-mock-keychain',
     '--disable-gpu',
     '--hide-scrollbars',
     '--mute-audio',
