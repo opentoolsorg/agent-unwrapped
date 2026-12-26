@@ -1,5 +1,3 @@
-import { createInterface } from 'node:readline/promises';
-import { stdin as input, stdout as output } from 'node:process';
 import { chmodSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { spawn } from 'node:child_process';
@@ -7,6 +5,7 @@ import { collectCcusage, readClaudeExtras } from '@agent-unwrapped/collectors';
 import { normalizeCcusage, mergeClaudeExtras, demoStory } from '@agent-unwrapped/core';
 import { render } from '@agent-unwrapped/story';
 import { terminalSummary } from './terminal.mjs';
+import { applyOnboardingChoices, runOnboarding } from './onboarding.mjs';
 
 export function parseArgs(argv) {
   const opts = { dirs: [], export: false, private: false, demo: false, json: false, noOpen: false, yes: false, help: false, noVideo: false };
@@ -51,9 +50,20 @@ Options:
 Runs locally. Raw prompts, transcripts, code, and repositories are never uploaded.
 `;
 
-async function ask(question) {
-  const rl = createInterface({ input, output });
-  try { return (await rl.question(question)).trim().toLowerCase(); } finally { rl.close(); }
+function filterStoryAgents(story, includedAgents) {
+  if (!includedAgents?.length || !story?.agents?.length) return story;
+  const allowed = new Set(includedAgents);
+  const agents = story.agents.filter((a) => allowed.has(a.id));
+  if (agents.length === story.agents.length) return story;
+  return { ...story, agents };
+}
+
+function applyCatchphrasePrivacy(story, hideCatchphrase) {
+  if (!hideCatchphrase || !story?.claudeExtras?.catchphrase) return story;
+  return {
+    ...story,
+    claudeExtras: { ...story.claudeExtras, catchphrase: null },
+  };
 }
 
 function openFile(path) {
@@ -80,13 +90,15 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
   const opts = parseArgs(argv);
   if (opts.help) return { stdout: HELP, exitCode: 0 };
   const plainNoFlags = argv.length === 0;
-  if (plainNoFlags && process.stdin.isTTY && process.stdout.isTTY && !opts.yes) {
-    const privacy = await ask('Hide project and file names? [y/N] ');
-    if (privacy.startsWith('y')) opts.private = true;
-    const exp = await ask('Create a ready-to-post export folder? [y/N] ');
-    if (exp.startsWith('y')) opts.export = true;
+  const interactive = deps.isInteractive ?? (process.stdin.isTTY && process.stdout.isTTY);
+  if (plainNoFlags && interactive && !opts.yes) {
+    const onboard = await (deps.runOnboarding || runOnboarding)(deps);
+    if (onboard?.cancelled) return { exitCode: 1 };
+    applyOnboardingChoices(opts, onboard);
   }
-  const story = await buildStory(opts, deps);
+  let story = await buildStory(opts, deps);
+  story = filterStoryAgents(story, opts.includedAgents);
+  story = applyCatchphrasePrivacy(story, opts.hideCatchphrase);
   if (!opts.demo && !story.totals.tokens && !story.claudeExtras) {
     return { stdout: 'No supported agent usage found on this machine. Try: npx agent-unwrapped --demo\n', exitCode: 1 };
   }

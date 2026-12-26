@@ -1,0 +1,27 @@
+{
+  "prompts": 42,
+  "promptWords": 380,
+  "avgPromptWords": 9.05,
+  "medianPromptWords": 6,
+  "claudeWords": 2100,
+  "wordsPerPromptWord": 5.53,
+  "thinkingBlocks": 18,
+  "catchphrase": { "text": "continue", "count": 5 },
+  "interrupts": 3,
+  "rejections": 1,
+  "webSearches": 4,
+  "subagents": 2,
+  "hourCounts": [0, 0, 0, 0, 0, 0, 0, 0, 4, 8, 6, 5, 3, 2, 6, 4, 2, 1, 1, 0, 0, 0, 0, 0],
+  "weekdays": [2, 10, 12, 8, 6, 3, 1],
+  "peakHour": 9,
+  "busiestDay": { "day": "2026-04-21", "hours": 2.5 },
+  "latestNight": 1776810600000,
+  "phrases": {
+    "please": 5,
+    "thanks": 3,
+    "stillBroken": 2,
+    "swears": 0,
+    "sorry": 1,
+    "why": 2
+  }
+}
