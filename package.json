@@ -5,7 +5,8 @@
   "type": "module",
   "license": "MIT",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
   "bin": {
     "agent-unwrapped": "bin/agent-unwrapped.mjs"
@@ -25,6 +26,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
+    "build:web": "npm run build -w @agent-unwrapped/web",
     "test": "node --test test/*.test.mjs",
     "start": "node bin/agent-unwrapped.mjs"
   },

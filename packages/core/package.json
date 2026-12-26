@@ -8,7 +8,8 @@
     ".": "./src/index.mjs",
     "./dates": "./src/dates.mjs",
     "./normalize": "./src/normalize.mjs",
-    "./demo": "./src/demo.mjs"
+    "./demo": "./src/demo.mjs",
+    "./archetype": "./src/archetype.mjs"
   },
   "files": [
     "src"

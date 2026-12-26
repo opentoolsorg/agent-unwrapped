@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "generatedAt": 1735171200000,
+  "private": false,
+  "archetype": "The Orchestrator",
+  "displayName": "Demo Developer",
+  "handle": "demo-dev",
+  "range": { "first": 1704067200000, "last": 1735084800000, "days": 365 },
+  "totals": {
+    "tokens": 2430000000,
+    "inputTokens": 267300000,
+    "outputTokens": 194400000,
+    "cacheCreationTokens": 218700000,
+    "cacheReadTokens": 1749600000,
+    "cost": 18240.5,
+    "sessions": 214,
+    "activeDays": 84
+  },
+  "agents": [
+    { "id": "claude", "tokens": 1409400000, "cost": 11314.71, "sessions": 141, "share": 0.58 },
+    { "id": "codex", "tokens": 704700000, "cost": 4922.94, "sessions": 55, "share": 0.29 },
+    { "id": "opencode", "tokens": 315900000, "cost": 2002.85, "sessions": 18, "share": 0.13 }
+  ],
+  "models": [
+    { "name": "claude-sonnet-4-20250514", "tokens": 1020600000, "cost": 8208.23, "agents": ["claude", "opencode"] }
+  ],
+  "highlights": {
+    "cacheShare": 0.72,
+    "topAgent": { "id": "claude", "tokens": 1409400000 },
+    "topModel": { "name": "claude-sonnet-4-20250514" }
+  }
+}
