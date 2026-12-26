@@ -41,6 +41,7 @@ function archetype(s){
 function rows(items,fmt){return `<div class="list">${items.map((x,i)=>`<div class="item"><span>${i+1}. ${esc(fmt(x).label)}</span><b class="num">${esc(fmt(x).value)}</b></div>`).join('')}</div>`}
 function bars(agents){const colors=['#ff4d9d','#52e5ff','#b7ff4d','#ffd166','#9b5cff','#ff8a4d'];return `<div class="bar">${agents.map((a,i)=>`<span style="width:${Math.max(2,(a.share||0)*100)}%;background:${colors[i%colors.length]}"></span>`).join('')}</div>`}
 function calendar(s){const vals=(s.daily||[]).slice(-98);const max=Math.max(1,...vals.map(d=>d.tokens));return `<div class="calendar">${vals.map(d=>`<i class="day l${Math.ceil((d.tokens/max)*4)}" title="${esc(d.date)}"></i>`).join('')}</div>`}
+/*__PROJECTS_HELPERS__*/
 function caption(s){const top=s.highlights?.topAgent?agentLabel(s.highlights.topAgent.id):'AI agents';const arch=archetype(s).name;return `My ${new Date(story.generatedAt||Date.now()).getFullYear()} agent-unwrapped: ${compact(s.totals.tokens)} tokens across ${s.agents.length} coding agent${s.agents.length===1?'':'s'}, led by ${top}. ${money(s.totals.cost)} at API prices. I am ${arch}.`;}
 function slide(html,cls=''){return `<section class="slide ${cls}">${html}</section>`}
 function makeSlides(s){
@@ -52,6 +53,7 @@ function makeSlides(s){
  if(s.totals.activeDays)out.push(slide(`<div class="kicker">consistency</div><div class="big">${s.totals.activeDays}<span class="pink"> active days</span></div>${calendar(s)}<div class="muted">${s.range.days?`${datefmt(s.range.first)} → ${datefmt(s.range.last)}`:''}</div>`));
  if(s.highlights?.peakDay)out.push(slide(`<div class="kicker">peak day</div><div class="big cyan">${esc(s.highlights.peakDay.date)}</div><div class="huge">${compact(s.highlights.peakDay.tokens)}</div><div class="quote">tokens in one day.</div>${s.highlights.peakMonth?`<div class="pill">biggest month: ${esc(s.highlights.peakMonth.month)}</div>`:''}`));
  if(s.models?.length)out.push(slide(`<div class="kicker">model mix</div><div class="big">the brains<br>behind it</div>${rows(s.models.slice(0,5),m=>({label:modelLabel(m.name),value:compact(m.tokens)}))}`));
+ {const pdata=prepareProjectsSection(s);if(pdata){const inner=projectsSlideInner(pdata,esc,whole,projectEditBars);if(inner)out.push(slide(inner))}}
  if(s.claudeExtras){
   const e=s.claudeExtras;
   if(e.hours)out.push(slide(`<div class="kicker">claude time</div><div class="huge">${Math.round(e.hours)}<span class="pink">h</span></div><div class="quote">with Claude in active sessions.</div><div class="row wrap"><span class="pill">${e.peakParallel||1} at once</span><span class="pill">${e.headless||0} headless runs</span><span class="pill">${e.streak?.days||0}-day streak</span></div>`));
