@@ -7,7 +7,7 @@ Local-first npm monorepo. Raw prompts, transcripts, code, and repository content
 | Package | Role |
 | --- | --- |
 | `@agent-unwrapped/cli` | `npx agent-unwrapped` entry, prompts, export folder, terminal summary |
-| `@agent-unwrapped/core` | ccusage normalization, date windows, deterministic demo story |
+| `@agent-unwrapped/core` | ccusage normalization, date/period windows, deterministic demo story |
 | `@agent-unwrapped/collectors` | `ccusage` subprocess + Claude Code JSONL extras |
 | `@agent-unwrapped/story` | Self-contained `story.html` renderer |
 | `@agent-unwrapped/shared` | Zod schema, `WRAPPED_VERSION`, publish-safe contract types |

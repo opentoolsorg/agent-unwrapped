@@ -4,15 +4,40 @@ import { chmodSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { spawn } from 'node:child_process';
 import { collectCcusage, readClaudeExtras } from '@agent-unwrapped/collectors';
-import { normalizeCcusage, mergeClaudeExtras, demoStory } from '@agent-unwrapped/core';
+import {
+  normalizeCcusage,
+  mergeClaudeExtras,
+  demoStory,
+  resolveCollectionWindows,
+  periodMetaFromWindows,
+  attachCompareTotals,
+} from '@agent-unwrapped/core';
 import { render } from '@agent-unwrapped/story';
 import { terminalSummary } from './terminal.mjs';
 
 export function parseArgs(argv) {
-  const opts = { dirs: [], export: false, private: false, demo: false, json: false, noOpen: false, yes: false, help: false, noVideo: false };
+  const opts = {
+    dirs: [],
+    export: false,
+    private: false,
+    demo: false,
+    json: false,
+    noOpen: false,
+    yes: false,
+    help: false,
+    noVideo: false,
+    compare: false,
+  };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--days') opts.days = Number(argv[++i]);
+    else if (a === '--monthly') {
+      if (argv[i + 1] && !argv[i + 1].startsWith('-') && /^\d{4}(-\d{2})?$/.test(argv[i + 1])) opts.monthly = argv[++i];
+      else opts.monthly = true;
+    } else if (a === '--yearly') {
+      if (argv[i + 1] && !argv[i + 1].startsWith('-') && /^\d{4}$/.test(argv[i + 1])) opts.yearly = argv[++i];
+      else opts.yearly = true;
+    } else if (a === '--compare') opts.compare = true;
     else if (a === '--dir') opts.dirs.push(argv[++i]);
     else if (a === '--private') opts.private = true;
     else if (a === '--export') {
@@ -28,6 +53,7 @@ export function parseArgs(argv) {
     else throw new Error(`unknown option: ${a}`);
   }
   if (opts.days != null && (!Number.isFinite(opts.days) || opts.days <= 0)) throw new Error('--days must be a positive number');
+  if (opts.monthly && opts.yearly) throw new Error('use only one of --monthly or --yearly');
   return opts;
 }
 
@@ -36,7 +62,10 @@ export const HELP = `agent-unwrapped — your AI coding agents, unwrapped
 Usage: npx agent-unwrapped [options]
 
 Options:
-  --days <n>       only the last n days
+  --days <n>       only the last n days (default window when no period flag is set)
+  --monthly [ym]   calendar month Wrapped (default: current month; ym is YYYY-MM or YYYY)
+  --yearly [y]     calendar year Wrapped (default: current year)
+  --compare        also load the previous period for side-by-side stats (scaffold)
   --dir <path>     Claude config folder to read (repeatable)
   --private        hide project and file names
   --export [dir]   write a ready-to-post export folder
@@ -64,16 +93,51 @@ function openFile(path) {
   child.unref();
 }
 
+function collectDaysForExtras(windows, opts) {
+  if (opts.days != null) return opts.days;
+  const sinceMs = Date.parse(`${windows.primary.since}T00:00:00`);
+  const untilMs = Date.parse(`${windows.primary.until}T00:00:00`);
+  if (!Number.isFinite(sinceMs) || !Number.isFinite(untilMs)) return undefined;
+  return Math.max(1, Math.round((untilMs - sinceMs) / (24 * 60 * 60 * 1000)) + 1);
+}
+
 export async function buildStory(opts, deps = {}) {
-  if (opts.demo) return demoStory({ privateMode: opts.private });
+  const dirs = opts.dirs ?? [];
+  const windows = resolveCollectionWindows(opts);
+  if (opts.demo) {
+    const story = demoStory({ privateMode: opts.private });
+    story.period = periodMetaFromWindows(windows);
+    return story;
+  }
   const collect = deps.collectCcusage || collectCcusage;
   const normalize = deps.normalizeCcusage || normalizeCcusage;
   const extrasReader = deps.readClaudeExtras || readClaudeExtras;
-  const claudeEnv = opts.dirs.length ? { CLAUDE_CONFIG_DIR: opts.dirs.join(',') } : undefined;
-  const report = await collect({ days: opts.days, offline: true, env: claudeEnv });
+  const claudeEnv = dirs.length ? { CLAUDE_CONFIG_DIR: dirs.join(',') } : undefined;
+  const collectBase = { offline: true, env: claudeEnv };
+  if (windows.primary.since) collectBase.since = windows.primary.since;
+  if (windows.primary.until) collectBase.until = windows.primary.until;
+  else if (opts.days != null) collectBase.days = opts.days;
+  const report = await collect(collectBase);
   const base = normalize(report, { private: opts.private });
-  const extras = await extrasReader({ roots: opts.dirs.length ? opts.dirs : undefined, days: opts.days, private: opts.private });
-  return mergeClaudeExtras(base, extras);
+  const extrasDays = collectDaysForExtras(windows, opts);
+  const extras = await extrasReader({
+    roots: dirs.length ? dirs : undefined,
+    days: extrasDays,
+    private: opts.private,
+  });
+  let story = mergeClaudeExtras(base, extras);
+  let period = periodMetaFromWindows(windows);
+  if (windows.compare) {
+    const compareReport = await collect({
+      offline: true,
+      env: claudeEnv,
+      since: windows.compare.since,
+      until: windows.compare.until,
+    });
+    const compareStory = normalize(compareReport, { private: opts.private });
+    period = attachCompareTotals(period, compareStory);
+  }
+  return { ...story, period };
 }
 
 export async function main(argv = process.argv.slice(2), deps = {}) {

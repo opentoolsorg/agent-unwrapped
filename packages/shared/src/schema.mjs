@@ -41,6 +41,28 @@ const rangeSchema = z.object({
   days: z.number(),
 });
 
+const periodWindowSchema = z.object({
+  label: z.string(),
+  since: z.string(),
+  until: z.string(),
+  totals: z
+    .object({
+      tokens: z.number(),
+      cost: z.number(),
+      sessions: z.number(),
+      activeDays: z.number(),
+    })
+    .optional(),
+});
+
+const periodSchema = z.object({
+  kind: z.enum(['rolling', 'monthly', 'yearly']),
+  label: z.string(),
+  since: z.string(),
+  until: z.string(),
+  compare: periodWindowSchema.optional(),
+});
+
 const totalsSchema = z.object({
   tokens: z.number(),
   inputTokens: z.number(),
@@ -75,6 +97,7 @@ export const wrappedModelSchema = z.object({
   monthly: z.array(monthlyRowSchema),
   highlights: highlightsSchema,
   claudeExtras: z.record(z.unknown()).nullable(),
+  period: periodSchema.optional(),
 });
 
 /**
