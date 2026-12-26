@@ -1,5 +1,5 @@
 import { randomBytes, randomUUID } from 'node:crypto';
-import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import * as clack from '@clack/prompts';
@@ -30,8 +30,10 @@ function readCredentials(home) {
 function writeCredentials(home, credentials) {
   const path = credentialsPath(home);
   mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
-  writeFileSync(path, `${JSON.stringify(credentials, null, 2)}\n`, { mode: 0o600 });
-  chmodSync(path, 0o600);
+  // Replace the file in one step, so a failed write never loses the owner token.
+  const temporary = `${path}.${process.pid}.tmp`;
+  writeFileSync(temporary, `${JSON.stringify(credentials, null, 2)}\n`, { mode: 0o600 });
+  renameSync(temporary, path);
 }
 
 /** Builds the only data that leaves this machine: a name and usage totals. */
@@ -51,7 +53,7 @@ export function storyToLeaderboardEntry(story, name) {
 async function request(url, init, fetchFn) {
   const response = await fetchFn(url, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.error || `the server answered ${response.status}`);
+  if (!response.ok) throw Object.assign(new Error(body.error || `the server answered ${response.status}`), { status: response.status });
   return body;
 }
 
@@ -98,11 +100,16 @@ export async function leaveLeaderboard(deps = {}) {
   const home = deps.home || homedir();
   const credentials = readCredentials(home);
   if (!credentials) return 'This machine has no leaderboard entry.\n';
-  await request(
-    leaderboardUrl(`/${credentials.id}`),
-    { method: 'DELETE', headers: { authorization: `Bearer ${credentials.ownerToken}` } },
-    deps.fetch || fetch,
-  );
+  try {
+    await request(
+      leaderboardUrl(`/${credentials.id}`),
+      { method: 'DELETE', headers: { authorization: `Bearer ${credentials.ownerToken}` } },
+      deps.fetch || fetch,
+    );
+  } catch (error) {
+    // The entry is already gone, for example when an earlier answer was lost.
+    if (error.status !== 404) throw error;
+  }
   rmSync(credentialsPath(home));
   return 'Your leaderboard entry is removed.\n';
 }

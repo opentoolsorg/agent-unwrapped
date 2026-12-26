@@ -54,6 +54,7 @@
 .lb-rank[data-top='true'] { background: linear-gradient(var(--aw-lime), var(--aw-lime)) 0.35rem center / 2.9rem 1.9rem no-repeat; }
 .lb-person a { font-weight: 750; overflow-wrap: anywhere; text-underline-offset: 0.2em; }
 .lb-person span { display: block; color: var(--aw-muted); font-size: 0.86rem; }
+.lb-person .lb-narrow { display: none; }
 .lb-tokens { font: 800 1.15rem/1 var(--aw-display); }
 
 .lb-empty { margin-top: 2rem; padding: 2rem; border: 2px dashed var(--aw-ink); border-radius: 1.15rem; }
@@ -122,6 +123,7 @@
   .lb-top,
   .lb-detail { grid-template-columns: minmax(0, 1fr); }
   .lb-wide { display: none; }
+  .lb-person .lb-narrow { display: block; }
   .lb-totals div { padding: 0.9rem; }
   .lb-rank { width: 3.7rem; }
 }

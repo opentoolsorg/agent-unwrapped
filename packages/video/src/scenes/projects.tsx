@@ -11,7 +11,7 @@ export const ProjectsScene: React.FC<Props> = ({ data }) => {
   const projects = [...(data.claudeExtras?.projects ?? [])]
     .sort((a, b) => (b.edits ?? 0) - (a.edits ?? 0))
     .slice(0, 5);
-  const max = Math.max(1, ...projects.map((project) => project.edits));
+  const max = Math.max(1, ...projects.map((project) => project.edits ?? 0));
   const extra = (data.claudeExtras?.projectCount ?? projects.length) - projects.length;
 
   return (

@@ -55,6 +55,7 @@ function LeaderboardPage() {
               <input type="search" aria-label="Search by name" placeholder="Search by name" value={query} onChange={(event) => setQuery(event.target.value)} />
             </div>
             {visible.length > 0 ? <LeaderboardTable entries={visible} /> : <p>No name matches this search.</p>}
+            {totals.people > entries.length && <p className="lb-note">This table and its search show the top {entries.length} people.</p>}
             <p className="lb-note">The numbers come from each person's own machine. We do not verify them.</p>
 
             <section className="lb-recaps" aria-labelledby="recaps-heading">

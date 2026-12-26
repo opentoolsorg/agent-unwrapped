@@ -30,6 +30,7 @@ export function LeaderboardTable({ entries }: { entries: RankedEntry[] }) {
             <td className="lb-person">
               <Link to="/w/$id" params={{ id: entry.id }}>{entry.name}</Link>
               <span>{agentSummary(entry.agents)}</span>
+              <span className="lb-narrow">{formatDays(entry.days)}</span>
             </td>
             <td className="lb-num lb-wide">{formatDays(entry.days)}</td>
             <td className="lb-num lb-wide">{formatCount(entry.sessions)}</td>

@@ -69,6 +69,13 @@ test('a person who agrees is saved once, updated on the next run, and can leave'
   assert.equal(existsSync(join(home, '.agent-unwrapped/leaderboard.json')), false);
 });
 
+test('leaving works when the entry is already gone', async () => {
+  const home = tempHome();
+  await offerLeaderboard(story, { prompts: answers({ agree: true, name: 'Asha' }), fetch: website().fetch, home });
+  assert.match(await leaveLeaderboard({ fetch: website().fetch, home }), /removed/);
+  assert.equal(existsSync(join(home, '.agent-unwrapped/leaderboard.json')), false);
+});
+
 test('nothing is sent or stored without consent and a name', async () => {
   for (const reply of [{ agree: false }, { agree: CANCEL }, { agree: true, name: CANCEL }]) {
     const site = website();
