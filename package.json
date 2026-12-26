@@ -5,7 +5,8 @@
   "type": "module",
   "license": "MIT",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
   "bin": {
     "agent-unwrapped": "bin/agent-unwrapped.mjs"
