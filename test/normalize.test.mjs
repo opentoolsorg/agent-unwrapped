@@ -39,9 +39,16 @@ test('builds privacy-preserving offline ccusage arguments', () => {
 });
 
 test('day windows stay at local midnight across daylight-saving changes', () => {
-  const now = new Date('2026-03-10T12:00:00');
-  const start = startOfDayForDays(7, now);
-  assert.equal(start.getHours(), 0);
-  assert.equal(start.getMinutes(), 0);
-  assert.equal(start.getDate(), 4);
+  const prevTz = process.env.TZ;
+  process.env.TZ = 'America/New_York';
+  try {
+    const now = new Date('2026-03-10T12:00:00');
+    const start = startOfDayForDays(7, now);
+    assert.equal(start.getHours(), 0);
+    assert.equal(start.getMinutes(), 0);
+    assert.equal(start.getDate(), 4);
+  } finally {
+    if (prevTz === undefined) delete process.env.TZ;
+    else process.env.TZ = prevTz;
+  }
 });

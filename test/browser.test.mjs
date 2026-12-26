@@ -17,4 +17,5 @@ test('browser pipe rejects promptly when the browser exits before replying', asy
 
 test('findBrowser honors CHROME_PATH before PATH lookup', () => {
   assert.equal(findBrowser([], '', { env: { CHROME_PATH: '/bin/true' }, platform: 'linux' }), '/bin/true');
+  assert.equal(findBrowser([], '', { env: { CHROME_PATH: '/bin/true' }, platform: 'darwin' }), '/bin/true');
 });

@@ -1,0 +1,4 @@
+{"uuid":"u1","type":"user","timestamp":"2026-04-21T10:00:00.000Z","sessionId":"s1","message":{"content":"continue"}}
+{"uuid":"u2","type":"user","timestamp":"2026-04-21T10:01:00.000Z","sessionId":"s1","message":{"content":"continue"}}
+{"uuid":"u3","type":"user","timestamp":"2026-04-21T10:02:00.000Z","sessionId":"s1","message":{"content":"continue"}}
+{"uuid":"a1","type":"assistant","timestamp":"2026-04-21T10:03:00.000Z","sessionId":"s1","message":{"id":"m1","content":[{"type":"text","text":"done now"},{"type":"tool_use","id":"tool1","name":"Write","input":{"file_path":"{{CLAUDE_ROOT}}/workrepo/secret-file.js","content":"a\nb"}}],"usage":{"input_tokens":1,"output_tokens":1}},"cwd":"{{CLAUDE_ROOT}}"}
