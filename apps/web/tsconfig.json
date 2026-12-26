@@ -1,16 +1,17 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
-    "lib": ["ES2022", "WebWorker"],
-    "module": "ESNext",
+    "jsx": "react-jsx",
     "moduleResolution": "Bundler",
-    "strict": true,
+    "module": "ESNext",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "skipLibCheck": true,
+    "strict": true,
     "noEmit": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
-    "allowImportingTsExtensions": true,
-    "baseUrl": "."
+    "verbatimModuleSyntax": false,
+    "types": ["vite/client"]
   },
-  "include": ["src/server/**/*.ts"]
+  "include": ["src"]
 }

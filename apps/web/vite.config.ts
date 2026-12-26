@@ -1,23 +1,14 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vite';
+import { tanstackStart } from '@tanstack/react-start/plugin/vite';
+import viteReact from '@vitejs/plugin-react';
 
-import { tanstackStart } from '@tanstack/react-start/plugin/vite'
-
-import viteReact from '@vitejs/plugin-react'
-import { cloudflare } from '@cloudflare/vite-plugin'
-
-const config = defineConfig({
-  resolve: { tsconfigPaths: true },
+// Cloudflare Vite plugin ships in wrangler deploy path (P3-1); keep default Start build for CI.
+export default defineConfig({
   server: {
-    fs: {
-      allow: ['../..'],
-    },
+    port: 3000,
   },
-  plugins: [
-    cloudflare({ viteEnvironment: { name: 'ssr' } }),
-
-    tanstackStart(),
-    viteReact(),
-  ],
-})
-
-export default config
+  resolve: {
+    tsconfigPaths: true,
+  },
+  plugins: [tanstackStart(), viteReact()],
+});

@@ -1,16 +1,7 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "agent-wrapped-web",
-	"compatibility_date": "2026-12-26",
-	"main": "@tanstack/react-start/server-entry",
-	"observability": {
-		"enabled": true
-	},
-	// Bucket is provisioned in Cloudflare by Prince (production name below).
-	"r2_buckets": [
-		{
-			"binding": "RENDERED_MEDIA",
-			"bucket_name": "agent-wrapped-rendered-media"
-		}
-	]
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agent-wrapped-web",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry"
 }

@@ -1,15 +1,29 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router';
+import { SiteShell } from '../components/layout/SiteShell';
 
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute('/')({
+  head: () => ({
+    meta: [{ title: 'Agent Wrapped' }],
+  }),
+  component: HomePage,
+});
 
-function Home() {
+function HomePage() {
   return (
-    <main>
-      <h1>Agent Wrapped</h1>
-      <p>
-        Agent instructions:{' '}
-        <a href="/skill.md">/skill.md</a>
-      </p>
-    </main>
-  )
+    <SiteShell active="home">
+      <div className="page-hero">
+        <p className="eyebrow">Your coding agents, unwrapped</p>
+        <h1>Discover what you built with AI</h1>
+        <p className="lede">
+          Landing polish ships in a sibling thread — for now jump into the community gallery or install the CLI locally.
+        </p>
+        <div className="hero-actions">
+          <Link to="/explore" className="button primary">
+            Explore community
+          </Link>
+          <code className="install-snippet">npx agent-unwrapped</code>
+        </div>
+      </div>
+    </SiteShell>
+  );
 }
