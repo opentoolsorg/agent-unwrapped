@@ -2,6 +2,8 @@ node_modules/
 wrapped*.html
 agent-unwrapped*.html
 dist/
-packages/video/out/
+.output/
+.wrangler/
+.cloudflare/
 coverage/
 .DS_Store
