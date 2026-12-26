@@ -1,0 +1,11 @@
+# Agent Wrapped web — Cloudflare Workers stub (Phase 3 scaffold only).
+# Prince provisions production resources; agents must not deploy or create D1/R2.
+name = "agent-wrapped-web"
+main = "@tanstack/react-start/server-entry"
+compatibility_date = "2025-09-02"
+compatibility_flags = ["nodejs_compat"]
+
+# Phase 4 (after approval): custom domain agent-wrapped.princepal.dev, D1, R2, secrets.
+# [[d1_databases]]
+# [[r2_buckets]]
+# [vars]
