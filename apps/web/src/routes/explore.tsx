@@ -6,12 +6,13 @@ import { formatCost, formatCount, formatTokens } from '../components/leaderboard
 import { LeaderboardTable } from '../components/leaderboard/LeaderboardTable';
 import { RecapPlayer } from '../components/leaderboard/RecapPlayer';
 import '../components/leaderboard/leaderboard.css';
+import { getSiteUrl } from '../lib/site-url';
 import { fetchLeaderboard } from '../server/leaderboard/functions';
 
 const RECAP_COUNT = 6;
 
 export const Route = createFileRoute('/explore')({
-  loader: () => fetchLeaderboard(),
+  loader: async () => ({ ...(await fetchLeaderboard()), siteOrigin: getSiteUrl() }),
   head: () => ({
     meta: [
       { title: 'Leaderboard — Agent Wrapped' },
@@ -22,7 +23,7 @@ export const Route = createFileRoute('/explore')({
 });
 
 function LeaderboardPage() {
-  const { entries, totals } = Route.useLoaderData();
+  const { entries, totals, siteOrigin } = Route.useLoaderData();
   const [query, setQuery] = useState('');
   const search = query.trim().toLowerCase();
   const ranked = entries.map((entry, index) => ({ ...entry, rank: index + 1 }));
@@ -61,7 +62,9 @@ function LeaderboardPage() {
             <section className="lb-recaps" aria-labelledby="recaps-heading">
               <h2 id="recaps-heading">Play the recaps</h2>
               <div className="lb-recap-grid">
-                {visible.slice(0, RECAP_COUNT).map((entry) => <RecapPlayer key={entry.id} entry={entry} />)}
+                {visible.slice(0, RECAP_COUNT).map((entry) => (
+                  <RecapPlayer key={entry.id} entry={entry} pageUrl={`${siteOrigin}/w/${entry.id}`} />
+                ))}
               </div>
             </section>
           </>

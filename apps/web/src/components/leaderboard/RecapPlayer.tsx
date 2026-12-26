@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createSoundtrack } from '@agent-unwrapped/story/soundtrack';
 import type { LeaderboardEntry } from '../../server/leaderboard/functions';
+import { ShareBar } from '../share/ShareBar';
 import { agentLabel, formatCost, formatCount, formatDays, formatTokens } from './format';
 
 /** Six beats of the soundtrack. */
@@ -52,7 +53,7 @@ function scenesFor(entry: LeaderboardEntry): ReactNode[] {
 }
 
 /** Plays a short recap from the saved numbers, so nobody has to upload a video file. */
-export function RecapPlayer({ entry }: { entry: LeaderboardEntry }) {
+export function RecapPlayer({ entry, pageUrl }: { entry: LeaderboardEntry; pageUrl?: string }) {
   const scenes = scenesFor(entry);
   const last = scenes.length - 1;
   const [scene, setScene] = useState(0);
@@ -117,6 +118,15 @@ export function RecapPlayer({ entry }: { entry: LeaderboardEntry }) {
         <button type="button" className="rp-play" onClick={toggle}>{playing ? 'Pause' : 'Play'}</button>
         <button type="button" onClick={() => setScene(Math.min(last, scene + 1))} disabled={scene === last} aria-label="Next scene">→</button>
       </div>
+      {pageUrl && (
+        <ShareBar
+          compact
+          pageUrl={pageUrl}
+          headline={entry}
+          downloadCardHref={`/api/og/card/${encodeURIComponent(entry.id)}?download=1`}
+          downloadVideoHref={`/api/media/w/${encodeURIComponent(entry.id)}/video`}
+        />
+      )}
     </section>
   );
 }

@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@agent-unwrapped/core": "*",
+    "@agent-unwrapped/shared": "*",
     "@agent-unwrapped/design": "*",
     "@agent-unwrapped/story": "*",
     "@tanstack/react-router": "^1.170.0",

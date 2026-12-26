@@ -1,1 +1,1 @@
-export { render } from './render.mjs';
+export { render, injectExportMeta, buildExportMeta } from './render.mjs';

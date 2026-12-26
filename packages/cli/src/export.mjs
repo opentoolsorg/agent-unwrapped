@@ -1,8 +1,10 @@
-import { chmodSync, mkdirSync, writeFileSync, existsSync, readdirSync, unlinkSync, openSync, closeSync, renameSync } from 'node:fs';
+import { chmodSync, mkdirSync, writeFileSync, existsSync, readdirSync, unlinkSync, openSync, closeSync, renameSync, readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { findBrowser, launch, screenshotFile } from './browser.mjs';
+import { captionsSafeForStory } from '@agent-unwrapped/shared';
+import { injectExportMeta, buildExportMeta } from '@agent-unwrapped/story';
 import {
   captionFor,
   buildCaptions,
@@ -12,6 +14,23 @@ import {
 } from './captions.mjs';
 
 export { captionFor, buildCaptions, formatCaptionsFile, formatMetadataSidecar, EXPORT_FORMATS } from './captions.mjs';
+
+export async function refreshExportShareMeta(story, dir, shareUrl) {
+  const path = join(dir, 'story.html');
+  if (!existsSync(path)) return;
+  const html = readFileSync(path, 'utf8');
+  const next = injectExportMeta(html, buildExportMeta(story, {
+    captions: captionsSafeForStory(story, buildCaptions(story)),
+    shareUrl,
+    files: {
+      card: EXPORT_FORMATS['4x5'].cardFile,
+      cardPortrait: EXPORT_FORMATS['9x16'].cardFile,
+      videoPortrait: 'wrapped-portrait.mp4',
+      videoFeed: 'wrapped-feed.mp4',
+    },
+  }));
+  writePrivate(path, next);
+}
 
 function writePrivate(path, data) {
   const tmp = `${path}.${process.pid}.${randomUUID()}.tmp`;
@@ -144,7 +163,19 @@ export async function exportStory(story, html, outputDir = 'agent-unwrapped-expo
   for (const file of readdirSync(slidesDir)) {
     if (/^\d+\.png$/.test(file)) unlinkSync(join(slidesDir, file));
   }
-  writePrivate(join(dir, 'story.html'), html);
+  const exportHtml = injectExportMeta(
+    html,
+    buildExportMeta(story, {
+      captions: captionsSafeForStory(story, buildCaptions(story)),
+      files: {
+        card: EXPORT_FORMATS['4x5'].cardFile,
+        cardPortrait: EXPORT_FORMATS['9x16'].cardFile,
+        videoPortrait: 'wrapped-portrait.mp4',
+        videoFeed: 'wrapped-feed.mp4',
+      },
+    }),
+  );
+  writePrivate(join(dir, 'story.html'), exportHtml);
   writeTextArtifacts(story, dir);
   const cards = writeCardAssets(story, dir);
   const slideFormat = EXPORT_FORMATS['9x16'];

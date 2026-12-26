@@ -31,6 +31,8 @@ import { Route as ApiOgDemoRouteImport } from './routes/api/og/demo'
 import { Route as DashboardReportWrappedIdRouteImport } from './routes/dashboard/report.$wrappedId'
 import { Route as ApiOgCardIdRouteImport } from './routes/api/og/card.$id'
 import { Route as ApiOgWIdRouteImport } from './routes/api/og/w.$id'
+import { Route as ApiMediaWIdCardRouteImport } from './routes/api/media/w/$id/card'
+import { Route as ApiMediaWIdVideoRouteImport } from './routes/api/media/w/$id/video'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -143,6 +145,16 @@ const ApiOgWIdRoute = ApiOgWIdRouteImport.update({
   path: '/api/og/w/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMediaWIdCardRoute = ApiMediaWIdCardRouteImport.update({
+  id: '/api/media/w/$id/card',
+  path: '/api/media/w/$id/card',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMediaWIdVideoRoute = ApiMediaWIdVideoRouteImport.update({
+  id: '/api/media/w/$id/video',
+  path: '/api/media/w/$id/video',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -167,6 +179,8 @@ export interface FileRoutesByFullPath {
   '/api/og/': typeof ApiOgIndexRoute
   '/api/og/card/$id': typeof ApiOgCardIdRoute
   '/api/og/w/$id': typeof ApiOgWIdRoute
+  '/api/media/w/$id/card': typeof ApiMediaWIdCardRoute
+  '/api/media/w/$id/video': typeof ApiMediaWIdVideoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -189,6 +203,8 @@ export interface FileRoutesByTo {
   '/api/og': typeof ApiOgIndexRoute
   '/api/og/card/$id': typeof ApiOgCardIdRoute
   '/api/og/w/$id': typeof ApiOgWIdRoute
+  '/api/media/w/$id/card': typeof ApiMediaWIdCardRoute
+  '/api/media/w/$id/video': typeof ApiMediaWIdVideoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -214,6 +230,8 @@ export interface FileRoutesById {
   '/api/og/': typeof ApiOgIndexRoute
   '/api/og/card/$id': typeof ApiOgCardIdRoute
   '/api/og/w/$id': typeof ApiOgWIdRoute
+  '/api/media/w/$id/card': typeof ApiMediaWIdCardRoute
+  '/api/media/w/$id/video': typeof ApiMediaWIdVideoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -240,6 +258,8 @@ export interface FileRouteTypes {
     | '/api/og/'
     | '/api/og/card/$id'
     | '/api/og/w/$id'
+    | '/api/media/w/$id/card'
+    | '/api/media/w/$id/video'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -262,6 +282,8 @@ export interface FileRouteTypes {
     | '/api/og'
     | '/api/og/card/$id'
     | '/api/og/w/$id'
+    | '/api/media/w/$id/card'
+    | '/api/media/w/$id/video'
   id:
     | '__root__'
     | '/'
@@ -286,6 +308,8 @@ export interface FileRouteTypes {
     | '/api/og/'
     | '/api/og/card/$id'
     | '/api/og/w/$id'
+    | '/api/media/w/$id/card'
+    | '/api/media/w/$id/video'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -304,6 +328,8 @@ export interface RootRouteChildren {
   ApiOgIndexRoute: typeof ApiOgIndexRoute
   ApiOgCardIdRoute: typeof ApiOgCardIdRoute
   ApiOgWIdRoute: typeof ApiOgWIdRoute
+  ApiMediaWIdCardRoute: typeof ApiMediaWIdCardRoute
+  ApiMediaWIdVideoRoute: typeof ApiMediaWIdVideoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -462,6 +488,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiOgWIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/media/w/$id/card': {
+      id: '/api/media/w/$id/card'
+      path: '/api/media/w/$id/card'
+      fullPath: '/api/media/w/$id/card'
+      preLoaderRoute: typeof ApiMediaWIdCardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/media/w/$id/video': {
+      id: '/api/media/w/$id/video'
+      path: '/api/media/w/$id/video'
+      fullPath: '/api/media/w/$id/video'
+      preLoaderRoute: typeof ApiMediaWIdVideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -525,6 +565,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiOgIndexRoute: ApiOgIndexRoute,
   ApiOgCardIdRoute: ApiOgCardIdRoute,
   ApiOgWIdRoute: ApiOgWIdRoute,
+  ApiMediaWIdCardRoute: ApiMediaWIdCardRoute,
+  ApiMediaWIdVideoRoute: ApiMediaWIdVideoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

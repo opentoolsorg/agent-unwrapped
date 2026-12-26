@@ -23,8 +23,34 @@
 <button type="button" id="sound">music: off</button><button type="button" id="pause">play</button><button type="button" id="cardbtn">card</button>
 </div>
 </div>
+<div id="confetti-root" class="confetti-root" aria-hidden="true"></div>
+<div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
+<div id="share-sheet" class="ending-sheet" hidden role="dialog" aria-label="Share your Wrapped">
+<button type="button" class="sheet-close" data-close-sheet aria-label="Close">×</button>
+<p class="sheet-kicker">Post your link</p>
+<label class="sharebar-label">Caption <textarea data-caption rows="3" spellcheck="true"></textarea></label>
+<div class="share-grid" id="sharebar">
+<button type="button" data-share="twitter">X</button>
+<button type="button" data-share="linkedin">LinkedIn</button>
+<button type="button" data-share="threads">Threads</button>
+<button type="button" data-share="bluesky">Bluesky</button>
+<button type="button" data-share="reddit">Reddit</button>
+<button type="button" data-share="whatsapp">WhatsApp</button>
+</div>
+<button type="button" class="sharebtn sheet-copy" data-share="copy-link" data-label="Copy link">Copy link</button>
+<p class="sheet-note">The link opens your Wrapped. Attach <code>wrapped-portrait.mp4</code> and your card on X and LinkedIn — intents cannot upload files.</p>
+</div>
+<div id="save-sheet" class="ending-sheet" hidden role="dialog" aria-label="Save image">
+<button type="button" class="sheet-close" data-close-sheet aria-label="Close">×</button>
+<p class="sheet-kicker">Save image</p>
+<div class="save-preview" aria-hidden="true"><canvas id="save-preview" width="270" height="338"></canvas></div>
+<div class="save-formats" id="save-formats"></div>
+<p class="sheet-note" id="save-hint">Best for feed posts</p>
+<button type="button" class="sharebtn sheet-copy" id="save-download">Download card image</button>
+</div>
 <script>
 const story = /*__STORY__*/null;
+const exportMeta = /*__EXPORT_META__*/null;
 const $=(s,r=document)=>r.querySelector(s);
 const esc=(x)=>String(x??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const compact=(n)=>new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(n||0);
@@ -87,7 +113,7 @@ function makeSlides(s){
   {tone:'paper',name:'cover',html:`<div class="kicker">${year} wrapped</div><div class="huge">Your<br>agents,<br>unwrapped.</div>${calendar(s)}<div class="start"><button type="button" class="sharebtn primary" id="start">▶ Play with music</button><button type="button" class="sharebtn" id="startsilent">Play without music</button></div>`},
   ...slides,
   {tone:beforeArchetype==='accent'?'paper':'accent',name:'archetype',html:`<div class="kicker">your archetype</div><div class="badge"><i aria-hidden="true">›_</i>${esc(arch.name)}</div><div class="quote">${esc(arch.line)}</div>`},
-  {tone:'ink',name:'share',html:`<div class="kicker">share it</div><canvas id="card" width="540" height="675" role="img" aria-label="Your share card"></canvas><div class="start"><button type="button" class="sharebtn primary" id="download">save image</button><button type="button" class="sharebtn" id="copy">copy caption</button></div>`},
+  {tone:'ink',name:'share',html:`<div class="ending"><div class="kicker">your summary</div><div class="ending-card"><canvas id="card" width="540" height="675" role="img" aria-label="Your share card"></canvas></div><div class="ending-primary"><button type="button" class="sharebtn ending-cta primary" id="ending-share">Share</button><button type="button" class="sharebtn ending-cta outline" id="ending-save">Save image</button></div><div class="ending-secondary"><button type="button" class="ending-link" id="ending-replay">↺ Replay</button><a class="ending-link make" href="https://github.com/opentoolsorg/agent-unwrapped" target="_blank" rel="noopener">Make yours →</a></div></div>`},
  ];
 }
 const params=new URLSearchParams(location.search);if(params.has('manual')||params.has('still'))document.body.classList.add('manual');if(params.has('export'))document.body.classList.add('export');
@@ -133,7 +159,7 @@ function show(n){
  slides.forEach((el,i)=>el.classList.toggle('active',i===cur));barsEls.forEach((el,i)=>{el.className=i<cur?'done':''});
  void progress.offsetWidth;barsEls[cur].className='now';
  $('#stage').dataset.tone=deck[cur].tone;$('#count').textContent=`${String(cur+1).padStart(2,'0')} / ${slides.length}`;
- countUp(slides[cur]);if(cur===slides.length-1)drawCard();if(changed)soundtrack.chime();sync();
+ countUp(slides[cur]);if(cur===slides.length-1){drawCard();if(changed&&window.__endingConfetti)window.__endingConfetti()}if(changed)soundtrack.chime();sync();
 }
 function play(withMusic){music=withMusic;playing=true;show(cur===slides.length-1?0:cur===0?1:cur)}
 function togglePlay(){if(playing){playing=false;sync()}else play(music)}
@@ -143,8 +169,8 @@ $('#stage').addEventListener('click',e=>{if(e.target.closest('button'))return;co
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);if(e.key===' '&&!e.target.closest('button')){e.preventDefault();togglePlay()}if(e.key==='p')togglePlay();if(e.key==='m')toggleMusic();if(e.key==='s')show(slides.length-1)});
 document.addEventListener('visibilitychange',sync);
 $('#start').onclick=()=>play(true);$('#startsilent').onclick=()=>play(false);$('#pause').onclick=togglePlay;$('#sound').onclick=toggleMusic;$('#cardbtn').onclick=()=>show(slides.length-1);
-$('#download').onclick=()=>{const a=document.createElement('a');a.download='agent-unwrapped-card.png';a.href=$('#card').toDataURL('image/png');a.click()};
-$('#copy').onclick=async()=>{const btn=$('#copy');const label=btn.textContent;try{await navigator.clipboard.writeText(caption(story));btn.textContent='copied!'}catch{btn.textContent='copy failed'}setTimeout(()=>{btn.textContent=label},1400)};
+/*__STORY_SHARE__*/
+initShareBar();
 show(Number(params.get('slide'))||0);
 </script>
 </body>
