@@ -9,9 +9,12 @@
     "./dates": "./src/dates.mjs",
     "./normalize": "./src/normalize.mjs",
     "./demo": "./src/demo.mjs",
-    "./periods": "./src/periods.mjs",
     "./archetype": "./src/archetype.mjs",
-    "./team": "./src/team.mjs"
+    "./team": "./src/team.mjs",
+    "./periods": "./src/periods.mjs",
+    "./hourly": "./src/hourly.mjs",
+    "./pricing": "./src/pricing.mjs",
+    "./conversation-insights": "./src/conversation-insights.mjs"
   },
   "files": [
     "src"
