@@ -187,18 +187,26 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
   writeFileSync(out, html, { mode: 0o600 });
   chmodSync(out, 0o600);
   let exportMessage = '';
+  let exportDir = null;
+  let publishedUrl = null;
   if (opts.export) {
     try {
       const { exportStory } = await import('./export.mjs');
       const exported = await exportStory(story, html, opts.exportDir || 'agent-unwrapped-export');
+      exportDir = exported.dir;
       exportMessage = `\n  export: ${exported.dir}`;
-      const { maybePublishAfterExport } = await import('./publish.mjs');
+      const { maybePublishAfterExport, readPublishUrl } = await import('./publish.mjs');
       exportMessage += await maybePublishAfterExport({
         opts,
         story,
         exportDir: exported.dir,
         ask: deps.ask,
       });
+      publishedUrl = readPublishUrl(exported.dir);
+      if (publishedUrl) {
+        const { refreshExportShareMeta } = await import('./export.mjs');
+        await refreshExportShareMeta(story, exported.dir, publishedUrl);
+      }
     } catch (error) {
       exportMessage = `\n  export skipped: ${error.message}`;
     }
@@ -207,19 +215,37 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
   if (opts.video && !opts.noVideo) {
     try {
       const { renderStoryVideo } = await import('./video.mjs');
-      const videoDir = opts.exportDir ? resolve(opts.exportDir) : dirname(out);
+      const videoDir = exportDir || (opts.exportDir ? resolve(opts.exportDir) : dirname(out));
       const rendered = await renderStoryVideo(story, { outputDir: videoDir });
       const paths = Object.values(rendered.files).join(', ');
       videoMessage = `\n  video: ${paths}`;
     } catch (error) {
       videoMessage = `\n  video skipped: ${error.message}`;
     }
+    if (exportDir) {
+      const { refreshExportShareMeta } = await import('./export.mjs');
+      await refreshExportShareMeta(story, exportDir, publishedUrl);
+    }
   }
   let leaderboardMessage = '';
   if (interactive && !process.env.CI && !opts.yes && !opts.demo && !opts.noPublish && story.totals.tokens) {
     leaderboardMessage = await (deps.offerLeaderboard || offerLeaderboard)(story, deps, opts.leaderboardName);
   }
+  let shareMessage = '';
+  if (exportDir) {
+    const { runShareEndScreen } = await import('./share-screen.mjs');
+    if (publishedUrl) {
+      const { refreshExportShareMeta } = await import('./export.mjs');
+      await refreshExportShareMeta(story, exportDir, publishedUrl);
+    }
+    shareMessage = await runShareEndScreen({
+      story,
+      exportDir,
+      publishedUrl,
+      skipInteractive: !interactive || opts.yes,
+    });
+  }
   if (!opts.noOpen && !process.env.CI && !process.env.AGENT_UNWRAPPED_NO_OPEN) openFile(out);
-  const stdout = `${(deps.terminalSummary || terminalSummary)(story)}  story: ${out}${exportMessage}${videoMessage}${leaderboardMessage}\n`;
+  const stdout = `${(deps.terminalSummary || terminalSummary)(story)}  story: ${out}${exportMessage}${videoMessage}${shareMessage}${leaderboardMessage}\n`;
   return { stdout, exitCode: 0, story, out };
 }

@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { chmodSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { validatePublishedWrapped } from '@agent-unwrapped/shared';
 
@@ -78,6 +78,19 @@ export function publishUploadBody(bundle) {
     publishedAt: bundle.publishedAt,
     wrapped: bundle.stats,
   };
+}
+
+export function readPublishUrl(exportDir) {
+  const path = join(exportDir, 'publish.json');
+  if (!existsSync(path)) return null;
+  try {
+    const bundle = JSON.parse(readFileSync(path, 'utf8'));
+    if (bundle.visibility === 'local') return null;
+    const site = (process.env.AGENT_WRAPPED_SITE_URL || 'https://agent-wrapped.princepal.dev').replace(/\/$/, '');
+    return bundle.url || (bundle.id ? `${site}/w/${bundle.id}` : null);
+  } catch {
+    return null;
+  }
 }
 
 export function writePublishBundle(exportDir, bundle) {

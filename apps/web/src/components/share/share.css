@@ -1,0 +1,68 @@
+.aw-share {
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+  border: 1.5px solid var(--aw-ink, #eae7f2);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--aw-bg, #090913) 94%, var(--aw-ink, #fff) 6%);
+}
+
+.aw-share-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.aw-share textarea {
+  width: 100%;
+  min-height: 4.5rem;
+  resize: vertical;
+  border: 1.5px solid var(--aw-ink, #eae7f2);
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.65rem;
+  font: inherit;
+  color: inherit;
+  background: var(--aw-bg, #090913);
+}
+
+.aw-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.aw-share-actions button,
+.aw-share-actions a {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  border: 1.5px solid var(--aw-ink, #eae7f2);
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.aw-share-actions button:hover,
+.aw-share-actions a:hover {
+  background: var(--aw-ink, #eae7f2);
+  color: var(--aw-bg, #090913);
+}
+
+.aw-share-hint {
+  margin: 0.65rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  opacity: 0.8;
+}
+
+.aw-share-compact .aw-share-actions {
+  margin-top: 0;
+}

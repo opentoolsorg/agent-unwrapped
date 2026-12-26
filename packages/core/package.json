@@ -15,7 +15,8 @@
     "./periods": "./src/periods.mjs",
     "./hourly": "./src/hourly.mjs",
     "./pricing": "./src/pricing.mjs",
-    "./conversation-insights": "./src/conversation-insights.mjs"
+    "./conversation-insights": "./src/conversation-insights.mjs",
+    "./captions": "./src/captions.mjs"
   },
   "files": [
     "src"

@@ -28,6 +28,8 @@ test('render includes player controls and share canvas', () => {
   assert.ok(html.includes('canvas id="card"'));
   assert.ok(html.includes('save image'));
   assert.ok(html.includes('copy caption'));
+  assert.ok(html.includes('id="sharebar"'));
+  assert.ok(html.includes('data-share="linkedin"'));
   assert.ok(html.includes('prefers-reduced-motion'));
   assert.ok(html.includes('theme-bar'));
   assert.ok(html.includes('--primary: #3074fe') || html.includes('--primary:#3074fe'));

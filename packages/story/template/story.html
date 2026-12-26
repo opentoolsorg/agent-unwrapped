@@ -25,6 +25,7 @@
 </div>
 <script>
 const story = /*__STORY__*/null;
+const exportMeta = /*__EXPORT_META__*/null;
 const $=(s,r=document)=>r.querySelector(s);
 const esc=(x)=>String(x??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const compact=(n)=>new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(n||0);
@@ -87,7 +88,7 @@ function makeSlides(s){
   {tone:'paper',name:'cover',html:`<div class="kicker">${year} wrapped</div><div class="huge">Your<br>agents,<br>unwrapped.</div>${calendar(s)}<div class="start"><button type="button" class="sharebtn primary" id="start">▶ Play with music</button><button type="button" class="sharebtn" id="startsilent">Play without music</button></div>`},
   ...slides,
   {tone:beforeArchetype==='accent'?'paper':'accent',name:'archetype',html:`<div class="kicker">your archetype</div><div class="badge"><i aria-hidden="true">›_</i>${esc(arch.name)}</div><div class="quote">${esc(arch.line)}</div>`},
-  {tone:'ink',name:'share',html:`<div class="kicker">share it</div><canvas id="card" width="540" height="675" role="img" aria-label="Your share card"></canvas><div class="start"><button type="button" class="sharebtn primary" id="download">save image</button><button type="button" class="sharebtn" id="copy">copy caption</button></div>`},
+  {tone:'ink',name:'share',html:`<div class="kicker">share it</div><canvas id="card" width="540" height="675" role="img" aria-label="Your share card"></canvas><p class="sharebar-hint">Edit the caption, then share. Attach <code>wrapped-portrait.mp4</code> and <code>card.png</code> on X and LinkedIn — intent links cannot upload files.</p><div class="sharebar in-slide" id="sharebar" aria-label="Share and download"><label class="sharebar-label">Caption <textarea data-caption rows="2" spellcheck="true"></textarea></label><div class="sharebar-actions"><button type="button" class="sharebtn primary" id="download">save image</button><button type="button" class="sharebtn" id="copy">copy caption</button><button type="button" class="sharebtn" data-share="twitter" data-label="X">X</button><button type="button" class="sharebtn" data-share="linkedin" data-label="LinkedIn">LinkedIn</button><button type="button" class="sharebtn" data-share="threads" data-label="Threads">Threads</button><button type="button" class="sharebtn" data-share="bluesky" data-label="Bluesky">Bluesky</button><button type="button" class="sharebtn" data-share="reddit" data-label="Reddit">Reddit</button><button type="button" class="sharebtn" data-share="copy" data-label="Copy link">Copy link</button><button type="button" class="sharebtn" data-native-share hidden>Share…</button><a class="sharebtn" data-download="card" download="card.png">Card PNG</a><a class="sharebtn" data-download="cardPortrait" download="card-9x16.png">Card 9×16</a><a class="sharebtn" data-download="videoPortrait" download="wrapped-portrait.mp4">Video</a><a class="sharebtn" data-download="videoFeed" download="wrapped-feed.mp4">Video 4:5</a></div></div>`},
  ];
 }
 const params=new URLSearchParams(location.search);if(params.has('manual')||params.has('still'))document.body.classList.add('manual');if(params.has('export'))document.body.classList.add('export');
@@ -145,6 +146,8 @@ document.addEventListener('visibilitychange',sync);
 $('#start').onclick=()=>play(true);$('#startsilent').onclick=()=>play(false);$('#pause').onclick=togglePlay;$('#sound').onclick=toggleMusic;$('#cardbtn').onclick=()=>show(slides.length-1);
 $('#download').onclick=()=>{const a=document.createElement('a');a.download='agent-unwrapped-card.png';a.href=$('#card').toDataURL('image/png');a.click()};
 $('#copy').onclick=async()=>{const btn=$('#copy');const label=btn.textContent;try{await navigator.clipboard.writeText(caption(story));btn.textContent='copied!'}catch{btn.textContent='copy failed'}setTimeout(()=>{btn.textContent=label},1400)};
+/*__STORY_SHARE__*/
+initShareBar();
 show(Number(params.get('slide'))||0);
 </script>
 </body>

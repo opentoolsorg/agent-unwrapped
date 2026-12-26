@@ -85,6 +85,17 @@ body.theme-terminal .big{font-size:12cqw}
 #card{width:auto;max-width:100%;height:62cqh;align-self:center;border-radius:16px}
 
 .start{display:flex;flex-wrap:wrap;gap:10px}
+.sharebar{margin:10px 0 0;padding:12px 14px;border:1.5px solid var(--ink);border-radius:18px;background:color-mix(in srgb,var(--bg) 92%,var(--ink) 8%)}
+.slide.share{overflow:auto}
+.slide.share #card{height:42cqh;max-height:320px}
+.slide.share .sharebar-hint{font-size:10px;line-height:1.4;margin:8px 0 0;opacity:.82}
+.slide.share .sharebar textarea{min-height:52px;font-size:12px}
+.slide.share .sharebar-actions .sharebtn{font-size:11px;min-height:38px;padding:0 12px}
+.sharebar-label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.sharebar textarea{width:100%;min-height:72px;resize:vertical;border:1.5px solid var(--ink);border-radius:12px;padding:10px 12px;font:inherit;background:var(--bg);color:inherit}
+.sharebar-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sharebar-actions a.sharebtn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.sharebar-hint{margin:10px 0 0;font-size:11px;line-height:1.45;opacity:.78}
 .controls{position:absolute;left:20px;right:20px;bottom:14px;display:flex;align-items:center;gap:8px;z-index:6}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--mark);outline-offset:2px}

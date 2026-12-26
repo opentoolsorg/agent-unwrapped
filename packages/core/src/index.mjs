@@ -27,6 +27,7 @@ export {
   periodMetaFromWindows,
   attachCompareTotals,
 } from './periods.mjs';
+export { agentLabel, buildCaptions, buildCaptionsFromHeadline } from './captions.mjs';
 export {
   ARCHETYPES,
   archetypeBadgeImageUrl,
