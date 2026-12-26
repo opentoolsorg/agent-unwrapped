@@ -1,12 +1,26 @@
-# Agent Wrapped web — Wrangler stub (P3-1 adds the TanStack Start worker entry).
-# D1 binding only in this PR; Prince must create the database (see migrations/README.md).
+# Minimal Worker config for apps/web (P3-1 extends D1/R2/assets).
+# P4-1: GitHub OAuth env — placeholders only; real values via `wrangler secret put`.
 
 name = "agent-wrapped-web"
-compatibility_date = "2024-12-01"
+compatibility_date = "2025-09-02"
+compatibility_flags = ["nodejs_compat"]
+main = "@tanstack/react-start/server-entry"
 
-# Placeholder until @princepal9120 runs: npx wrangler d1 create agent-wrapped
-[[d1_databases]]
-binding = "DB"
-database_name = "agent-wrapped"
-database_id = "00000000-0000-0000-0000-000000000001"
-migrations_dir = "migrations"
+[vars]
+# Public site origin (no trailing slash). Override per environment.
+AUTH_BASE_URL = "https://agent-wrapped.princepal.dev"
+
+# --- Prince: set secrets (never commit values) ---
+# wrangler secret put GITHUB_CLIENT_ID
+# wrangler secret put GITHUB_CLIENT_SECRET
+# wrangler secret put AUTH_SECRET
+#
+# GITHUB_CLIENT_ID     — OAuth App client ID
+# GITHUB_CLIENT_SECRET — OAuth App client secret
+# AUTH_SECRET          — >= 32 chars, e.g. `openssl rand -base64 32`
+#
+# Local dev (.dev.vars.example):
+# GITHUB_CLIENT_ID=Ov23li...
+# GITHUB_CLIENT_SECRET=...
+# AUTH_SECRET=...
+# AUTH_BASE_URL=http://localhost:8787
