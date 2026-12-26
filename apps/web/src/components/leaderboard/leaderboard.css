@@ -85,7 +85,12 @@
 .rp-progress span { position: relative; flex: 1; height: 4px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, currentColor 25%, transparent); }
 .rp-progress [data-state='done'],
 .rp:not([data-playing='true']) .rp-progress [data-state='current'] { background: currentColor; }
-.rp[data-playing='true'] .rp-progress [data-state='current']::after { content: ''; position: absolute; inset: 0; background: currentColor; transform-origin: left; animation: rp-fill 3.2s linear both; }
+.rp[data-playing='true'] .rp-progress [data-state='current']::after { content: ''; position: absolute; inset: 0; background: currentColor; transform-origin: left; animation: rp-fill 3.75s linear both; }
+
+.rp-top { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font: 700 0.72rem/1 var(--aw-mono); text-transform: uppercase; }
+.rp-top span { display: flex; align-items: center; gap: 0.5rem; }
+.rp-top i { padding: 0.25rem 0.35rem; border: 1.5px solid currentColor; border-radius: 0.35rem; font-style: normal; }
+.rp-top button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-transform: inherit; cursor: pointer; }
 
 .rp-scene { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
 .rp-scene > * { margin: 0; }

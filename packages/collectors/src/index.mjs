@@ -9,8 +9,6 @@ export {
   defaultRoots,
   findLogs,
   emptyTotals,
-  projectName,
-  projectOf,
   ingest,
   readLogFile,
   readClaudeLogs,
@@ -22,3 +20,4 @@ export {
   buildClaudeExtras,
   readClaudeExtras,
 } from './claude-extras.mjs';
+export { createProjectResolver } from './projects.mjs';

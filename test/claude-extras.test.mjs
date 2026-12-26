@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createProjectResolver } from '@agent-unwrapped/collectors';
 import { materializeClaudeExtrasFixture } from './helpers/fixtures.mjs';
 import {
   buildClaudeExtras,
@@ -72,7 +73,11 @@ test('streak counts consecutive active days', () => {
 test('builds private extras without project or full file names', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'agent-unwrapped-claude-'));
   materializeClaudeExtrasFixture(dir);
-  const extras = await readClaudeExtras({ roots: [dir], private: true });
+  const extras = await readClaudeExtras({
+    roots: [dir],
+    private: true,
+    resolver: createProjectResolver({ home: dir, tempFolders: [] }),
+  });
   assert.equal(extras.prompts, 3);
   assert.equal(extras.catchphrase.text, 'continue');
   assert.equal(extras.linesAdded, 2);

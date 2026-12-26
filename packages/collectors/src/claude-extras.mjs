@@ -1,8 +1,11 @@
 import { createReadStream, existsSync, readdirSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { basename, join } from 'node:path';
+import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { startOfDayForDays } from '@agent-unwrapped/core/dates';
+import { priceModelUsage } from '@agent-unwrapped/core/pricing';
+import { createProjectResolver } from './projects.mjs';
+import { recordTool, startTurn, summarizeTasks } from './tasks.mjs';
 
 // Portions of the session-aggregation approach are adapted from the MIT-licensed
 // claude-unwrapped project (https://github.com/himanshuSri24/claude-unwrapped).
@@ -77,7 +80,8 @@ export function emptyTotals() {
     tools: new Set(),
     toolCounts: {},
     fileEdits: {},
-    projectEdits: {},
+    edits: [],
+    work: new Map(),
     linesWritten: 0,
     linesRemoved: 0,
     bashHeads: {},
@@ -97,7 +101,7 @@ export function emptyTotals() {
 function sessionFor(tot, id, record) {
   let s = tot.sessions.get(id);
   if (!s) {
-    s = { id, cwd: null, events: [], prompts: 0, headless: false, entrypoint: null };
+    s = { id, cwd: null, events: [], prompts: 0, turn: null, headless: false, entrypoint: null };
     tot.sessions.set(id, s);
   }
   if (!s.cwd && typeof record?.cwd === 'string') s.cwd = record.cwd;
@@ -108,38 +112,41 @@ function sessionFor(tot, id, record) {
   return s;
 }
 
-const MARKERS = ['.git', 'package.json', 'pyproject.toml', 'Cargo.toml', 'go.mod', 'pom.xml', 'build.gradle', 'requirements.txt', 'deno.json'];
-const rootCache = new Map();
-
-function isProjectRoot(dir) {
-  if (rootCache.has(dir)) return rootCache.get(dir);
-  let yes = false;
-  try { yes = MARKERS.some((m) => existsSync(join(dir, m))); } catch {}
-  rootCache.set(dir, yes);
-  return yes;
+function countProjectWork(tot, record, sid, work) {
+  const key = `${sid}\n${record.cwd || ''}`;
+  const row = tot.work.get(key) || { sid, cwd: record.cwd, tokens: 0, cost: 0 };
+  row.tokens += work.tokens;
+  row.cost += work.cost;
+  tot.work.set(key, row);
 }
 
-export function projectName(cwd) {
-  if (!cwd) return 'unknown';
-  return basename(String(cwd).replace(/[\\/]+$/, '')) || cwd;
+function messageWork(message) {
+  const usage = {
+    inputTokens: message.usage.input_tokens || 0,
+    outputTokens: message.usage.output_tokens || 0,
+    cacheCreationTokens: message.usage.cache_creation_input_tokens || 0,
+    cacheReadTokens: message.usage.cache_read_input_tokens || 0,
+  };
+  const tokens = Object.values(usage).reduce((sum, value) => sum + value, 0);
+  return { tokens, cost: priceModelUsage(message.model || 'unknown', usage).cost };
 }
 
-export function projectOf(cwd, file) {
-  const norm = (p) => String(p || '').replace(/\\/g, '/').replace(/\/+$/, '');
-  const c = norm(cwd);
-  const f = norm(file);
-  if (!f || f.includes('/.claude/')) return null;
-  const segments = f.split('/');
-  for (let i = segments.length - 1; i > 0; i--) {
-    const dir = segments.slice(0, i).join('/') || '/';
-    if (c && dir.length < c.length) break;
-    if (isProjectRoot(dir)) return segments[i - 1];
+function rankProjects(tot, resolver) {
+  const projects = new Map();
+  const add = (project, field, value) => {
+    if (!project) return;
+    const row = projects.get(project.key) || { name: project.name, edits: 0, tokens: 0, cost: 0 };
+    row[field] += value;
+    projects.set(project.key, row);
+  };
+  const cwdOf = ({ cwd, sid }) => cwd || tot.sessions.get(sid)?.cwd;
+  for (const row of tot.work.values()) {
+    const project = resolver.projectOfFolder(cwdOf(row));
+    add(project, 'tokens', row.tokens);
+    add(project, 'cost', row.cost);
   }
-  if (c && f.toLowerCase().startsWith(c.toLowerCase() + '/')) {
-    const rel = f.slice(c.length + 1).split('/');
-    return rel.length > 1 ? rel[0] : projectName(c);
-  }
-  return segments.length > 1 ? segments[segments.length - 2] : null;
+  for (const edit of tot.edits) add(resolver.projectOfFile(edit.file, cwdOf(edit)), 'edits', 1);
+  return [...projects.values()].sort((a, b) => b.tokens - a.tokens || b.edits - a.edits);
 }
 
 export function ingest(tot, record, { subagent = false, since = 0 } = {}) {
@@ -163,6 +170,7 @@ export function ingest(tot, record, { subagent = false, since = 0 } = {}) {
     const id = msg.id || record.uuid;
     if (msg.usage && id && !tot.messages.has(id)) {
       tot.messages.add(id);
+      countProjectWork(tot, record, sid, messageWork(msg));
       const st = msg.usage.server_tool_use;
       if (st) tot.webSearches += st.web_search_requests || 0;
     }
@@ -178,10 +186,10 @@ export function ingest(tot, record, { subagent = false, since = 0 } = {}) {
         const name = c.name || 'unknown';
         tot.toolCounts[name] = (tot.toolCounts[name] || 0) + 1;
         const input = c.input || {};
+        if (s?.turn) recordTool(s.turn, name, input);
         if (name === 'Task' || name === 'Agent') tot.subagentsSpawned += 1;
         if ((name === 'Write' || name === 'Edit' || name === 'MultiEdit') && input.file_path) {
-          const project = projectOf(record.cwd, input.file_path);
-          if (project) tot.projectEdits[project] = (tot.projectEdits[project] || 0) + 1;
+          tot.edits.push({ file: input.file_path, cwd: record.cwd, sid });
           tot.fileEdits[input.file_path] = (tot.fileEdits[input.file_path] || 0) + 1;
         }
         if (name === 'Write' && input.file_path) {
@@ -210,7 +218,9 @@ export function ingest(tot, record, { subagent = false, since = 0 } = {}) {
   if (record.isMeta || NOT_A_PROMPT.test(text)) return;
   if (s) s.prompts += 1;
   if (s?.headless) return;
-  tot.prompts.push({ t, text, session: sid });
+  const turn = startTurn();
+  if (s) s.turn = turn;
+  tot.prompts.push({ t, text, session: sid, turn });
 }
 
 export async function readLogFile(tot, file, options = {}) {
@@ -325,7 +335,7 @@ function baseName(path) {
   return String(path).split(/[\\/]/).filter(Boolean).pop() || path;
 }
 
-export function buildClaudeExtras(tot, { privateMode = false } = {}) {
+export function buildClaudeExtras(tot, { privateMode = false, resolver = createProjectResolver() } = {}) {
   const all = [...tot.sessions.values()].filter((s) => s.events.length);
   const mine = all.filter((s) => !s.headless);
   const robots = all.filter((s) => s.headless);
@@ -360,7 +370,7 @@ export function buildClaudeExtras(tot, { privateMode = false } = {}) {
   const peakHour = hourCounts.indexOf(Math.max(...hourCounts));
   const files = Object.entries(tot.fileEdits).sort((a, b) => b[1] - a[1]);
   const topFile = files[0] ? { name: privateMode ? 'one file' : baseName(files[0][0]), edits: files[0][1] } : null;
-  let projects = Object.entries(tot.projectEdits).map(([name, edits]) => ({ name, edits })).sort((a, b) => b.edits - a.edits);
+  let projects = rankProjects(tot, resolver);
   if (privateMode) projects = projects.map((p, i) => ({ ...p, name: `project ${String.fromCharCode(65 + (i % 26))}` }));
   const tools = Object.entries(tot.toolCounts).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
   const commands = Object.entries(tot.bashHeads).filter(([name]) => !SHELL_NOISE.has(name)).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([name, count]) => ({ name, count }));
@@ -390,6 +400,7 @@ export function buildClaudeExtras(tot, { privateMode = false } = {}) {
     topFile,
     projects: projects.slice(0, 6),
     projectCount: projects.length,
+    ...summarizeTasks(tot.prompts),
     subagents: tot.subagentsSpawned,
     headless: robots.length,
     interrupts: tot.interrupts,
@@ -411,5 +422,5 @@ export async function readClaudeExtras(options = {}) {
   const since = options.since || (options.days ? startOfDayForDays(options.days, options.now ? new Date(options.now) : new Date()).getTime() : 0);
   const raw = await readClaudeLogs(roots, { since });
   if (!raw.files) return null;
-  return buildClaudeExtras(raw, { privateMode: Boolean(options.private) });
+  return buildClaudeExtras(raw, { privateMode: Boolean(options.private), resolver: options.resolver });
 }

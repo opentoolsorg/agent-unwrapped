@@ -38,6 +38,12 @@ function breakdownUsage(model) {
   };
 }
 
+/** The cost of the same tokens when every cached token has the normal input price. */
+function withoutCache(name, usage) {
+  const { inputTokens, outputTokens, cacheCreationTokens, cacheReadTokens } = usage;
+  return priceModelUsage(name, { inputTokens: inputTokens + cacheCreationTokens + cacheReadTokens, outputTokens }).cost;
+}
+
 function mergeModels(target, row, agent, modelNamesSeen) {
   for (const model of row.modelBreakdowns || []) {
     const name = model.modelName || 'unknown';
@@ -48,12 +54,14 @@ function mergeModels(target, row, agent, modelNamesSeen) {
       name,
       tokens: 0,
       cost: 0,
+      cacheSavings: 0,
       agents: new Set(),
       priced: true,
       estimated: false,
     };
     cur.tokens += usage.inputTokens + usage.outputTokens + usage.cacheCreationTokens + usage.cacheReadTokens;
     cur.cost += priced.cost;
+    cur.cacheSavings += withoutCache(name, usage) - priced.cost;
     cur.priced = cur.priced && priced.priced;
     cur.estimated = cur.estimated || priced.estimated;
     if (agent) cur.agents.add(agent);
@@ -224,6 +232,7 @@ export function normalizeCcusage(report, options = {}) {
       topAgent: agentList[0] || null,
       topModel: modelList[0] || null,
       cacheShare: totalTokens ? round(cacheTokens / totalTokens, 4) : 0,
+      cacheSavings: round([...models.values()].reduce((sum, m) => sum + m.cacheSavings, 0)),
       unpricedModels: pricing.unpricedModels,
       estimatedModels: pricing.estimatedModels,
     },

@@ -101,6 +101,7 @@ const highlightsSchema = z.object({
   topAgent: z.unknown().nullable(),
   topModel: z.unknown().nullable(),
   cacheShare: z.number(),
+  cacheSavings: z.number().optional(),
   unpricedModels: z.array(z.string()).optional(),
   estimatedModels: z.array(z.string()).optional(),
 });

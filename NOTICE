@@ -7,5 +7,9 @@ Some Claude Code log-analysis ideas and algorithms may be adapted from
 claude-unwrapped, MIT licensed: https://github.com/himanshuSri24/claude-unwrapped
 Copyright (c) devwithcoffee / claude-unwrapped contributors
 
+Project grouping by git origin, task types and the retry rule are adapted from
+codeburn, MIT licensed: https://github.com/getagentseal/codeburn
+Copyright (c) AgentSeal
+
 This project is not affiliated with or endorsed by Anthropic, OpenAI, ccusage,
-or claude-unwrapped.
+claude-unwrapped, or codeburn.

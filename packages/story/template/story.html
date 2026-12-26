@@ -9,19 +9,18 @@
 </style>
 </head>
 <body class="theme-print">
-<div class="stage" id="stage" aria-label="agent-unwrapped story">
-<div class="stage-inner">
-<div class="orb o1"></div><div class="orb o2"></div><div class="noise"></div><div class="grain" aria-hidden="true"></div>
-<div class="theme-bar" role="group" aria-label="Visual theme">
-<button type="button" data-theme="print" aria-pressed="true">Print</button>
-<button type="button" data-theme="pop" aria-pressed="false">Pop</button>
-<button type="button" data-theme="terminal" aria-pressed="false">Terminal</button>
-</div>
+<div class="stage" id="stage" data-tone="paper" aria-label="agent-unwrapped story">
 <div class="progress" id="progress"></div>
+<div class="topline"><span class="brand"><i aria-hidden="true">›_</i>agent wrapped</span><span class="count" id="count"></span></div>
 <div id="slides"></div>
-<div class="controls"><button type="button" id="pause">pause</button><button type="button" id="cardbtn">card</button></div>
-<div class="watermark">agent-unwrapped · local-first</div>
-<div class="hint">tap right for next · ← → keys · hold to pause</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="controls">
+<div class="theme-bar" role="group" aria-label="Visual theme">
+<button type="button" data-theme="print" aria-pressed="true" aria-label="Print theme"></button>
+<button type="button" data-theme="pop" aria-pressed="false" aria-label="Pop theme"></button>
+<button type="button" data-theme="terminal" aria-pressed="false" aria-label="Terminal theme"></button>
+</div>
+<button type="button" id="sound">music: off</button><button type="button" id="pause">play</button><button type="button" id="cardbtn">card</button>
 </div>
 </div>
 <script>
@@ -32,9 +31,8 @@ const compact=(n)=>new Intl.NumberFormat('en',{notation:'compact',maximumFractio
 const whole=(n)=>new Intl.NumberFormat('en',{maximumFractionDigits:0}).format(n||0);
 const money=(n)=>new Intl.NumberFormat('en',{style:'currency',currency:'USD',maximumFractionDigits:n>=100?0:2}).format(n||0);
 const pct=(n)=>`${Math.round((n||0)*100)}%`;
-const datefmt=(t)=>t?new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
 function agentLabel(id){return {claude:'Claude Code',codex:'Codex',opencode:'OpenCode',amp:'Amp',gemini:'Gemini CLI',copilot:'Copilot CLI',cline:'Cline',goose:'Goose',kilo:'Kilo',kimi:'Kimi',qwen:'Qwen',grok:'Grok'}[id]||id}
-function modelLabel(name){return String(name||'unknown').replace(/^claude-/,'Claude ').replace(/-\d{8}$/,'').replace(/^gpt-/,'GPT-').replaceAll('-',' ')}
+function modelLabel(name){return String(name||'unknown').replace(/-\d{8}$/,'').replace(/^gpt-/,'GPT-').replace(/(\d)-(\d)/g,'$1.$2').replace(/^claude-(\w)/,(_,first)=>`Claude ${first.toUpperCase()}`).replace(/^GPT-([\d.]+)-/,'GPT-$1 ').replace(/^(?!GPT)(.*)$/,label=>label.replaceAll('-',' '))}
 function archetype(s){
  const e=s.claudeExtras||{}; const agents=s.agents?.length||0; const night=(e.hourCounts||[]).slice(22).concat((e.hourCounts||[]).slice(0,5)).reduce((a,b)=>a+b,0);
  if((e.peakParallel||0)>=3)return{name:'The Orchestrator',line:'You did not use one agent. You conducted the whole ensemble.'};
@@ -44,38 +42,109 @@ function archetype(s){
  if((e.avgPromptWords||0)>80)return{name:'The Spec Writer',line:'You do not prompt. You write tiny product requirements documents.'};
  return{name:'The Builder',line:'Heads down, agents on, diffs out.'};
 }
-function rows(items,fmt){return `<div class="list">${items.map((x,i)=>`<div class="item"><span>${i+1}. ${esc(fmt(x).label)}</span><b class="num">${esc(fmt(x).value)}</b></div>`).join('')}</div>`}
-function bars(agents){const colors=['#3074fe','#48d1ff','#9ae600','#ffd166','#ff6b4a','#9b5cff'];return `<div class="bar">${agents.map((a,i)=>`<span style="width:${Math.max(2,(a.share||0)*100)}%;background:${colors[i%colors.length]}"></span>`).join('')}</div>`}
-function calendar(s){const vals=(s.daily||[]).slice(-98);const max=Math.max(1,...vals.map(d=>d.tokens));return `<div class="calendar">${vals.map(d=>`<i class="day l${Math.ceil((d.tokens/max)*4)}" title="${esc(d.date)}"></i>`).join('')}</div>`}
-/*__PROJECTS_HELPERS__*/
+const FORMATS={compact,whole,money};
+/** A number that counts up when its slide opens. The final value is always in the page. */
+function count(n,format='whole'){return `<span data-count="${Number(n)||0}" data-format="${format}">${FORMATS[format](n)}</span>`}
+function meter(items){return `<ul class="meter">${items.map((x,i)=>`<li style="--i:${i}"><span>${x.label}</span><b>${x.value}</b>${x.note?`<small>${x.note}</small>`:''}<i><u style="width:${Math.max(2,Math.min(100,(x.share||0)*100))}%"></u></i></li>`).join('')}</ul>`}
+function pills(items){return `<div class="pills">${items.filter(Boolean).map(x=>`<span>${x}</span>`).join('')}</div>`}
+function calendar(s){const vals=(s.daily||[]).slice(-98);const max=Math.max(1,...vals.map(d=>d.tokens));return `<div class="calendar">${vals.map((d,i)=>`<i style="--i:${i};--level:${Math.ceil((d.tokens/max)*4)}" title="${esc(d.date)}"></i>`).join('')}</div>`}
+function clockLabel(hour){return `${hour%12||12} ${hour<12?'am':'pm'}`}
+function clock(hours){const max=Math.max(1,...hours);const peak=hours.indexOf(max);return `<div class="clock">${hours.map((n,i)=>`<i class="${i===peak?'peak':''}" style="--i:${i};height:${Math.max(3,n/max*100)}%"></i>`).join('')}</div><div class="axis"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>11 pm</span></div>`}
+function dayLabel(iso){return new Date(`${iso}T12:00:00`).toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+/*__STORY_HELPERS__*/
 function caption(s){const top=s.highlights?.topAgent?agentLabel(s.highlights.topAgent.id):'AI agents';const arch=archetype(s).name;return `My ${new Date(story.generatedAt||Date.now()).getFullYear()} agent-unwrapped: ${compact(s.totals.tokens)} tokens across ${s.agents.length} coding agent${s.agents.length===1?'':'s'}, led by ${top}. ${money(s.totals.cost)} at API prices. I am ${arch}.`;}
-function slide(html,cls=''){return `<section class="slide ${cls}">${html}</section>`}
-function makeSlides(s){
- const out=[];const arch=archetype(s);const year=new Date(s.generatedAt||Date.now()).getFullYear();
- out.push(slide(`<div class="tape">local first</div><div class="kicker">${year} wrapped</div><div class="huge">your<br><span class="gradient">agents</span><br>unwrapped</div><div class="muted">Every token, streak, agent and late-night shipping session already on this machine.</div>`,'cover'));
- if(s.agents?.length)out.push(slide(`<div class="kicker">the lineup</div><div class="big">${s.agents.length} agent${s.agents.length===1?'':'s'}<br>one mission</div>${bars(s.agents)}${rows(s.agents.slice(0,5),a=>({label:agentLabel(a.id),value:`${compact(a.tokens)} · ${pct(a.share)}`}))}`));
- out.push(slide(`<div class="kicker">tokens</div><div class="huge">${compact(s.totals.tokens)}</div><div class="quote">tokens moved through your coding agents.</div><div class="row wrap"><span class="pill">${compact(s.totals.inputTokens)} input</span><span class="pill">${compact(s.totals.outputTokens)} output</span><span class="pill">${pct(s.highlights.cacheShare)} cache</span></div>`));
- out.push(slide(`<div class="kicker">api-equivalent cost</div><div class="huge amber">${money(s.totals.cost)}</div><div class="quote">what this usage would cost at public API prices.</div><div class="muted">Not your subscription bill. Just the metered shape of the work.</div>`));
- if(s.totals.activeDays)out.push(slide(`<div class="kicker">consistency</div><div class="big">${s.totals.activeDays}<span class="pink"> active days</span></div>${calendar(s)}<div class="muted">${s.range.days?`${datefmt(s.range.first)} → ${datefmt(s.range.last)}`:''}</div>`));
- if(s.highlights?.peakDay)out.push(slide(`<div class="kicker">peak day</div><div class="big cyan">${esc(s.highlights.peakDay.date)}</div><div class="huge">${compact(s.highlights.peakDay.tokens)}</div><div class="quote">tokens in one day.</div>${s.highlights.peakMonth?`<div class="pill">biggest month: ${esc(s.highlights.peakMonth.month)}</div>`:''}`));
- if(s.models?.length)out.push(slide(`<div class="kicker">model mix</div><div class="big">the brains<br>behind it</div>${rows(s.models.slice(0,5),m=>({label:modelLabel(m.name),value:compact(m.tokens)}))}`));
- {const pdata=prepareProjectsSection(s);if(pdata){const inner=projectsSlideInner(pdata,esc,whole,projectEditBars);if(inner)out.push(slide(inner))}}
- if(s.claudeExtras){
-  const e=s.claudeExtras;
-  if(e.hours)out.push(slide(`<div class="kicker">claude time</div><div class="huge">${Math.round(e.hours)}<span class="pink">h</span></div><div class="quote">with Claude in active sessions.</div><div class="row wrap"><span class="pill">${e.peakParallel||1} at once</span><span class="pill">${e.headless||0} headless runs</span><span class="pill">${e.streak?.days||0}-day streak</span></div>`));
-  if(e.catchphrase)out.push(slide(`<div class="kicker">your catchphrase</div><div class="word">“${esc(e.catchphrase.text)}”</div><div class="big">×${e.catchphrase.count}</div><div class="muted">Repeated enough times that even Claude probably heard it in your voice.</div>`));
-  if(e.linesAdded||e.tools?.length)out.push(slide(`<div class="kicker">the work</div><div class="big"><span class="accent">${whole(e.linesAdded)}</span> lines in<br><span class="pink">${whole(e.linesRemoved)}</span> lines out</div>${rows((e.tools||[]).slice(0,4),t=>({label:t.name,value:t.count}))}`));
- }
- out.push(slide(`<div class="kicker">your archetype</div><div class="avatar">${esc(arch.name.slice(4,5)||'A')}</div><div class="big gradient">${esc(arch.name)}</div><div class="quote">${esc(arch.line)}</div>`));
- out.push(slide(`<div class="kicker">share card</div><div class="phone"><canvas id="card" width="540" height="675" style="width:100%;height:auto;border-radius:18px"></canvas></div><div class="shareactions"><button class="sharebtn primary" id="download">save image</button><button class="sharebtn" id="copy">copy caption</button></div><div class="mini">Caption: ${esc(caption(s))}</div>`,'share'));
- return out;
+function taskSlide(e){
+ const top=(e.tasks||[]).filter(t=>t.name!=='talking').slice(0,5);if(!top.length||e.prompts<10)return null;
+ return `<div class="kicker">what you asked for</div><div class="big">Mostly<br>${esc(top[0].name)}.</div>${meter(top.map(t=>({label:esc(t.name),value:pct(t.share),share:t.share/top[0].share})))}${e.firstTryRate?pills([`${pct(e.firstTryRate)} of edit tasks needed no redo`]):''}`;
 }
-const host=$('#slides');host.innerHTML=makeSlides(story).join('');const slides=[...host.children];const progress=$('#progress');progress.innerHTML=slides.map(()=>'<i></i>').join('');const barsEls=[...progress.children];let cur=0,paused=false,held=false,timer=null;const params=new URLSearchParams(location.search);if(params.has('manual')||params.has('still'))document.body.classList.add('manual');if(params.has('export'))document.body.classList.add('export');
-function drawCard(){const c=$('#card');if(!c)return;const ctx=c.getContext('2d'),W=c.width,H=c.height;const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#15132a');g.addColorStop(.55,'#0b0b16');g.addColorStop(1,'#092535');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.fillStyle='#ff4d9d';ctx.fillRect(-30,34,W+60,54);ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-.05);ctx.translate(-W/2,-H/2);ctx.restore();ctx.fillStyle='#120815';ctx.font='900 24px system-ui';ctx.fillText('AGENT-UNWRAPPED',32,68);ctx.fillStyle='#52e5ff';ctx.font='800 20px system-ui';ctx.fillText(`${new Date(story.generatedAt||Date.now()).getFullYear()} WRAPPED`,32,128);ctx.fillStyle='#fff';ctx.font='950 108px system-ui';ctx.fillText(compact(story.totals.tokens),28,238);ctx.font='800 25px system-ui';ctx.fillText('TOKENS',32,278);ctx.fillStyle='#ffd166';ctx.font='950 64px system-ui';ctx.fillText(money(story.totals.cost),28,356);ctx.fillStyle='#aaa3bd';ctx.font='600 22px system-ui';ctx.fillText(`${story.totals.activeDays} active days · ${story.agents.length} agents`,32,404);const arch=archetype(story);ctx.fillStyle='#b7ff4d';ctx.font='900 40px system-ui';ctx.fillText(arch.name,28,498);ctx.fillStyle='#eee';ctx.font='600 20px system-ui';const words=arch.line.split(' ');const lines=[];let line='';for(const word of words){const next=line?line+' '+word:word;if(ctx.measureText(next).width>470&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);lines.slice(0,2).forEach((text,i)=>ctx.fillText(text,32,540+i*28));ctx.fillStyle='#ffffff60';ctx.font='700 18px system-ui';ctx.fillText('npx agent-unwrapped',32,H-44);}
-function show(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach((el,i)=>el.classList.toggle('active',i===cur));barsEls.forEach((el,i)=>{el.className=i<cur?'done':i===cur?'now':''});clearTimeout(timer);drawCard();if(!paused&&!held&&!document.body.classList.contains('manual')&&cur<slides.length-1)timer=setTimeout(()=>show(cur+1),5000)}
-document.querySelectorAll('.theme-bar button').forEach(btn=>{btn.addEventListener('click',e=>{e.stopPropagation();const theme=btn.dataset.theme;document.body.className='theme-'+theme;document.querySelectorAll('.theme-bar button').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'))})});
-$('#stage').addEventListener('click',e=>{if(e.target.closest('button'))return;const r=e.currentTarget.getBoundingClientRect();show(cur+(e.clientX-r.left>r.width/2?1:-1))});addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(cur+1)}if(e.key==='ArrowLeft')show(cur-1);if(e.key==='p'){paused=!paused;show(cur)}if(e.key==='s')show(slides.length-1)});$('#pause').onclick=()=>{paused=!paused;$('#pause').textContent=paused?'play':'pause';show(cur)};$('#cardbtn').onclick=()=>show(slides.length-1);document.addEventListener('pointerdown',()=>{held=true;clearTimeout(timer)});document.addEventListener('pointerup',()=>{if(held){held=false;show(cur)}});
-document.addEventListener('click',async e=>{if(e.target.id==='download'){drawCard();const a=document.createElement('a');a.download='agent-unwrapped-card.png';a.href=$('#card').toDataURL('image/png');a.click()}if(e.target.id==='copy'){const btn=e.target;const label=btn.textContent;try{await navigator.clipboard.writeText(caption(story));btn.textContent='copied!'}catch{btn.textContent='copy failed'}setTimeout(()=>{btn.textContent=label},1400)}});
+function parallelSlide(e){
+ const tiles=Math.min(12,e.peakParallel||1);
+ const details=pills([e.headless&&`${whole(e.headless)} headless runs`,e.subagents&&`${whole(e.subagents)} subagents`,e.streak?.days>1&&`${e.streak.days}-day streak`]);
+ if(tiles<2)return `<div class="kicker">claude time</div><div class="huge">${count(Math.round(e.hours))}h</div><div class="quote">with Claude in active sessions.</div>${details}`;
+ return `<div class="kicker">the peak</div><div class="huge">${count(e.peakParallel)} at once</div><div class="quote">Claude sessions at the same time. ${whole(e.hours)} active hours in total.</div><div class="tiles">${Array.from({length:tiles},(_,i)=>`<i style="--i:${i}">›_</i>`).join('')}</div>${details}`;
+}
+/** Returns the slides in play order. Tones alternate, so two slides next to each other never look the same. */
+function makeSlides(s){
+ const e=s.claudeExtras;const h=s.highlights||{};const arch=archetype(s);const year=new Date(s.generatedAt||Date.now()).getFullYear();
+ const words=s.totals.tokens*.75;
+ const middle=[
+  s.agents?.length&&`<div class="kicker">the lineup</div><div class="big">${s.agents.length===1?'One agent.':`${s.agents.length} agents.`}<br>One mission.</div>${meter(s.agents.slice(0,5).map(a=>({label:esc(agentLabel(a.id)),value:`${compact(a.tokens)} · ${pct(a.share)}`,share:a.share/s.agents[0].share})))}`,
+  `<div class="kicker">the tokens</div><div class="huge">${count(s.totals.tokens,'compact')}</div><div class="quote">tokens. That is about ${compact(Math.max(1,Math.round(words/90000)))} novels of text.</div>${meter([{label:'From cache',value:pct(h.cacheShare),share:h.cacheShare},{label:'New',value:pct(1-(h.cacheShare||0)),share:1-(h.cacheShare||0)}])}`,
+  s.totals.cost>0&&`<div class="kicker">at API prices</div><div class="huge">${count(s.totals.cost,'money')}</div><div class="quote">is what this work costs at public API prices.</div>${h.cacheSavings>1?pills([`Cache saved you ${money(h.cacheSavings)}`]):''}<div class="muted">This is not your subscription bill.${h.unpricedModels?.length?` No price is known for ${h.unpricedModels.length} of your models.`:''}</div>`,
+  s.totals.activeDays&&`<div class="kicker">the calendar</div><div class="big">${count(s.totals.activeDays)} active ${s.totals.activeDays===1?'day':'days'}</div>${calendar(s)}${pills([h.peakDay&&`Biggest day: ${dayLabel(h.peakDay.date)}, ${compact(h.peakDay.tokens)}`,e?.streak?.days>1&&`${e.streak.days} days in a row`])}`,
+  e?.prompts>=10&&e.hourCounts&&`<div class="kicker">your clock</div><div class="big">You peak<br>at ${clockLabel(e.hourCounts.indexOf(Math.max(...e.hourCounts)))}.</div>${clock(e.hourCounts)}<div class="muted">${whole(e.prompts)} prompts, by hour of the day.</div>`,
+  prepareProjectsSection(s)&&projectsSlideInner(prepareProjectsSection(s),{esc,whole,compact,meter}),
+  e&&taskSlide(e),
+  e?.hours&&parallelSlide(e),
+  s.models?.length&&`<div class="kicker">the models</div><div class="big">The brains<br>behind it.</div>${meter(s.models.slice(0,5).map(m=>({label:esc(modelLabel(m.name)),value:compact(m.tokens),share:m.tokens/s.models[0].tokens})))}`,
+  e?.linesAdded&&`<div class="kicker">the work</div><div class="big">+${count(e.linesAdded)}<br><span class="mark">−${count(e.linesRemoved)}</span></div><div class="quote">lines, in ${whole(e.files)} files.</div>${pills((e.tools||[]).slice(0,4).map(t=>`${esc(t.name)} ×${whole(t.count)}`))}`,
+  e?.catchphrase&&`<div class="kicker">your catchphrase</div><div class="big phrase">“${esc(e.catchphrase.text)}”</div><div class="quote">You said it ${whole(e.catchphrase.count)} times.</div>`,
+ ].filter(Boolean);
+ const cycle=['ink','paper','accent'];
+ const slides=middle.map((html,i)=>({html,tone:cycle[i%cycle.length]}));
+ const beforeArchetype=slides.at(-1).tone;
+ return [
+  {tone:'paper',name:'cover',html:`<div class="kicker">${year} wrapped</div><div class="huge">Your<br>agents,<br>unwrapped.</div>${calendar(s)}<div class="start"><button type="button" class="sharebtn primary" id="start">▶ Play with music</button><button type="button" class="sharebtn" id="startsilent">Play without music</button></div>`},
+  ...slides,
+  {tone:beforeArchetype==='accent'?'paper':'accent',name:'archetype',html:`<div class="kicker">your archetype</div><div class="badge"><i aria-hidden="true">›_</i>${esc(arch.name)}</div><div class="quote">${esc(arch.line)}</div>`},
+  {tone:'ink',name:'share',html:`<div class="kicker">share it</div><canvas id="card" width="540" height="675" role="img" aria-label="Your share card"></canvas><div class="start"><button type="button" class="sharebtn primary" id="download">save image</button><button type="button" class="sharebtn" id="copy">copy caption</button></div>`},
+ ];
+}
+const params=new URLSearchParams(location.search);if(params.has('manual')||params.has('still'))document.body.classList.add('manual');if(params.has('export'))document.body.classList.add('export');
+const host=$('#slides');const deck=makeSlides(story);
+host.innerHTML=deck.map(({html,name=''})=>`<section class="slide ${name}">${html}</section>`).join('');
+const slides=[...host.children];const progress=$('#progress');progress.innerHTML=slides.map(()=>'<i></i>').join('');const barsEls=[...progress.children];
+const SLIDE_MS=5000;const soundtrack=createSoundtrack();const still=params.has('manual')||params.has('still')||params.has('export')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,playing=false,music=false,timer=null,counting=0;
+function wrapText(ctx,text,width){const lines=[];let line='';for(const word of text.split(' ')){const next=line?line+' '+word:word;if(ctx.measureText(next).width>width&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);return lines}
+function drawCard(){
+ const c=$('#card');const ctx=c.getContext('2d'),W=c.width,H=c.height;const s=story;const arch=archetype(s);
+ const tone=getComputedStyle(document.body);const color=(tone_,part)=>tone.getPropertyValue(`--${tone_}-${part}`).trim();
+ const text=(value,x,y,font,fill)=>{ctx.font=`${font} Archivo, "Arial Black", "Helvetica Neue", Arial, sans-serif`;ctx.fillStyle=fill;ctx.fillText(value,x,y)};
+ ctx.fillStyle=color('paper','bg');ctx.fillRect(0,0,W,H);
+ text('AGENT WRAPPED',34,58,'900 21px',color('paper','ink'));
+ text(String(new Date(s.generatedAt||Date.now()).getFullYear()),W-86,58,'900 21px',color('paper','ink'));
+ text(compact(s.totals.tokens),28,190,'900 122px',color('paper','ink'));
+ text('tokens',34,230,'700 27px',color('paper','muted'));
+ const stats=[[money(s.totals.cost),'at API prices'],[whole(s.totals.sessions),'sessions'],[whole(s.totals.activeDays),'active days']];
+ stats.forEach(([value,label],i)=>{text(value,34+i*166,306,'900 33px',color('paper','ink'));text(label,34+i*166,333,'600 17px',color('paper','muted'))});
+ ctx.fillStyle=color('accent','bg');ctx.beginPath();ctx.roundRect(28,372,W-56,214,22);ctx.fill();
+ text(arch.name,52,440,'900 45px',color('accent','ink'));
+ ctx.font='600 22px Arial';wrapText(ctx,arch.line,W-110).slice(0,3).forEach((line,i)=>text(line,52,482+i*31,'600 22px',color('accent','ink')));
+ text('npx agent-unwrapped',34,H-34,'700 20px',color('paper','muted'));
+}
+function countUp(slide){
+ cancelAnimationFrame(counting);if(still)return;
+ const numbers=[...slide.querySelectorAll('[data-count]')];const started=performance.now();
+ const step=now=>{const t=Math.min(1,(now-started)/1100);const eased=1-(1-t)**4;numbers.forEach(el=>{el.textContent=FORMATS[el.dataset.format](el.dataset.count*eased)});if(t<1)counting=requestAnimationFrame(step)};
+ step(started);
+}
+/** Starts or stops the timer and the music, so they always match the buttons. */
+function sync(){
+ clearTimeout(timer);const last=cur===slides.length-1;
+ document.body.classList.toggle('playing',playing);
+ $('#pause').textContent=playing?'pause':'play';$('#sound').textContent=`music: ${music?'on':'off'}`;$('#sound').setAttribute('aria-pressed',String(music));
+ if(playing&&last)timer=setTimeout(()=>{playing=false;sync()},SLIDE_MS);
+ else if(playing)timer=setTimeout(()=>show(cur+1),SLIDE_MS);
+ if(playing&&music&&!document.hidden)soundtrack.play();else soundtrack.pause(last?2.5:.3);
+}
+function show(n){
+ const next=Math.max(0,Math.min(slides.length-1,n));const changed=next!==cur;cur=next;
+ slides.forEach((el,i)=>el.classList.toggle('active',i===cur));barsEls.forEach((el,i)=>{el.className=i<cur?'done':''});
+ void progress.offsetWidth;barsEls[cur].className='now';
+ $('#stage').dataset.tone=deck[cur].tone;$('#count').textContent=`${String(cur+1).padStart(2,'0')} / ${slides.length}`;
+ countUp(slides[cur]);if(cur===slides.length-1)drawCard();if(changed)soundtrack.chime();sync();
+}
+function play(withMusic){music=withMusic;playing=true;show(cur===slides.length-1?0:cur===0?1:cur)}
+function togglePlay(){if(playing){playing=false;sync()}else play(music)}
+function toggleMusic(){music=!music;if(music&&!playing)play(true);else sync()}
+document.querySelectorAll('.theme-bar button').forEach(btn=>btn.addEventListener('click',()=>{document.body.classList.remove('theme-print','theme-pop','theme-terminal');document.body.classList.add('theme-'+btn.dataset.theme);document.querySelectorAll('.theme-bar button').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));drawCard()}));
+$('#stage').addEventListener('click',e=>{if(e.target.closest('button'))return;const r=e.currentTarget.getBoundingClientRect();show(cur+(e.clientX-r.left>r.width/2?1:-1))});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);if(e.key===' '&&!e.target.closest('button')){e.preventDefault();togglePlay()}if(e.key==='p')togglePlay();if(e.key==='m')toggleMusic();if(e.key==='s')show(slides.length-1)});
+document.addEventListener('visibilitychange',sync);
+$('#start').onclick=()=>play(true);$('#startsilent').onclick=()=>play(false);$('#pause').onclick=togglePlay;$('#sound').onclick=toggleMusic;$('#cardbtn').onclick=()=>show(slides.length-1);
+$('#download').onclick=()=>{const a=document.createElement('a');a.download='agent-unwrapped-card.png';a.href=$('#card').toDataURL('image/png');a.click()};
+$('#copy').onclick=async()=>{const btn=$('#copy');const label=btn.textContent;try{await navigator.clipboard.writeText(caption(story));btn.textContent='copied!'}catch{btn.textContent='copy failed'}setTimeout(()=>{btn.textContent=label},1400)};
 show(Number(params.get('slide'))||0);
 </script>
 </body>
