@@ -1,6 +1,7 @@
 {
   "name": "@agent-unwrapped/story",
   "version": "0.1.0",
+  "private": true,
   "description": "Self-contained interactive HTML story renderer for Agent Wrapped",
   "type": "module",
   "license": "MIT",

@@ -1,6 +1,7 @@
 {
   "name": "@agent-unwrapped/collectors",
   "version": "0.1.0",
+  "private": true,
   "description": "Usage collectors (ccusage, Claude Code logs) for Agent Wrapped",
   "type": "module",
   "license": "MIT",

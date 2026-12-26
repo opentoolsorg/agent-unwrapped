@@ -1,6 +1,7 @@
 {
   "name": "@agent-unwrapped/core",
   "version": "0.1.0",
+  "private": true,
   "description": "Stats aggregation and normalization for Agent Wrapped",
   "type": "module",
   "license": "MIT",

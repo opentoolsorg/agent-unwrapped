@@ -1,6 +1,7 @@
 {
   "name": "@agent-unwrapped/cli",
   "version": "0.1.0",
+  "private": true,
   "description": "CLI entry and onboarding for Agent Wrapped",
   "type": "module",
   "license": "MIT",

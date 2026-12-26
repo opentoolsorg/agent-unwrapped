@@ -77,7 +77,7 @@ Options:
   --export [dir]   write a ready-to-post export folder
   --publish [mode] after export: local, unlisted, or community (skips prompt)
   --no-publish     skip the post-export sharing prompt
-  --video          render MP4s (1080×1920 portrait + 1080×1350 feed) via Remotion; needs FFmpeg
+  --video          render MP4s (1080×1920 portrait + 1080×1350 feed) via Remotion; source checkout only, needs FFmpeg
   --no-video       skip MP4 export (default)
   --demo           made-up demo data, no logs needed
   --out <file>     where to write the story (default: agent-unwrapped.html)

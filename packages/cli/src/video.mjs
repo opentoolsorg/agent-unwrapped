@@ -8,8 +8,8 @@ export async function renderStoryVideo(story, options = {}) {
   try {
     video = await import('@agent-unwrapped/video');
   } catch (error) {
-    const hint = error?.code === 'ERR_MODULE_NOT_FOUND' ? ' Run npm install @agent-unwrapped/video.' : '';
-    throw new Error(`Video export is optional and is not installed.${hint}`, { cause: error });
+    if (error?.code !== 'ERR_MODULE_NOT_FOUND') throw error;
+    throw new Error('Video export is not in the npm package yet. Run it from a source checkout: https://github.com/opentoolsorg/agent-unwrapped', { cause: error });
   }
   return video.renderStoryVideos(story, options);
 }
