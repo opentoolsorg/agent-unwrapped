@@ -3,7 +3,7 @@ export {
   abuseReportReasonSchema,
   deleteWrappedInputSchema,
   unpublishInputSchema,
-} from './types.ts';
+} from './types';
 export type {
   AbuseReportInput,
   AbuseReportReason,
@@ -11,14 +11,14 @@ export type {
   ModerationErrorCode,
   ModerationResult,
   PublishedWrappedSummary,
-} from './types.ts';
+} from './types';
 
-export { unpublishWrapped } from './unpublish.ts';
-export { deleteWrappedPermanently } from './delete-wrapped.ts';
-export { reportAbuse, reportAbuseHttpHandler } from './report-abuse.ts';
-export { requireModerationActor, getStubModerationActor } from './session.ts';
+export { unpublishWrapped } from './unpublish';
+export { deleteWrappedPermanently } from './delete-wrapped';
+export { reportAbuse, reportAbuseHttpHandler } from './report-abuse';
+export { requireModerationActor, getStubModerationActor } from './session';
 export {
   listPublishedForOwner,
   getPublishedSummary,
   listAbuseReportsStub,
-} from './stub-store.ts';
+} from './stub-store';

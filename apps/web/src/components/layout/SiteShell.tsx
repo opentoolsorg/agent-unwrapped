@@ -20,9 +20,18 @@ export function SiteShell({ children, active }: SiteShellProps) {
           <Link to="/explore" className={active === 'explore' ? 'nav-link active' : 'nav-link'}>
             Explore
           </Link>
+          <Link to="/docs" className="nav-link">
+            Docs
+          </Link>
+          <Link to="/archetypes" className="nav-link">
+            Archetypes
+          </Link>
           <a className="nav-link" href="https://github.com/opentoolsorg/agent-unwrapped" rel="noreferrer">
             GitHub
           </a>
+          <Link to="/docs/install" className="nav-link nav-cta">
+            Get started
+          </Link>
         </nav>
       </header>
       <main className="site-main">{children}</main>

@@ -2,8 +2,8 @@ import {
   abuseReportInputSchema,
   type AbuseReportInput,
   type ModerationResult,
-} from './types.ts';
-import { submitAbuseReport as submitInStore } from './stub-store.ts';
+} from './types';
+import { submitAbuseReport as submitInStore } from './stub-store';
 
 /**
  * Queue an abuse report for moderator review.

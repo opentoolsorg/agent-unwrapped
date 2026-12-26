@@ -5,11 +5,19 @@ declare module '@agent-unwrapped/design' {
       surface: string;
       ink: string;
       muted: string;
+      primary: string;
+      primaryDim: string;
       hot: string;
       positive: string;
       violet: string;
       chart: string[];
       agents: Record<string, string>;
+    };
+    colors: {
+      background: string;
+      accent: string;
+      text: string;
+      muted: string;
     };
     typography: {
       fontSans: string;

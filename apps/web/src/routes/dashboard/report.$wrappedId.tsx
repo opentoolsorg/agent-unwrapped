@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
-import { abuseReportReasonSchema } from '../../server/moderation/index.ts';
-import { submitDashboardAbuseReport } from './-server.ts';
+import { abuseReportReasonSchema } from '../../server/moderation/index';
+import { submitDashboardAbuseReport } from './-server';
 
 const REASON_LABELS: Record<string, string> = {
   spam: 'Spam or misleading',

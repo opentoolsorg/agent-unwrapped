@@ -2,8 +2,8 @@ import {
   deleteWrappedInputSchema,
   type ModerationActor,
   type ModerationResult,
-} from './types.ts';
-import { deleteWrappedPermanently as deleteInStore } from './stub-store.ts';
+} from './types';
+import { deleteWrappedPermanently as deleteInStore } from './stub-store';
 
 /**
  * Permanently delete a published Wrapped and its media references.

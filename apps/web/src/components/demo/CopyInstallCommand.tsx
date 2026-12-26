@@ -18,10 +18,12 @@ export function CopyInstallCommand() {
 
   return (
     <div className="aw-copy">
-      <span className="aw-copy-label">Install locally</span>
+      <span className="aw-copy-label">Run locally</span>
       <div className="aw-copy-row">
-        <code className="aw-copy-code">{INSTALL_COMMAND}</code>
-        <button type="button" className="aw-copy-btn" onClick={copy}>
+        <code className="aw-copy-code" id="aw-install-command">
+          {INSTALL_COMMAND}
+        </code>
+        <button type="button" className="aw-copy-btn" onClick={copy} aria-describedby="aw-install-command">
           Copy
         </button>
       </div>

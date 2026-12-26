@@ -15,6 +15,9 @@ export function SiteNav() {
         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
+        <a href="/docs/install" className="aw-sponsor">
+          Get started
+        </a>
         <a href="/dashboard" className="aw-login">
           Login
         </a>

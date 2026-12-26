@@ -79,7 +79,7 @@ export function DocsChrome({ children }: { children: ReactNode }) {
               <Link
                 key={item.to}
                 to={item.to}
-                activeOptions={item.exact ? { exact: true } : undefined}
+                activeOptions={'exact' in item && item.exact ? { exact: true } : undefined}
                 activeProps={{
                   style: {
                     color: tokens.colors.accent,

@@ -19,10 +19,12 @@ import {
 
 describe('@agent-unwrapped/design tokens', () => {
   it('matches the story template accent colors', () => {
-    assert.equal(tokens.color.hot, '#ff4d9d');
-    assert.equal(tokens.color.lime, '#b7ff4d');
-    assert.equal(tokens.color.cyan, '#52e5ff');
-    assert.equal(tokens.color.background, '#080812');
+    assert.equal(tokens.color.primary, '#3074fe');
+    assert.equal(tokens.color.hot, '#ff6b4a');
+    assert.equal(tokens.color.lime, '#9ae600');
+    assert.equal(tokens.color.cyan, '#48d1ff');
+    assert.equal(tokens.color.background, '#0d0d0f');
+    assert.equal(tokens.colors.accent, '#3074fe');
   });
 
   it('defines portrait and feed video formats', () => {
@@ -41,7 +43,7 @@ describe('@agent-unwrapped/design tokens', () => {
     const flat = toCssCustomProperties();
     assert.match(flat['--aw-color-hot'], /^#/);
     assert.ok(Object.keys(flat).length > 40);
-    assert.match(storyRootBlock(), /--hot: #ff4d9d/);
+    assert.match(storyRootBlock(), /--primary: #3074fe/);
     assert.match(toCssRootBlock(), /color-scheme: dark/);
   });
 

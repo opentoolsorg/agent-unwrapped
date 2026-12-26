@@ -47,7 +47,7 @@ export const DemoPreviews = forwardRef<HTMLElement>(function DemoPreviews(_, ref
               className="aw-video-gradient"
               style={{
                 backgroundImage:
-                  'radial-gradient(circle at 30% 20%, rgba(167,139,250,0.35), transparent 50%), radial-gradient(circle at 70% 80%, rgba(52,211,153,0.2), transparent 45%), linear-gradient(180deg, #12121a, #0a0a0f)',
+                  'radial-gradient(circle at 30% 20%, rgba(48,116,254,0.35), transparent 50%), radial-gradient(circle at 70% 80%, rgba(72,209,255,0.18), transparent 45%), linear-gradient(180deg, #151518, #0d0d0f)',
               }}
             />
             <span className="aw-play" aria-hidden>

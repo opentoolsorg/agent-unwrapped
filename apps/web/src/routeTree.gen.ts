@@ -11,6 +11,24 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArchetypesRouteImport } from './routes/archetypes'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DocsRouteRouteImport } from './routes/docs/route'
+import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SkillDotmdRouteImport } from './routes/skill[.]md'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as DashboardWrappedIdRouteImport } from './routes/dashboard/$wrappedId'
+import { Route as DocsIndexRouteImport } from './routes/docs/index'
+import { Route as DocsInstallRouteImport } from './routes/docs/install'
+import { Route as DocsPrivacyRouteImport } from './routes/docs/privacy'
+import { Route as SkillMdRouteImport } from './routes/skill.md'
+import { Route as UUserRouteImport } from './routes/u/$user'
+import { Route as WIdRouteImport } from './routes/w/$id'
+import { Route as ApiOgIndexRouteImport } from './routes/api/og/index'
+import { Route as ApiOgDemoRouteImport } from './routes/api/og/demo'
+import { Route as DashboardReportWrappedIdRouteImport } from './routes/dashboard/report.$wrappedId'
+import { Route as ApiOgCardIdRouteImport } from './routes/api/og/card.$id'
+import { Route as ApiOgWIdRouteImport } from './routes/api/og/w.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +40,245 @@ const ArchetypesRoute = ArchetypesRouteImport.update({
   path: '/archetypes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsRouteRoute = DocsRouteRouteImport.update({
+  id: '/docs',
+  path: '/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillDotmdRoute = SkillDotmdRouteImport.update({
+  id: '/skill.md',
+  path: '/skill.md',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardWrappedIdRoute = DashboardWrappedIdRouteImport.update({
+  id: '/$wrappedId',
+  path: '/$wrappedId',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DocsIndexRoute = DocsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsInstallRoute = DocsInstallRouteImport.update({
+  id: '/install',
+  path: '/install',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsPrivacyRoute = DocsPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const SkillMdRoute = SkillMdRouteImport.update({
+  id: '/skill/md',
+  path: '/skill/md',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UUserRoute = UUserRouteImport.update({
+  id: '/u/$user',
+  path: '/u/$user',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WIdRoute = WIdRouteImport.update({
+  id: '/w/$id',
+  path: '/w/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiOgIndexRoute = ApiOgIndexRouteImport.update({
+  id: '/api/og/',
+  path: '/api/og/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiOgDemoRoute = ApiOgDemoRouteImport.update({
+  id: '/api/og/demo',
+  path: '/api/og/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardReportWrappedIdRoute =
+  DashboardReportWrappedIdRouteImport.update({
+    id: '/report/$wrappedId',
+    path: '/report/$wrappedId',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const ApiOgCardIdRoute = ApiOgCardIdRouteImport.update({
+  id: '/api/og/card/$id',
+  path: '/api/og/card/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiOgWIdRoute = ApiOgWIdRouteImport.update({
+  id: '/api/og/w/$id',
+  path: '/api/og/w/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/docs': typeof DocsRouteRouteWithChildren
   '/archetypes': typeof ArchetypesRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/explore': typeof ExploreRoute
+  '/privacy': typeof PrivacyRoute
+  '/skill.md': typeof SkillDotmdRoute
+  '/dashboard/$wrappedId': typeof DashboardWrappedIdRoute
+  '/docs/install': typeof DocsInstallRoute
+  '/docs/privacy': typeof DocsPrivacyRoute
+  '/skill/md': typeof SkillMdRoute
+  '/u/$user': typeof UUserRoute
+  '/w/$id': typeof WIdRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/docs/': typeof DocsIndexRoute
+  '/api/og/demo': typeof ApiOgDemoRoute
+  '/dashboard/report/$wrappedId': typeof DashboardReportWrappedIdRoute
+  '/api/og/': typeof ApiOgIndexRoute
+  '/api/og/card/$id': typeof ApiOgCardIdRoute
+  '/api/og/w/$id': typeof ApiOgWIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/archetypes': typeof ArchetypesRoute
+  '/explore': typeof ExploreRoute
+  '/privacy': typeof PrivacyRoute
+  '/skill.md': typeof SkillDotmdRoute
+  '/dashboard/$wrappedId': typeof DashboardWrappedIdRoute
+  '/docs/install': typeof DocsInstallRoute
+  '/docs/privacy': typeof DocsPrivacyRoute
+  '/skill/md': typeof SkillMdRoute
+  '/u/$user': typeof UUserRoute
+  '/w/$id': typeof WIdRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/docs': typeof DocsIndexRoute
+  '/api/og/demo': typeof ApiOgDemoRoute
+  '/dashboard/report/$wrappedId': typeof DashboardReportWrappedIdRoute
+  '/api/og': typeof ApiOgIndexRoute
+  '/api/og/card/$id': typeof ApiOgCardIdRoute
+  '/api/og/w/$id': typeof ApiOgWIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/docs': typeof DocsRouteRouteWithChildren
   '/archetypes': typeof ArchetypesRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/explore': typeof ExploreRoute
+  '/privacy': typeof PrivacyRoute
+  '/skill.md': typeof SkillDotmdRoute
+  '/dashboard/$wrappedId': typeof DashboardWrappedIdRoute
+  '/docs/install': typeof DocsInstallRoute
+  '/docs/privacy': typeof DocsPrivacyRoute
+  '/skill/md': typeof SkillMdRoute
+  '/u/$user': typeof UUserRoute
+  '/w/$id': typeof WIdRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/docs/': typeof DocsIndexRoute
+  '/api/og/demo': typeof ApiOgDemoRoute
+  '/dashboard/report/$wrappedId': typeof DashboardReportWrappedIdRoute
+  '/api/og/': typeof ApiOgIndexRoute
+  '/api/og/card/$id': typeof ApiOgCardIdRoute
+  '/api/og/w/$id': typeof ApiOgWIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/archetypes'
+  fullPaths:
+    | '/'
+    | '/docs'
+    | '/archetypes'
+    | '/dashboard'
+    | '/explore'
+    | '/privacy'
+    | '/skill.md'
+    | '/dashboard/$wrappedId'
+    | '/docs/install'
+    | '/docs/privacy'
+    | '/skill/md'
+    | '/u/$user'
+    | '/w/$id'
+    | '/dashboard/'
+    | '/docs/'
+    | '/api/og/demo'
+    | '/dashboard/report/$wrappedId'
+    | '/api/og/'
+    | '/api/og/card/$id'
+    | '/api/og/w/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/archetypes'
-  id: '__root__' | '/' | '/archetypes'
+  to:
+    | '/'
+    | '/archetypes'
+    | '/explore'
+    | '/privacy'
+    | '/skill.md'
+    | '/dashboard/$wrappedId'
+    | '/docs/install'
+    | '/docs/privacy'
+    | '/skill/md'
+    | '/u/$user'
+    | '/w/$id'
+    | '/dashboard'
+    | '/docs'
+    | '/api/og/demo'
+    | '/dashboard/report/$wrappedId'
+    | '/api/og'
+    | '/api/og/card/$id'
+    | '/api/og/w/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/docs'
+    | '/archetypes'
+    | '/dashboard'
+    | '/explore'
+    | '/privacy'
+    | '/skill.md'
+    | '/dashboard/$wrappedId'
+    | '/docs/install'
+    | '/docs/privacy'
+    | '/skill/md'
+    | '/u/$user'
+    | '/w/$id'
+    | '/dashboard/'
+    | '/docs/'
+    | '/api/og/demo'
+    | '/dashboard/report/$wrappedId'
+    | '/api/og/'
+    | '/api/og/card/$id'
+    | '/api/og/w/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DocsRouteRoute: typeof DocsRouteRouteWithChildren
   ArchetypesRoute: typeof ArchetypesRoute
+  DashboardRoute: typeof DashboardRouteWithChildren
+  ExploreRoute: typeof ExploreRoute
+  PrivacyRoute: typeof PrivacyRoute
+  SkillDotmdRoute: typeof SkillDotmdRoute
+  SkillMdRoute: typeof SkillMdRoute
+  UUserRoute: typeof UUserRoute
+  WIdRoute: typeof WIdRoute
+  ApiOgDemoRoute: typeof ApiOgDemoRoute
+  ApiOgIndexRoute: typeof ApiOgIndexRoute
+  ApiOgCardIdRoute: typeof ApiOgCardIdRoute
+  ApiOgWIdRoute: typeof ApiOgWIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,22 +297,183 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArchetypesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skill.md': {
+      id: '/skill.md'
+      path: '/skill.md'
+      fullPath: '/skill.md'
+      preLoaderRoute: typeof SkillDotmdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/$wrappedId': {
+      id: '/dashboard/$wrappedId'
+      path: '/$wrappedId'
+      fullPath: '/dashboard/$wrappedId'
+      preLoaderRoute: typeof DashboardWrappedIdRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/docs/': {
+      id: '/docs/'
+      path: '/'
+      fullPath: '/docs/'
+      preLoaderRoute: typeof DocsIndexRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/docs/install': {
+      id: '/docs/install'
+      path: '/install'
+      fullPath: '/docs/install'
+      preLoaderRoute: typeof DocsInstallRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/docs/privacy': {
+      id: '/docs/privacy'
+      path: '/privacy'
+      fullPath: '/docs/privacy'
+      preLoaderRoute: typeof DocsPrivacyRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/skill/md': {
+      id: '/skill/md'
+      path: '/skill/md'
+      fullPath: '/skill/md'
+      preLoaderRoute: typeof SkillMdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/u/$user': {
+      id: '/u/$user'
+      path: '/u/$user'
+      fullPath: '/u/$user'
+      preLoaderRoute: typeof UUserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/w/$id': {
+      id: '/w/$id'
+      path: '/w/$id'
+      fullPath: '/w/$id'
+      preLoaderRoute: typeof WIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/og/': {
+      id: '/api/og/'
+      path: '/api/og'
+      fullPath: '/api/og/'
+      preLoaderRoute: typeof ApiOgIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/og/demo': {
+      id: '/api/og/demo'
+      path: '/api/og/demo'
+      fullPath: '/api/og/demo'
+      preLoaderRoute: typeof ApiOgDemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/report/$wrappedId': {
+      id: '/dashboard/report/$wrappedId'
+      path: '/report/$wrappedId'
+      fullPath: '/dashboard/report/$wrappedId'
+      preLoaderRoute: typeof DashboardReportWrappedIdRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/api/og/card/$id': {
+      id: '/api/og/card/$id'
+      path: '/api/og/card/$id'
+      fullPath: '/api/og/card/$id'
+      preLoaderRoute: typeof ApiOgCardIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/og/w/$id': {
+      id: '/api/og/w/$id'
+      path: '/api/og/w/$id'
+      fullPath: '/api/og/w/$id'
+      preLoaderRoute: typeof ApiOgWIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface DocsRouteRouteChildren {
+  DocsInstallRoute: typeof DocsInstallRoute
+  DocsPrivacyRoute: typeof DocsPrivacyRoute
+  DocsIndexRoute: typeof DocsIndexRoute
+}
+
+const DocsRouteRouteChildren: DocsRouteRouteChildren = {
+  DocsInstallRoute: DocsInstallRoute,
+  DocsPrivacyRoute: DocsPrivacyRoute,
+  DocsIndexRoute: DocsIndexRoute,
+}
+
+const DocsRouteRouteWithChildren = DocsRouteRoute._addFileChildren(
+  DocsRouteRouteChildren,
+)
+
+interface DashboardRouteChildren {
+  DashboardWrappedIdRoute: typeof DashboardWrappedIdRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+  DashboardReportWrappedIdRoute: typeof DashboardReportWrappedIdRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardWrappedIdRoute: DashboardWrappedIdRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+  DashboardReportWrappedIdRoute: DashboardReportWrappedIdRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DocsRouteRoute: DocsRouteRouteWithChildren,
   ArchetypesRoute: ArchetypesRoute,
+  DashboardRoute: DashboardRouteWithChildren,
+  ExploreRoute: ExploreRoute,
+  PrivacyRoute: PrivacyRoute,
+  SkillDotmdRoute: SkillDotmdRoute,
+  SkillMdRoute: SkillMdRoute,
+  UUserRoute: UUserRoute,
+  WIdRoute: WIdRoute,
+  ApiOgDemoRoute: ApiOgDemoRoute,
+  ApiOgIndexRoute: ApiOgIndexRoute,
+  ApiOgCardIdRoute: ApiOgCardIdRoute,
+  ApiOgWIdRoute: ApiOgWIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

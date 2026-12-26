@@ -1,4 +1,4 @@
-import type { ModerationActor } from './types.ts';
+import type { ModerationActor } from './types';
 
 /**
  * Stub session for dashboard development until GitHub OAuth (P4-1).

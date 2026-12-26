@@ -6,8 +6,8 @@ import {
   unpublishWrapped,
   reportAbuse,
   requireModerationActor,
-} from '../../server/moderation/index.ts';
-import type { ModerationResult, PublishedWrappedSummary } from '../../server/moderation/index.ts';
+} from '../../server/moderation/index';
+import type { ModerationResult, PublishedWrappedSummary } from '../../server/moderation/index';
 
 export const loadDashboardPublished = createServerFn({ method: 'GET' }).handler(
   async (): Promise<PublishedWrappedSummary[]> => {
