@@ -7,11 +7,9 @@
   "exports": {
     ".": "./src/index.mjs",
     "./dates": "./src/dates.mjs",
-    "./periods": "./src/periods.mjs",
     "./normalize": "./src/normalize.mjs",
     "./demo": "./src/demo.mjs",
-    "./hourly": "./src/hourly.mjs",
-    "./conversation-insights": "./src/conversation-insights.mjs"
+    "./archetype": "./src/archetype.mjs"
   },
   "files": [
     "src"

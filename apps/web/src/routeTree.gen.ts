@@ -10,53 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ExploreRouteImport } from './routes/explore'
-import { Route as WIdRouteImport } from './routes/w/$id'
+import { Route as ArchetypesRouteImport } from './routes/archetypes'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ExploreRoute = ExploreRouteImport.update({
-  id: '/explore',
-  path: '/explore',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WIdRoute = WIdRouteImport.update({
-  id: '/w/$id',
-  path: '/w/$id',
+const ArchetypesRoute = ArchetypesRouteImport.update({
+  id: '/archetypes',
+  path: '/archetypes',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/explore': typeof ExploreRoute
-  '/w/$id': typeof WIdRoute
+  '/archetypes': typeof ArchetypesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/explore': typeof ExploreRoute
-  '/w/$id': typeof WIdRoute
+  '/archetypes': typeof ArchetypesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/explore': typeof ExploreRoute
-  '/w/$id': typeof WIdRoute
+  '/archetypes': typeof ArchetypesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/explore' | '/w/$id'
+  fullPaths: '/' | '/archetypes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/explore' | '/w/$id'
-  id: '__root__' | '/' | '/explore' | '/w/$id'
+  to: '/' | '/archetypes'
+  id: '__root__' | '/' | '/archetypes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ExploreRoute: typeof ExploreRoute
-  WIdRoute: typeof WIdRoute
+  ArchetypesRoute: typeof ArchetypesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,18 +58,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/explore': {
-      id: '/explore'
-      path: '/explore'
-      fullPath: '/explore'
-      preLoaderRoute: typeof ExploreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/w/$id': {
-      id: '/w/$id'
-      path: '/w/$id'
-      fullPath: '/w/$id'
-      preLoaderRoute: typeof WIdRouteImport
+    '/archetypes': {
+      id: '/archetypes'
+      path: '/archetypes'
+      fullPath: '/archetypes'
+      preLoaderRoute: typeof ArchetypesRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -87,8 +70,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ExploreRoute: ExploreRoute,
-  WIdRoute: WIdRoute,
+  ArchetypesRoute: ArchetypesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

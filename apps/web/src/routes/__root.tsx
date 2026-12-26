@@ -1,28 +1,54 @@
-import type { ReactNode } from 'react';
-import { Outlet, Scripts, createRootRoute, HeadContent, Link } from '@tanstack/react-router';
-import appCss from '../styles.css?url';
+import type { CSSProperties, ReactNode } from 'react';
+import {
+  Link,
+  Outlet,
+  Scripts,
+  createRootRoute,
+  HeadContent,
+} from '@tanstack/react-router';
+import { tokens } from '@agent-unwrapped/design';
+
+const rootStyle = {
+  '--bg': tokens.colors.background,
+  '--text': tokens.colors.text,
+  '--muted': tokens.colors.muted,
+  '--accent': tokens.colors.accent,
+  fontFamily: tokens.typography.fontSans,
+  background: tokens.colors.background,
+  color: tokens.colors.text,
+  minHeight: '100vh',
+} as CSSProperties;
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-    ],
-    links: [
-      { rel: 'stylesheet', href: appCss },
-      {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap',
-      },
+      { title: 'Agent Wrapped' },
     ],
   }),
-  notFoundComponent: NotFound,
   component: RootComponent,
 });
 
 function RootComponent() {
   return (
     <RootDocument>
+      <header
+        style={{
+          display: 'flex',
+          gap: '1.25rem',
+          padding: '1rem 1.5rem',
+          borderBottom: '1px solid rgba(255,255,255,0.08)',
+          fontSize: '0.9rem',
+        }}
+      >
+        <Link to="/" style={{ color: 'inherit', textDecoration: 'none', fontWeight: 600 }}>
+          Agent Wrapped
+        </Link>
+        <Link to="/archetypes" style={{ color: 'var(--muted)', textDecoration: 'none' }}>
+          Archetypes
+        </Link>
+      </header>
       <Outlet />
     </RootDocument>
   );
@@ -34,20 +60,10 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body style={rootStyle}>
         {children}
         <Scripts />
       </body>
     </html>
-  );
-}
-
-function NotFound() {
-  return (
-    <main className="not-found">
-      <h1>Page not found</h1>
-      <p>This Wrapped link may have expired, or the gallery fixture id does not exist.</p>
-      <Link to="/explore">Back to explore</Link>
-    </main>
   );
 }
