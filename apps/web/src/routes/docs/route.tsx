@@ -1,14 +1,7 @@
-import { Outlet, createFileRoute } from '@tanstack/react-router'
-import { DocsChrome } from './-components/DocsChrome'
+import { createFileRoute, redirect } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/docs')({
-  component: DocsLayout,
-})
-
-function DocsLayout() {
-  return (
-    <DocsChrome>
-      <Outlet />
-    </DocsChrome>
-  )
-}
+  beforeLoad: () => {
+    throw redirect({ to: '/explore', statusCode: 308 });
+  },
+});

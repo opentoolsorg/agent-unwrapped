@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { getSkillMarkdown } from '#/lib/skill-content'
+import { getSkillMarkdown } from '../lib/skill-content'
 
 export const Route = createFileRoute('/skill.md')({
   server: {

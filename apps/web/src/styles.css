@@ -583,3 +583,19 @@ code {
     transition-duration: 0.01ms !important;
   }
 }
+.leaderboard-help {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid currentColor;
+  border-radius: 0.875rem;
+}
+
+.leaderboard-help summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.leaderboard-help p {
+  margin: 0.75rem 0 0;
+  line-height: 1.6;
+}

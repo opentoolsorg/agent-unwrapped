@@ -1,38 +1,38 @@
-import { useState } from 'react';
 import { CopyInstallCommand } from '../demo/CopyInstallCommand';
-import { HeroRecapPreview } from './HeroRecapPreview';
-import { ThemeFlavors, type StoryTheme } from './ThemeFlavors';
 
-type HeroProps = {
-  onWatchDemo?: () => void;
-};
+const activity = [
+  0, 4, 0, 2, 1, 0, 3, 1, 2,
+  0, 3, 2, 1, 0, 3, 2, 4, 0,
+  0, 0, 1, 1, 4, 2, 2, 1, 2,
+  0, 1, 0, 3, 2, 4, 3, 0, 4,
+  0, 1, 2, 4, 1, 3, 0, 4, 1,
+  2, 0, 1, 3, 0, 2, 3, 4, 3,
+];
 
-export function Hero({ onWatchDemo }: HeroProps) {
-  const [theme, setTheme] = useState<StoryTheme>('print');
-
+export function Hero() {
   return (
-    <section className="aw-hero-grid" aria-labelledby="hero-heading">
+    <section className="aw-hero aw-wrap" aria-labelledby="hero-heading">
       <div className="aw-hero-copy">
-        <p className="aw-kicker">Agent Wrapped</p>
-        <h1 id="hero-heading">
-          Your coding agents, unwrapped.
-        </h1>
+        <h1 id="hero-heading">Your year<br />in code.</h1>
         <p className="aw-hero-lede">
-          Turn Claude Code, Codex, OpenCode, and every local agent on your machine into shareable recap
-          cards, an interactive story, and cinematic video. Free, local-first, no upload required.
+          Turn your Claude Code, Codex, and OpenCode sessions into a shareable story, card, and video. Generated on your machine.
         </p>
         <CopyInstallCommand />
-        <div className="aw-hero-actions">
-          <button type="button" className="aw-btn aw-btn-primary" onClick={onWatchDemo}>
-            Watch demo
-          </button>
-          <a href="/explore" className="aw-btn aw-btn-ghost">
-            Explore community
-          </a>
-        </div>
-        <ThemeFlavors value={theme} onChange={setTheme} />
+        <a className="aw-text-link" href="#demo">Watch the demo <span aria-hidden="true">→</span></a>
       </div>
-      <HeroRecapPreview theme={theme} />
+
+      <div className="aw-hero-art">
+        <div className="aw-activity-grid" aria-hidden="true">
+          {activity.map((level, index) => <span key={index} data-level={level} />)}
+        </div>
+        <div className="aw-year-tile" aria-hidden="true">2026</div>
+        <div className="aw-recap-card">
+          <p className="aw-recap-label">Sample recap</p>
+          <p className="aw-recap-number">312</p>
+          <p className="aw-recap-unit">coding sessions</p>
+          <p className="aw-recap-agents">Claude Code · Codex · OpenCode</p>
+        </div>
+      </div>
     </section>
   );
 }
