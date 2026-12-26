@@ -2,7 +2,6 @@ import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { tokens as designTokens } from '@agent-unwrapped/design';
 
-<<<<<<< HEAD
 const { color, typography } = designTokens;
 
 /** Scene-level aliases aligned with @agent-unwrapped/design token shape. */
@@ -21,30 +20,6 @@ export const colors = {
 };
 
 export const fonts = typography;
-=======
-const palette = designTokens.color;
-
-/** Scene-friendly aliases over canonical design tokens. */
-export const colors = {
-  background: palette.background,
-  surface: palette.surface,
-  text: palette.ink,
-  muted: palette.muted,
-  accent: palette.hot,
-  accentDim: palette.violet,
-  positive: palette.positive,
-  chart: palette.chart,
-  claude: palette.agents.claude ?? palette.chart[0],
-  codex: palette.agents.codex ?? palette.chart[1],
-  opencode: palette.agents.opencode ?? palette.chart[2],
-};
-
-export const fonts = {
-  fontSans: designTokens.typography.fontSans,
-  fontDisplay: designTokens.typography.fontDisplay,
-  fontMono: designTokens.typography.fontMono,
-};
->>>>>>> 606c926 (fix: restore core exports, design tokens for video scenes, and CI build)
 
 export const PORTRAIT = { width: 1080, height: 1920 } as const;
 export const FPS = 30;
