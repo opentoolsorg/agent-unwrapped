@@ -1,6 +1,6 @@
 {
   "name": "agent-unwrapped",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Your AI coding agents, unwrapped: a local-first Wrapped for Claude Code, Codex, OpenCode, and more.",
   "type": "module",
   "license": "MIT",

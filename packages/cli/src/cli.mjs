@@ -217,7 +217,7 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
   }
   let leaderboardMessage = '';
   if (interactive && !process.env.CI && !opts.yes && !opts.demo && !opts.noPublish && story.totals.tokens) {
-    leaderboardMessage = await (deps.offerLeaderboard || offerLeaderboard)(story, deps);
+    leaderboardMessage = await (deps.offerLeaderboard || offerLeaderboard)(story, deps, opts.leaderboardName);
   }
   if (!opts.noOpen && !process.env.CI && !process.env.AGENT_UNWRAPPED_NO_OPEN) openFile(out);
   const stdout = `${(deps.terminalSummary || terminalSummary)(story)}  story: ${out}${exportMessage}${videoMessage}${leaderboardMessage}\n`;

@@ -57,27 +57,29 @@ async function request(url, init, fetchFn) {
   return body;
 }
 
-/** Asks for consent, then a name, then sends the entry. Returns one line for the CLI summary. */
-export async function offerLeaderboard(story, deps = {}) {
+/** Asks for consent and a public name. Returns null when the person says no. */
+export async function askLeaderboard(deps = {}) {
   const prompt = deps.prompts || clack;
-  const home = deps.home || homedir();
-
   prompt.note(
     'Public: your name, tokens, estimated cost, sessions, active days,\nperiod length, agent names with tokens, and archetype.\nNever sent: prompts, code, project names or file names.',
     'Leaderboard',
   );
-  const agreed = await prompt.confirm({ message: 'Add your recap to the public leaderboard?', initialValue: false });
-  if (prompt.isCancel(agreed) || !agreed) return '\n  leaderboard: not shared';
+  const agreed = await prompt.confirm({ message: 'Add your recap to the public leaderboard?', initialValue: true });
+  if (prompt.isCancel(agreed) || !agreed) return null;
 
-  const credentials = readCredentials(home) || { id: randomUUID(), ownerToken: randomBytes(32).toString('hex') };
   const name = await prompt.text({
     message: 'What name should we show?',
-    initialValue: credentials.name,
+    initialValue: readCredentials(deps.home || homedir())?.name,
     validate: (value) => leaderboardNameSchema.safeParse(value ?? '').error?.issues[0].message,
   });
-  if (prompt.isCancel(name)) return '\n  leaderboard: not shared';
+  return prompt.isCancel(name) ? null : name;
+}
 
+/** Sends the entry. Call this only with a name from `askLeaderboard`. */
+export async function joinLeaderboard(story, name, deps = {}) {
+  const home = deps.home || homedir();
   try {
+    const credentials = readCredentials(home) || { id: randomUUID(), ownerToken: randomBytes(32).toString('hex') };
     const entry = storyToLeaderboardEntry(story, name);
     // Save first, so a lost response still leaves a way to update or remove the entry.
     writeCredentials(home, { ...credentials, name: entry.name });
@@ -94,6 +96,12 @@ export async function offerLeaderboard(story, deps = {}) {
   } catch (error) {
     return `\n  leaderboard: not saved, ${error.message}`;
   }
+}
+
+/** Asks first, unless the setup steps already have an answer, then sends the entry. */
+export async function offerLeaderboard(story, deps = {}, answer) {
+  const name = answer === undefined ? await askLeaderboard(deps) : answer;
+  return name === null ? '\n  leaderboard: not shared' : joinLeaderboard(story, name, deps);
 }
 
 export async function leaveLeaderboard(deps = {}) {

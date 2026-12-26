@@ -80,7 +80,7 @@ body.theme-terminal .big{font-size:12cqw}
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .tiles i{font:700 16px/1 ui-monospace,Menlo,Consolas,monospace;display:grid;place-items:center;aspect-ratio:1;border:1.5px solid var(--ink);border-radius:10px}
 .tiles i:nth-child(3n+1){background:var(--mark);color:var(--bg)}
-.badge{align-self:flex-start;background:var(--ink-bg);color:var(--ink-ink);font-size:13.5cqw;line-height:1;padding:7cqw 6.5cqw;border-radius:22px;transform:rotate(-2deg)}
+.badge{align-self:flex-start;background:var(--ink-bg);color:var(--ink-ink);font-size:11.5cqw;line-height:1;padding:7cqw 6cqw;border-radius:22px;transform:rotate(-2deg)}
 .badge i{display:block;margin-bottom:4cqw;font:700 22px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-mark)}
 #card{width:auto;max-width:100%;height:62cqh;align-self:center;border-radius:16px}
 
