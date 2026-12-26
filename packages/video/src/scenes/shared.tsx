@@ -2,24 +2,28 @@ import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { tokens as designTokens } from '@agent-unwrapped/design';
 
-const { color, typography } = designTokens;
+const palette = designTokens.color;
 
-/** Scene-level aliases aligned with @agent-unwrapped/design token shape. */
+/** Scene-friendly aliases over canonical design tokens. */
 export const colors = {
-  background: color.background,
-  surface: color.surface,
-  text: color.ink,
-  muted: color.muted,
-  accent: color.hot,
-  accentDim: color.violet,
-  positive: color.positive,
-  claude: color.agents.claude,
-  codex: color.agents.codex,
-  opencode: color.agents.opencode,
-  chart: color.chart,
+  background: palette.background,
+  surface: palette.surface,
+  text: palette.ink,
+  muted: palette.muted,
+  accent: palette.hot,
+  accentDim: palette.violet,
+  positive: palette.positive,
+  chart: palette.chart,
+  claude: palette.agents.claude ?? palette.chart[0],
+  codex: palette.agents.codex ?? palette.chart[1],
+  opencode: palette.agents.opencode ?? palette.chart[2],
 };
 
-export const fonts = typography;
+export const fonts = {
+  fontSans: designTokens.typography.fontSans,
+  fontDisplay: designTokens.typography.fontDisplay,
+  fontMono: designTokens.typography.fontMono,
+};
 
 export const PORTRAIT = { width: 1080, height: 1920 } as const;
 export const FPS = 30;
