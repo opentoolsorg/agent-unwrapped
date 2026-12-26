@@ -1,22 +1,23 @@
 import { defineConfig } from 'vite'
-import { tanstackStart } from '@tanstack/react-start/plugin/vite'
-import { cloudflare } from '@cloudflare/vite-plugin'
-import viteReact from '@vitejs/plugin-react'
 
-export default defineConfig({
-  resolve: {
-    tsconfigPaths: true,
-  },
+import { tanstackStart } from '@tanstack/react-start/plugin/vite'
+
+import viteReact from '@vitejs/plugin-react'
+import { cloudflare } from '@cloudflare/vite-plugin'
+
+const config = defineConfig({
+  resolve: { tsconfigPaths: true },
   server: {
-    port: 3000,
+    fs: {
+      allow: ['../..'],
+    },
   },
   plugins: [
-    cloudflare(),
-    tanstackStart({
-      prerender: {
-        enabled: false,
-      },
-    }),
+    cloudflare({ viteEnvironment: { name: 'ssr' } }),
+
+    tanstackStart(),
     viteReact(),
   ],
 })
+
+export default config

@@ -10,141 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ArchetypesRouteImport } from './routes/archetypes'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as DocsRouteImport } from './routes/docs'
-import { Route as ExploreRouteImport } from './routes/explore'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as SkillMdRouteImport } from './routes/skill.md'
-import { Route as UUserRouteImport } from './routes/u/$user'
-import { Route as WIdRouteImport } from './routes/w/$id'
+import { Route as SkillDotmdRouteImport } from './routes/skill[.]md'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ArchetypesRoute = ArchetypesRouteImport.update({
-  id: '/archetypes',
-  path: '/archetypes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DocsRoute = DocsRouteImport.update({
-  id: '/docs',
-  path: '/docs',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExploreRoute = ExploreRouteImport.update({
-  id: '/explore',
-  path: '/explore',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SkillMdRoute = SkillMdRouteImport.update({
-  id: '/skill/md',
-  path: '/skill/md',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UUserRoute = UUserRouteImport.update({
-  id: '/u/$user',
-  path: '/u/$user',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WIdRoute = WIdRouteImport.update({
-  id: '/w/$id',
-  path: '/w/$id',
+const SkillDotmdRoute = SkillDotmdRouteImport.update({
+  id: '/skill.md',
+  path: '/skill.md',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/archetypes': typeof ArchetypesRoute
-  '/dashboard': typeof DashboardRoute
-  '/docs': typeof DocsRoute
-  '/explore': typeof ExploreRoute
-  '/privacy': typeof PrivacyRoute
-  '/skill/md': typeof SkillMdRoute
-  '/u/$user': typeof UUserRoute
-  '/w/$id': typeof WIdRoute
+  '/skill.md': typeof SkillDotmdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/archetypes': typeof ArchetypesRoute
-  '/dashboard': typeof DashboardRoute
-  '/docs': typeof DocsRoute
-  '/explore': typeof ExploreRoute
-  '/privacy': typeof PrivacyRoute
-  '/skill/md': typeof SkillMdRoute
-  '/u/$user': typeof UUserRoute
-  '/w/$id': typeof WIdRoute
+  '/skill.md': typeof SkillDotmdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/archetypes': typeof ArchetypesRoute
-  '/dashboard': typeof DashboardRoute
-  '/docs': typeof DocsRoute
-  '/explore': typeof ExploreRoute
-  '/privacy': typeof PrivacyRoute
-  '/skill/md': typeof SkillMdRoute
-  '/u/$user': typeof UUserRoute
-  '/w/$id': typeof WIdRoute
+  '/skill.md': typeof SkillDotmdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/archetypes'
-    | '/dashboard'
-    | '/docs'
-    | '/explore'
-    | '/privacy'
-    | '/skill/md'
-    | '/u/$user'
-    | '/w/$id'
+  fullPaths: '/' | '/skill.md'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/archetypes'
-    | '/dashboard'
-    | '/docs'
-    | '/explore'
-    | '/privacy'
-    | '/skill/md'
-    | '/u/$user'
-    | '/w/$id'
-  id:
-    | '__root__'
-    | '/'
-    | '/archetypes'
-    | '/dashboard'
-    | '/docs'
-    | '/explore'
-    | '/privacy'
-    | '/skill/md'
-    | '/u/$user'
-    | '/w/$id'
+  to: '/' | '/skill.md'
+  id: '__root__' | '/' | '/skill.md'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ArchetypesRoute: typeof ArchetypesRoute
-  DashboardRoute: typeof DashboardRoute
-  DocsRoute: typeof DocsRoute
-  ExploreRoute: typeof ExploreRoute
-  PrivacyRoute: typeof PrivacyRoute
-  SkillMdRoute: typeof SkillMdRoute
-  UUserRoute: typeof UUserRoute
-  WIdRoute: typeof WIdRoute
+  SkillDotmdRoute: typeof SkillDotmdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -156,60 +58,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/archetypes': {
-      id: '/archetypes'
-      path: '/archetypes'
-      fullPath: '/archetypes'
-      preLoaderRoute: typeof ArchetypesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/docs': {
-      id: '/docs'
-      path: '/docs'
-      fullPath: '/docs'
-      preLoaderRoute: typeof DocsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/explore': {
-      id: '/explore'
-      path: '/explore'
-      fullPath: '/explore'
-      preLoaderRoute: typeof ExploreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/skill/md': {
-      id: '/skill/md'
-      path: '/skill/md'
-      fullPath: '/skill/md'
-      preLoaderRoute: typeof SkillMdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/u/$user': {
-      id: '/u/$user'
-      path: '/u/$user'
-      fullPath: '/u/$user'
-      preLoaderRoute: typeof UUserRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/w/$id': {
-      id: '/w/$id'
-      path: '/w/$id'
-      fullPath: '/w/$id'
-      preLoaderRoute: typeof WIdRouteImport
+    '/skill.md': {
+      id: '/skill.md'
+      path: '/skill.md'
+      fullPath: '/skill.md'
+      preLoaderRoute: typeof SkillDotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -217,14 +70,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ArchetypesRoute: ArchetypesRoute,
-  DashboardRoute: DashboardRoute,
-  DocsRoute: DocsRoute,
-  ExploreRoute: ExploreRoute,
-  PrivacyRoute: PrivacyRoute,
-  SkillMdRoute: SkillMdRoute,
-  UUserRoute: UUserRoute,
-  WIdRoute: WIdRoute,
+  SkillDotmdRoute: SkillDotmdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

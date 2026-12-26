@@ -1,10 +1,15 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { LandingPage } from '../components/landing/LandingPage';
+import { createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/')({
-  component: Home,
-});
+export const Route = createFileRoute('/')({ component: Home })
 
 function Home() {
-  return <LandingPage />;
+  return (
+    <main>
+      <h1>Agent Wrapped</h1>
+      <p>
+        Agent instructions:{' '}
+        <a href="/skill.md">/skill.md</a>
+      </p>
+    </main>
+  )
 }
