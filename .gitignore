@@ -4,3 +4,4 @@ agent-unwrapped*.html
 dist/
 coverage/
 .DS_Store
+**/.dev.vars
