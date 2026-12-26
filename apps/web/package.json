@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "node -e \"console.log('@agent-unwrapped/web ready (archetypes route; full TanStack build in P3-1)')\"",
+    "build": "vite build",
     "routes": "npx @tanstack/router-cli generate",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@agent-unwrapped/core": "*",
@@ -15,15 +16,17 @@
     "@tanstack/react-router": "^1.170.0",
     "@tanstack/react-start": "^1.170.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "workers-og": "^0.0.27"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^4.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
     "typescript": "^5.7.0",
     "vite": "^8.0.0",
-    "workers-og": "^0.0.27"
+    "@cloudflare/vite-plugin": "1.72.3",
+    "wrangler": "4.176.0"
   }
 }

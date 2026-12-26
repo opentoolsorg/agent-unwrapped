@@ -1,43 +1,57 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
-import { WrappedDetail } from '../../components/gallery/WrappedDetail';
 import { SiteShell } from '../../components/layout/SiteShell';
-import { getGalleryWrapped } from '../../data/gallery';
+import { formatCost, formatCount, formatTokens } from '../../components/leaderboard/format';
+import { RecapPlayer } from '../../components/leaderboard/RecapPlayer';
+import '../../components/leaderboard/leaderboard.css';
+import { fetchLeaderboardEntry } from '../../server/leaderboard/functions';
 
 export const Route = createFileRoute('/w/$id')({
-  loader: ({ params }) => {
-    const entry = getGalleryWrapped(params.id);
-    if (!entry) return null;
+  loader: async ({ params }) => {
+    const entry = await fetchLeaderboardEntry({ data: params.id });
+    if (!entry) throw notFound();
     return entry;
   },
-  head: ({ loaderData }) => {
-    if (!loaderData) {
-      return { meta: [{ title: 'Wrapped not found — Agent Wrapped' }] };
-    }
-    return {
-      meta: [
-        { title: `${loaderData.displayName}'s Wrapped — Agent Wrapped` },
-        {
-          name: 'description',
-          content: `${loaderData.headlineStat} · ${loaderData.archetype} · @${loaderData.handle}`,
-        },
-      ],
-    };
-  },
-  component: WrappedPage,
+  head: ({ loaderData }) => ({
+    meta: loaderData
+      ? [
+          { title: `${loaderData.name}'s recap — Agent Wrapped` },
+          { name: 'description', content: `${formatTokens(loaderData.tokens)} tokens · ${loaderData.archetype}` },
+        ]
+      : [{ title: 'Recap not found — Agent Wrapped' }],
+  }),
+  notFoundComponent: RecapNotFound,
+  component: RecapPage,
 });
 
-function WrappedPage() {
-  const entry = Route.useLoaderData();
-  if (!entry) {
-    throw notFound();
-  }
-
-  const sharePath = `/w/${entry.id}`;
-  const shareUrl = typeof window === 'undefined' ? sharePath : `${window.location.origin}${sharePath}`;
-
+function RecapNotFound() {
   return (
     <SiteShell>
-      <WrappedDetail entry={entry} shareUrl={shareUrl} />
+      <div className="lb-page aw-wrap">
+        <h1>Recap not found.</h1>
+        <p className="lb-lede">The owner may have removed it.</p>
+        <a className="aw-text-link" href="/explore">View the leaderboard <span aria-hidden="true">→</span></a>
+      </div>
+    </SiteShell>
+  );
+}
+
+function RecapPage() {
+  const entry = Route.useLoaderData();
+  return (
+    <SiteShell>
+      <div className="lb-page aw-wrap lb-detail">
+        <div>
+          <h1>{entry.name}</h1>
+          <p className="lb-lede">{entry.archetype}</p>
+          <dl className="lb-totals">
+            <div><dt>Tokens</dt><dd>{formatTokens(entry.tokens)}</dd></div>
+            <div><dt>Sessions</dt><dd>{formatCount(entry.sessions)}</dd></div>
+            <div><dt>Est. cost</dt><dd>{formatCost(entry.cost)}</dd></div>
+          </dl>
+          <a className="aw-text-link" href="/explore">View the leaderboard <span aria-hidden="true">→</span></a>
+        </div>
+        <RecapPlayer entry={entry} />
+      </div>
     </SiteShell>
   );
 }

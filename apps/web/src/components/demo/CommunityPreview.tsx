@@ -28,8 +28,8 @@ export function CommunityPreview() {
   return (
     <section className="aw-section" aria-labelledby="community-heading">
       <div className="aw-section-head">
-        <h2 id="community-heading">Community Wrapped</h2>
-        <p>Browse public stories — video previews, headline stats, and archetypes from developers like you.</p>
+        <h2 id="community-heading">Leaderboard preview</h2>
+        <p>See sample recaps across coding agents.</p>
       </div>
       <div className="aw-community-grid">
         {SAMPLE.map((card) => (
@@ -39,7 +39,6 @@ export function CommunityPreview() {
             className="aw-community-card"
             style={{ textDecoration: 'none', color: 'inherit' }}
           >
-            <div className="aw-community-thumb">Video preview</div>
             <p className="aw-community-stat">{card.stat}</p>
             <p className="aw-community-meta">
               <span className="aw-community-handle">{card.handle}</span>

@@ -11,6 +11,7 @@ import {
   attachCompareTotals,
 } from '@agent-unwrapped/core';
 import { render } from '@agent-unwrapped/story';
+import { leaveLeaderboard, offerLeaderboard } from './leaderboard.mjs';
 import { terminalSummary } from './terminal.mjs';
 import { applyOnboardingChoices, runOnboarding } from './onboarding.mjs';
 
@@ -27,6 +28,7 @@ export function parseArgs(argv) {
     video: false,
     noVideo: false,
     noPublish: false,
+    leaveLeaderboard: false,
     compare: false,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -52,6 +54,7 @@ export function parseArgs(argv) {
     else if (a === '--no-open') opts.noOpen = true;
     else if (a === '--yes' || a === '-y') opts.yes = true;
     else if (a === '--no-publish') opts.noPublish = true;
+    else if (a === '--leave-leaderboard') opts.leaveLeaderboard = true;
     else if (a === '--publish') {
       if (argv[i + 1] && !argv[i + 1].startsWith('-')) opts.publish = argv[++i];
       else opts.publish = '';
@@ -76,7 +79,8 @@ Options:
   --private        hide project and file names
   --export [dir]   write a ready-to-post export folder
   --publish [mode] after export: local, unlisted, or community (skips prompt)
-  --no-publish     skip the post-export sharing prompt
+  --no-publish     do not ask about sharing or the leaderboard
+  --leave-leaderboard  remove your entry from the public leaderboard
   --video          render MP4s (1080×1920 portrait + 1080×1350 feed) via Remotion; source checkout only, needs FFmpeg
   --no-video       skip MP4 export (default)
   --demo           made-up demo data, no logs needed
@@ -163,6 +167,7 @@ export async function buildStory(opts, deps = {}) {
 export async function main(argv = process.argv.slice(2), deps = {}) {
   const opts = parseArgs(argv);
   if (opts.help) return { stdout: HELP, exitCode: 0 };
+  if (opts.leaveLeaderboard) return { stdout: await leaveLeaderboard(deps), exitCode: 0 };
   const plainNoFlags = argv.length === 0;
   const interactive = deps.isInteractive ?? (process.stdin.isTTY && process.stdout.isTTY);
   if (plainNoFlags && interactive && !opts.yes) {
@@ -210,7 +215,11 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
       videoMessage = `\n  video skipped: ${error.message}`;
     }
   }
+  let leaderboardMessage = '';
+  if (interactive && !opts.yes && !opts.demo && !opts.noPublish && story.totals.tokens) {
+    leaderboardMessage = await (deps.offerLeaderboard || offerLeaderboard)(story, deps);
+  }
   if (!opts.noOpen && !process.env.CI && !process.env.AGENT_UNWRAPPED_NO_OPEN) openFile(out);
-  const stdout = `${(deps.terminalSummary || terminalSummary)(story)}  story: ${out}${exportMessage}${videoMessage}\n`;
+  const stdout = `${(deps.terminalSummary || terminalSummary)(story)}  story: ${out}${exportMessage}${videoMessage}${leaderboardMessage}\n`;
   return { stdout, exitCode: 0, story, out };
 }

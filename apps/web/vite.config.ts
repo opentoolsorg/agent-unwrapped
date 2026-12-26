@@ -1,3 +1,4 @@
+import { cloudflare } from '@cloudflare/vite-plugin';
 import path from 'node:path';
 import { defineConfig } from 'vite';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
@@ -10,5 +11,5 @@ export default defineConfig({
       '#/': `${path.resolve(__dirname, 'src')}/`,
     },
   },
-  plugins: [tanstackStart(), viteReact()],
+  plugins: [cloudflare({ viteEnvironment: { name: 'ssr' } }), tanstackStart(), viteReact()],
 });
