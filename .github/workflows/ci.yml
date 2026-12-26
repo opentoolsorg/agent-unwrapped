@@ -15,6 +15,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run build
       - run: npm test
       - name: CLI smoke test
         run: node bin/agent-unwrapped.mjs --demo --json --no-open > /tmp/agent-unwrapped-smoke.json && node -e "const x=require('/tmp/agent-unwrapped-smoke.json'); if(!x.totals) process.exit(1)"

@@ -1,0 +1,15 @@
+{
+  "name": "@agent-unwrapped/video",
+  "version": "0.1.0",
+  "description": "Remotion cinematic video compositions for Agent Wrapped (Phase 2)",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "exports": {},
+  "files": [
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node -e \"console.log('@agent-unwrapped/video scaffold only')\""
+  }
+}

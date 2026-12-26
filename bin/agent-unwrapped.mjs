@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { main } from '../lib/cli.mjs';
+import { main } from '@agent-unwrapped/cli';
 
 main().then((result) => {
   if (result.stdout) process.stdout.write(result.stdout);
