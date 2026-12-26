@@ -6,12 +6,16 @@
   "license": "MIT",
   "exports": {
     ".": "./src/index.mjs",
-    "./tokens.json": "./src/tokens.json"
+    "./tokens.json": "./src/tokens.json",
+    "./css": "./src/css.mjs",
+    "./video": "./src/video.mjs"
   },
   "files": [
-    "src"
+    "src",
+    "README.md"
   ],
   "scripts": {
-    "build": "node -e \"console.log('@agent-unwrapped/design ready')\""
+    "build": "node --test test/tokens.test.mjs && node -e \"console.log('@agent-unwrapped/design ready')\"",
+    "test": "node --test test/tokens.test.mjs"
   }
 }
