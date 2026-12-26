@@ -6,9 +6,11 @@
   "license": "MIT",
   "private": true,
   "exports": {
-    ".": "./src/index.ts",
+    ".": "./src/render-cli.mjs",
+    "./render": "./src/render-cli.mjs",
     "./composition": "./src/composition.tsx",
-    "./scenes": "./src/scenes/index.ts"
+    "./scenes": "./src/scenes/index.ts",
+    "./studio": "./src/index.ts"
   },
   "files": [
     "src",
@@ -25,7 +27,9 @@
   "dependencies": {
     "@agent-unwrapped/design": "*",
     "@agent-unwrapped/shared": "*",
+    "@remotion/bundler": "4.0.551",
     "@remotion/cli": "4.0.551",
+    "@remotion/renderer": "4.0.551",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "remotion": "4.0.551",

@@ -16,6 +16,9 @@
     "@agent-unwrapped/story": "*",
     "@clack/prompts": "^0.11.0"
   },
+  "optionalDependencies": {
+    "@agent-unwrapped/video": "*"
+  },
   "scripts": {
     "build": "node -e \"console.log('@agent-unwrapped/cli ready')\""
   }
