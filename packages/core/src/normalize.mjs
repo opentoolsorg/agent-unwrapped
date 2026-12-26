@@ -1,6 +1,7 @@
 import { WRAPPED_VERSION } from '@agent-unwrapped/shared';
 import { buildHourly } from './hourly.mjs';
 import { buildConversationInsights } from './conversation-insights.mjs';
+import { buildPricingCoverage, priceModelUsage } from './pricing.mjs';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -28,12 +29,33 @@ function addTo(map, key, delta) {
   map.set(key, cur);
 }
 
-function mergeModels(target, row, agent) {
+function breakdownUsage(model) {
+  return {
+    inputTokens: n(model.inputTokens),
+    outputTokens: n(model.outputTokens),
+    cacheCreationTokens: n(model.cacheCreationTokens),
+    cacheReadTokens: n(model.cacheReadTokens),
+  };
+}
+
+function mergeModels(target, row, agent, modelNamesSeen) {
   for (const model of row.modelBreakdowns || []) {
     const name = model.modelName || 'unknown';
-    const cur = target.get(name) || { name, tokens: 0, cost: 0, agents: new Set() };
-    cur.tokens += n(model.inputTokens) + n(model.outputTokens) + n(model.cacheCreationTokens) + n(model.cacheReadTokens);
-    cur.cost += n(model.cost);
+    modelNamesSeen.add(name);
+    const usage = breakdownUsage(model);
+    const priced = priceModelUsage(name, usage);
+    const cur = target.get(name) || {
+      name,
+      tokens: 0,
+      cost: 0,
+      agents: new Set(),
+      priced: true,
+      estimated: false,
+    };
+    cur.tokens += usage.inputTokens + usage.outputTokens + usage.cacheCreationTokens + usage.cacheReadTokens;
+    cur.cost += priced.cost;
+    cur.priced = cur.priced && priced.priced;
+    cur.estimated = cur.estimated || priced.estimated;
     if (agent) cur.agents.add(agent);
     target.set(name, cur);
   }
@@ -43,6 +65,31 @@ function agentRows(row) {
   if (Array.isArray(row.agents) && row.agents.length) return row.agents;
   if (row.agent && row.agent !== 'all') return [row];
   return [];
+}
+
+function pricedAgentTotals(ar) {
+  let cost = 0;
+  const breakdowns = ar.modelBreakdowns || [];
+  if (breakdowns.length) {
+    for (const model of breakdowns) {
+      cost += priceModelUsage(model.modelName || 'unknown', breakdownUsage(model)).cost;
+    }
+    return cost;
+  }
+  return n(ar.totalCost);
+}
+
+function pricedRowCost(row) {
+  const agentParts = agentRows(row);
+  if (agentParts.length) {
+    return round(agentParts.reduce((sum, ar) => sum + pricedAgentTotals(ar), 0));
+  }
+  if (row.modelBreakdowns?.length) {
+    return round((row.modelBreakdowns || []).reduce((sum, model) => {
+      return sum + priceModelUsage(model.modelName || 'unknown', breakdownUsage(model)).cost;
+    }, 0));
+  }
+  return round(row.totalCost);
 }
 
 export function normalizeCcusage(report, options = {}) {
@@ -55,6 +102,7 @@ export function normalizeCcusage(report, options = {}) {
   const models = new Map();
   const daily = [];
   const monthly = [];
+  const modelNamesSeen = new Set();
 
   for (const row of dailyRows) {
     const agentIds = [];
@@ -63,19 +111,19 @@ export function normalizeCcusage(report, options = {}) {
       agentIds.push(id);
       addTo(agents, id, {
         tokens: n(ar.totalTokens),
-        cost: n(ar.totalCost),
+        cost: pricedAgentTotals(ar),
         inputTokens: n(ar.inputTokens),
         outputTokens: n(ar.outputTokens),
         cacheCreationTokens: n(ar.cacheCreationTokens),
         cacheReadTokens: n(ar.cacheReadTokens),
       });
-      mergeModels(models, ar, id);
+      mergeModels(models, ar, id, modelNamesSeen);
     }
-    if (!agentIds.length) mergeModels(models, row, row.agent === 'all' ? null : row.agent);
+    if (!agentIds.length) mergeModels(models, row, row.agent === 'all' ? null : row.agent, modelNamesSeen);
     daily.push({
       date: row.period,
       tokens: n(row.totalTokens),
-      cost: round(row.totalCost),
+      cost: pricedRowCost(row),
       agents: agentIds.length ? [...new Set(agentIds)].sort() : (row.metadata?.agents || []),
     });
   }
@@ -89,22 +137,33 @@ export function normalizeCcusage(report, options = {}) {
   for (const row of sessionRows) {
     const id = row.agent || 'unknown';
     sessionCounts.set(id, (sessionCounts.get(id) || 0) + 1);
+    for (const model of row.modelBreakdowns || []) modelNamesSeen.add(model.modelName || 'unknown');
     if (!agentsFromDaily.has(id)) {
       if (!agents.has(id)) {
         addTo(agents, id, {
           tokens: n(row.totalTokens),
-          cost: n(row.totalCost),
+          cost: pricedAgentTotals(row),
           inputTokens: n(row.inputTokens),
           outputTokens: n(row.outputTokens),
           cacheCreationTokens: n(row.cacheCreationTokens),
           cacheReadTokens: n(row.cacheReadTokens),
         });
       }
-      mergeModels(models, row, id);
+      mergeModels(models, row, id, modelNamesSeen);
     }
   }
 
   const totalTokens = n(totals.totalTokens) || daily.reduce((sum, d) => sum + d.tokens, 0);
+  const totalCost = round(
+    [...agents.values()].reduce((sum, a) => sum + a.cost, 0)
+    || daily.reduce((sum, d) => sum + d.cost, 0),
+  );
+
+  for (const m of monthly) {
+    const monthPrefix = m.month;
+    m.cost = round(daily.filter((d) => d.date.startsWith(monthPrefix)).reduce((sum, d) => sum + d.cost, 0));
+  }
+
   const agentList = [...agents.entries()].map(([id, value]) => ({
     id,
     tokens: Math.round(value.tokens),
@@ -122,7 +181,11 @@ export function normalizeCcusage(report, options = {}) {
     tokens: Math.round(m.tokens),
     cost: round(m.cost),
     agents: [...m.agents].sort(),
+    priced: m.priced,
+    estimated: m.estimated,
   })).sort((a, b) => b.tokens - a.tokens);
+
+  const pricing = buildPricingCoverage({ sessionRows, modelNames: modelNamesSeen });
 
   const timestamps = daily.map((d) => parseDate(d.date)).filter(Boolean);
   const first = timestamps.length ? Math.min(...timestamps) : null;
@@ -146,7 +209,7 @@ export function normalizeCcusage(report, options = {}) {
       outputTokens: Math.round(n(totals.outputTokens)),
       cacheCreationTokens: Math.round(n(totals.cacheCreationTokens)),
       cacheReadTokens: Math.round(n(totals.cacheReadTokens)),
-      cost: round(totals.totalCost),
+      cost: totalCost,
       sessions: sessionRows.length,
       activeDays: daily.length,
     },
@@ -154,14 +217,15 @@ export function normalizeCcusage(report, options = {}) {
     models: modelList,
     daily,
     monthly,
+    pricing,
     highlights: {
       peakDay,
       peakMonth,
       topAgent: agentList[0] || null,
       topModel: modelList[0] || null,
       cacheShare: totalTokens ? round(cacheTokens / totalTokens, 4) : 0,
-      unpricedModels: totals.unpricedModels || [],
-      estimatedModels: totals.estimatedModels || [],
+      unpricedModels: pricing.unpricedModels,
+      estimatedModels: pricing.estimatedModels,
     },
     hourly: null,
     conversation: null,

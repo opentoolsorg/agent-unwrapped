@@ -20,6 +20,27 @@ const modelRowSchema = z.object({
   tokens: z.number(),
   cost: z.number(),
   agents: z.array(z.string()),
+  priced: z.boolean().optional(),
+  estimated: z.boolean().optional(),
+});
+
+const pricingCoverageSchema = z.object({
+  tableVersion: z.string(),
+  sessions: z.object({
+    total: z.number(),
+    priced: z.number(),
+    unpriced: z.number(),
+    percentPriced: z.number(),
+  }),
+  models: z.object({
+    total: z.number(),
+    priced: z.number(),
+    unpriced: z.number(),
+    percentPriced: z.number(),
+    unknown: z.array(z.string()),
+  }),
+  unpricedModels: z.array(z.string()),
+  estimatedModels: z.array(z.string()),
 });
 
 const dailyRowSchema = z.object({
@@ -103,6 +124,7 @@ export const wrappedModelSchema = z.object({
   models: z.array(modelRowSchema),
   daily: z.array(dailyRowSchema),
   monthly: z.array(monthlyRowSchema),
+  pricing: pricingCoverageSchema.optional(),
   highlights: highlightsSchema,
   hourly: hourlySchema.nullable(),
   conversation: conversationSchema.nullable(),
