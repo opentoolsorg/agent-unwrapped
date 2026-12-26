@@ -125,7 +125,10 @@ test('a failed upload does not fail the run', async () => {
   assert.match(await offerLeaderboard(story, { prompts: answers({ agree: true, name: 'Asha' }), fetch, home: tempHome() }), /not saved, offline/);
 });
 
-test('main asks only in an interactive run with real data', async () => {
+test('main asks only in an interactive run with real data', async (t) => {
+  const { CI } = process.env;
+  t.after(() => { if (CI === undefined) delete process.env.CI; else process.env.CI = CI; });
+  delete process.env.CI;
   const out = join(tempHome(), 'story.html');
   const asked = async (argv, isInteractive) => {
     let count = 0;
@@ -142,4 +145,6 @@ test('main asks only in an interactive run with real data', async () => {
   assert.equal(await asked(['--yes'], true), 0);
   assert.equal(await asked(['--demo'], true), 0);
   assert.equal(await asked(['--no-publish'], true), 0);
+  process.env.CI = '1';
+  assert.equal(await asked([], true), 0);
 });
