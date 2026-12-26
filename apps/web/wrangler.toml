@@ -1,11 +1,12 @@
-# Agent Wrapped web — Cloudflare Workers stub (Phase 3 scaffold only).
-# Prince provisions production resources; agents must not deploy or create D1/R2.
-name = "agent-wrapped-web"
-main = "@tanstack/react-start/server-entry"
-compatibility_date = "2025-09-02"
-compatibility_flags = ["nodejs_compat"]
+# Agent Wrapped web — Wrangler stub (P3-1 adds the TanStack Start worker entry).
+# D1 binding only in this PR; Prince must create the database (see migrations/README.md).
 
-# Phase 4 (after approval): custom domain agent-wrapped.princepal.dev, D1, R2, secrets.
-# [[d1_databases]]
-# [[r2_buckets]]
-# [vars]
+name = "agent-wrapped-web"
+compatibility_date = "2024-12-01"
+
+# Placeholder until @princepal9120 runs: npx wrangler d1 create agent-wrapped
+[[d1_databases]]
+binding = "DB"
+database_name = "agent-wrapped"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "migrations"
