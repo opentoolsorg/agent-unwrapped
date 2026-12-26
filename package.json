@@ -26,7 +26,8 @@
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "test": "node --test test/*.test.mjs",
-    "start": "node bin/agent-unwrapped.mjs"
+    "start": "node bin/agent-unwrapped.mjs",
+    "video:studio": "npm run studio -w @agent-unwrapped/video"
   },
   "dependencies": {
     "@agent-unwrapped/cli": "*",

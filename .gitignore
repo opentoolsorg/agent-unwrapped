@@ -2,5 +2,6 @@ node_modules/
 wrapped*.html
 agent-unwrapped*.html
 dist/
+packages/video/out/
 coverage/
 .DS_Store
