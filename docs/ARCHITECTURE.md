@@ -12,7 +12,7 @@ Local-first npm monorepo. Raw prompts, transcripts, code, and repository content
 | `@agent-unwrapped/story` | Self-contained `story.html` renderer |
 | `@agent-unwrapped/shared` | Zod schema, `WRAPPED_VERSION`, publish-safe contract types |
 | `@agent-unwrapped/design` | Shared color, typography, and motion tokens |
-| `@agent-unwrapped/video` | Scaffold only until Remotion lands in Phase 2 |
+| `@agent-unwrapped/video` | Remotion MP4 export (portrait + feed); optional dep, lazy-loaded from CLI |
 
 Planned but out of scope for this foundation PR: `apps/web` (gallery site), `skills/agent-unwrapped/`, `tests/` at repo root.
 

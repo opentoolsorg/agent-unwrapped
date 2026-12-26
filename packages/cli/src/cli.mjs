@@ -1,7 +1,7 @@
 import { createInterface } from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
 import { chmodSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { spawn } from 'node:child_process';
 import { collectCcusage, readClaudeExtras } from '@agent-unwrapped/collectors';
 import { normalizeCcusage, mergeClaudeExtras, demoStory } from '@agent-unwrapped/core';
@@ -9,7 +9,7 @@ import { render } from '@agent-unwrapped/story';
 import { terminalSummary } from './terminal.mjs';
 
 export function parseArgs(argv) {
-  const opts = { dirs: [], export: false, private: false, demo: false, json: false, noOpen: false, yes: false, help: false, noVideo: false };
+  const opts = { dirs: [], export: false, private: false, demo: false, json: false, noOpen: false, yes: false, help: false, video: false, noVideo: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--days') opts.days = Number(argv[++i]);
@@ -18,7 +18,8 @@ export function parseArgs(argv) {
     else if (a === '--export') {
       opts.export = true;
       if (argv[i + 1] && !argv[i + 1].startsWith('-')) opts.exportDir = argv[++i];
-    } else if (a === '--no-video') opts.noVideo = true;
+    } else if (a === '--video') opts.video = true;
+    else if (a === '--no-video') opts.noVideo = true;
     else if (a === '--demo') opts.demo = true;
     else if (a === '--out') opts.out = argv[++i];
     else if (a === '--json') opts.json = true;
@@ -40,7 +41,8 @@ Options:
   --dir <path>     Claude config folder to read (repeatable)
   --private        hide project and file names
   --export [dir]   write a ready-to-post export folder
-  --no-video       accepted for compatibility; video export is not in this MVP
+  --video          render MP4s (1080×1920 portrait + 1080×1350 feed) via Remotion; needs FFmpeg
+  --no-video       skip MP4 export (default)
   --demo           made-up demo data, no logs needed
   --out <file>     where to write the story (default: agent-unwrapped.html)
   --json           print normalized numbers as JSON
@@ -105,7 +107,19 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
       exportMessage = `\n  export skipped: ${error.message}`;
     }
   }
+  let videoMessage = '';
+  if (opts.video && !opts.noVideo) {
+    try {
+      const { renderStoryVideo } = await import('./video.mjs');
+      const videoDir = opts.exportDir ? resolve(opts.exportDir) : dirname(out);
+      const rendered = await renderStoryVideo(story, { outputDir: videoDir });
+      const paths = Object.values(rendered.files).join(', ');
+      videoMessage = `\n  video: ${paths}`;
+    } catch (error) {
+      videoMessage = `\n  video skipped: ${error.message}`;
+    }
+  }
   if (!opts.noOpen && !process.env.CI && !process.env.AGENT_UNWRAPPED_NO_OPEN) openFile(out);
-  const stdout = `${(deps.terminalSummary || terminalSummary)(story)}  story: ${out}${exportMessage}\n`;
+  const stdout = `${(deps.terminalSummary || terminalSummary)(story)}  story: ${out}${exportMessage}${videoMessage}\n`;
   return { stdout, exitCode: 0, story, out };
 }

@@ -8,7 +8,7 @@ import { demoStory } from '../lib/demo.mjs';
 import { terminalSummary } from '../lib/terminal.mjs';
 
 test('parseArgs supports the documented CLI surface', () => {
-  const opts = parseArgs(['--days', '30', '--dir', '/tmp/a', '--dir', '/tmp/b', '--private', '--export', 'outdir', '--demo', '--out', 'x.html', '--json', '--no-open', '--yes', '--no-video']);
+  const opts = parseArgs(['--days', '30', '--dir', '/tmp/a', '--dir', '/tmp/b', '--private', '--export', 'outdir', '--demo', '--out', 'x.html', '--json', '--no-open', '--yes', '--video', '--no-video']);
   assert.equal(opts.days, 30);
   assert.deepEqual(opts.dirs, ['/tmp/a', '/tmp/b']);
   assert.equal(opts.private, true);
@@ -18,6 +18,8 @@ test('parseArgs supports the documented CLI surface', () => {
   assert.equal(opts.out, 'x.html');
   assert.equal(opts.json, true);
   assert.equal(opts.noOpen, true);
+  assert.equal(opts.video, true);
+  assert.equal(opts.noVideo, true);
 });
 
 test('demo story is rich, deterministic, and canonical', () => {

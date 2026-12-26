@@ -39,6 +39,7 @@ The CLI reads usage data already present on the machine through ccusage, support
 - `--days 365` — limit the analysis window.
 - `--private` — hide project and file names.
 - `--export [dir]` — write `story.html`, `post.txt`, `card.png`, and slide PNGs when Chrome/Chromium is available.
+- `--video` — render `wrapped-portrait.mp4` (1080×1920) and `wrapped-feed.mp4` (1080×1350) with Remotion; requires FFmpeg on PATH.
 - `--demo` — deterministic made-up data.
 - `--out <file>` — choose the HTML output path.
 - `--no-open` — do not open a browser.
