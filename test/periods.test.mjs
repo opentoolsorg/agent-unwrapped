@@ -105,6 +105,8 @@ test('period metadata validates against the shared schema', async () => {
       cacheShare: 0,
     },
     claudeExtras: null,
+    hourly: null,
+    conversation: null,
     period: meta,
   });
 });
