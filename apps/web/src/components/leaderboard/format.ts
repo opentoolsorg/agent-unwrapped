@@ -34,5 +34,5 @@ const AGENT_LABELS: Record<string, string> = {
 };
 
 export function agentLabel(id: string): string {
-  return AGENT_LABELS[id] ?? id;
+  return Object.hasOwn(AGENT_LABELS, id) ? AGENT_LABELS[id] : id;
 }

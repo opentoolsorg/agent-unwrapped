@@ -6,8 +6,9 @@ import { storyStylesheet } from '@agent-unwrapped/design/story-styles';
 const here = dirname(fileURLToPath(import.meta.url));
 
 function storyClientHelpers() {
-  const src = readFileSync(join(here, 'projects.mjs'), 'utf8');
-  return src.replace(/^export /gm, '');
+  return ['projects.mjs', 'soundtrack.mjs']
+    .map((file) => readFileSync(join(here, file), 'utf8').replace(/^export /gm, ''))
+    .join('\n');
 }
 
 export function render(story) {
@@ -15,6 +16,6 @@ export function render(story) {
   const json = JSON.stringify(story).replace(/</g, '\\u003c');
   return template
     .replace('/*__STORY__*/null', () => json)
-    .replace('/*__PROJECTS_HELPERS__*/', () => storyClientHelpers())
+    .replace('/*__STORY_HELPERS__*/', () => storyClientHelpers())
     .replace('/*__STORY_STYLES__*/', () => storyStylesheet());
 }

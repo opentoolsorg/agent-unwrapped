@@ -216,7 +216,7 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
     }
   }
   let leaderboardMessage = '';
-  if (interactive && !opts.yes && !opts.demo && !opts.noPublish && story.totals.tokens) {
+  if (interactive && !process.env.CI && !opts.yes && !opts.demo && !opts.noPublish && story.totals.tokens) {
     leaderboardMessage = await (deps.offerLeaderboard || offerLeaderboard)(story, deps);
   }
   if (!opts.noOpen && !process.env.CI && !process.env.AGENT_UNWRAPPED_NO_OPEN) openFile(out);

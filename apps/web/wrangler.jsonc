@@ -18,8 +18,7 @@
     {
       "binding": "DB",
       "database_name": "agent-wrapped",
-      // Local placeholder. Replace it with the real id before the first deploy.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "bbbf3c12-c856-4cdd-9b9e-60030a81cbfc",
       "migrations_dir": "migrations"
     }
   ],

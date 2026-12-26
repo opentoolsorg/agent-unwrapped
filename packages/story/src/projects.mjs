@@ -1,4 +1,4 @@
-/** @typedef {{ name: string, edits: number }} ProjectRow */
+/** @typedef {{ name: string, edits: number, tokens?: number }} ProjectRow */
 
 /**
  * Strip filesystem paths so only a safe display label is shown (never an absolute path).
@@ -34,8 +34,9 @@ export function prepareProjectsSection(story) {
     .map((p) => ({
       name: sanitizeProjectName(p?.name),
       edits: Number(p?.edits) || 0,
+      tokens: Number(p?.tokens) || 0,
     }))
-    .filter((p) => p.edits > 0 || p.name !== 'unknown')
+    .filter((p) => p.edits > 0 || p.tokens > 0 || p.name !== 'unknown')
     .slice(0, 5);
 
   if (!top.length && count > 0) {
@@ -50,32 +51,15 @@ export function prepareProjectsSection(story) {
 }
 
 /** Build the inner HTML for the projects slide (browser). */
-export function projectsSlideInner(data, esc, whole, projectEditBars) {
-  if (!data) return '';
+export function projectsSlideInner(data, { esc, whole, compact, meter }) {
   const { count, top, more, maxEdits } = data;
-  const noun = count === 1 ? 'project' : 'projects';
-  const rows = top.length
-    ? `<div class="list stack">${top
-        .map(
-          (p, i) => `<div class="item" style="flex-direction:column;align-items:stretch;gap:8px">
-<span class="row" style="justify-content:space-between;width:100%"><span>${i + 1}. ${esc(p.name)}</span><b class="num">${whole(p.edits)} edits</b></span>
-${projectEditBars(p.edits, maxEdits)}
-</div>`,
-        )
-        .join('')}</div>`
-    : '';
-  const moreLine =
-    more > 0
-      ? `<div class="muted">+ ${whole(more)} more ${more === 1 ? 'project' : 'projects'}</div>`
-      : '';
-  return `<div class="kicker">where your work went</div><div class="big">${whole(count)} <span class="cyan">${noun}</span></div><div class="quote">WHERE YOUR WORK WENT</div>${rows}${moreLine}`;
-}
-
-/**
- * @param {number} edits
- * @param {number} maxEdits
- */
-export function projectEditBars(edits, maxEdits) {
-  const width = Math.max(4, Math.round((edits / Math.max(1, maxEdits)) * 100));
-  return `<div class="bar" aria-hidden="true"><span style="width:${width}%;background:var(--violet)"></span></div>`;
+  const maxTokens = Math.max(...top.map((p) => p.tokens));
+  const rows = top.map((p) => ({
+    label: esc(p.name),
+    value: p.tokens ? `${compact(p.tokens)} tokens` : `${whole(p.edits)} edits`,
+    note: p.tokens && p.edits ? `${whole(p.edits)} file edits` : '',
+    share: maxTokens ? p.tokens / maxTokens : p.edits / maxEdits,
+  }));
+  const moreLine = more > 0 ? `<div class="muted">+ ${whole(more)} more ${more === 1 ? 'project' : 'projects'}</div>` : '';
+  return `<div class="kicker">where your work went</div><div class="big">${whole(count)} ${count === 1 ? 'project' : 'projects'}</div>${meter(rows)}${moreLine}`;
 }

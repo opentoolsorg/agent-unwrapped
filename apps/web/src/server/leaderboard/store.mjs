@@ -64,7 +64,7 @@ export async function getLeaderboard(db, limit = 100) {
       .bind(limit)
       .all(),
     db
-      .prepare('SELECT COUNT(*) AS people, COALESCE(SUM(tokens), 0) AS tokens, COALESCE(SUM(cost), 0) AS cost FROM leaderboard_entries WHERE hidden = 0')
+      .prepare('SELECT COUNT(*) AS people, TOTAL(tokens) AS tokens, TOTAL(cost) AS cost FROM leaderboard_entries WHERE hidden = 0')
       .first(),
   ]);
   return { entries: rows.results.map(toEntry), totals };

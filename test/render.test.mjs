@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { demoStory } from '@agent-unwrapped/core';
 import { render } from '../lib/render.mjs';
 import { normalizeCcusage } from '../lib/normalize.mjs';
-import { prepareProjectsSection, projectsSlideInner, projectEditBars } from '../packages/story/src/projects.mjs';
+import { prepareProjectsSection, projectsSlideInner } from '../packages/story/src/projects.mjs';
 
 const report = {
   daily: [{ period: '2026-04-21', totalTokens: 1000, totalCost: 1, inputTokens: 500, outputTokens: 500, cacheCreationTokens: 0, cacheReadTokens: 0, agents: [{ agent: 'claude', totalTokens: 1000, totalCost: 1, inputTokens: 500, outputTokens: 500, cacheCreationTokens: 0, cacheReadTokens: 0, modelBreakdowns: [] }] }],
@@ -36,9 +36,8 @@ test('render includes player controls and share canvas', () => {
   assert.ok(html.includes("btn.textContent='copied!'"));
 });
 
-test('render includes WHERE YOUR WORK WENT projects section from demo fixture', () => {
+test('render includes the projects section from demo fixture', () => {
   const html = render(demoStory({ now: '2026-05-01T00:00:00Z' }));
-  assert.ok(html.includes('WHERE YOUR WORK WENT'));
   assert.ok(html.includes('where your work went'));
   assert.ok(html.includes('prepareProjectsSection'));
   assert.ok(html.includes('agent-unwrapped'));
@@ -61,11 +60,14 @@ test('projects slide shows more-projects line when projectCount exceeds top list
     { name: 'three', edits: 30 },
   ];
   const data = prepareProjectsSection(story);
-  const esc = (x) => String(x ?? '');
-  const whole = (n) => String(n ?? 0);
-  const inner = projectsSlideInner(data, esc, whole, projectEditBars);
+  const inner = projectsSlideInner(data, {
+    esc: String,
+    whole: String,
+    compact: String,
+    meter: (rows) => rows.map((row) => row.value).join(),
+  });
   assert.ok(inner.includes('+ 7 more projects'));
-  assert.ok(inner.includes('10 <span class="cyan">projects</span>'));
+  assert.ok(inner.includes('10 projects'));
   assert.ok(inner.includes('50 edits'));
 });
 
@@ -73,5 +75,6 @@ test('render inlines projects helpers for the story player', () => {
   const html = render(demoStory({ now: '2026-05-01T00:00:00Z' }));
   assert.ok(html.includes('function prepareProjectsSection'));
   assert.ok(html.includes('function projectsSlideInner'));
-  assert.ok(!html.includes('/*__PROJECTS_HELPERS__*/'));
+  assert.ok(html.includes('function createSoundtrack'));
+  assert.ok(!html.includes('/*__STORY_HELPERS__*/'));
 });

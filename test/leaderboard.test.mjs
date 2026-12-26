@@ -69,6 +69,13 @@ test('a person who agrees is saved once, updated on the next run, and can leave'
   assert.equal(existsSync(join(home, '.agent-unwrapped/leaderboard.json')), false);
 });
 
+test('leaving works when the entry is already gone', async () => {
+  const home = tempHome();
+  await offerLeaderboard(story, { prompts: answers({ agree: true, name: 'Asha' }), fetch: website().fetch, home });
+  assert.match(await leaveLeaderboard({ fetch: website().fetch, home }), /removed/);
+  assert.equal(existsSync(join(home, '.agent-unwrapped/leaderboard.json')), false);
+});
+
 test('nothing is sent or stored without consent and a name', async () => {
   for (const reply of [{ agree: false }, { agree: CANCEL }, { agree: true, name: CANCEL }]) {
     const site = website();
@@ -118,7 +125,10 @@ test('a failed upload does not fail the run', async () => {
   assert.match(await offerLeaderboard(story, { prompts: answers({ agree: true, name: 'Asha' }), fetch, home: tempHome() }), /not saved, offline/);
 });
 
-test('main asks only in an interactive run with real data', async () => {
+test('main asks only in an interactive run with real data', async (t) => {
+  const { CI } = process.env;
+  t.after(() => { if (CI === undefined) delete process.env.CI; else process.env.CI = CI; });
+  delete process.env.CI;
   const out = join(tempHome(), 'story.html');
   const asked = async (argv, isInteractive) => {
     let count = 0;
@@ -135,4 +145,6 @@ test('main asks only in an interactive run with real data', async () => {
   assert.equal(await asked(['--yes'], true), 0);
   assert.equal(await asked(['--demo'], true), 0);
   assert.equal(await asked(['--no-publish'], true), 0);
+  process.env.CI = '1';
+  assert.equal(await asked([], true), 0);
 });

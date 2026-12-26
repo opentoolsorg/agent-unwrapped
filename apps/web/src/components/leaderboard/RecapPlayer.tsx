@@ -1,8 +1,13 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createSoundtrack } from '@agent-unwrapped/story/soundtrack';
 import type { LeaderboardEntry } from '../../server/leaderboard/functions';
 import { agentLabel, formatCost, formatCount, formatDays, formatTokens } from './format';
 
-const SCENE_MS = 3200;
+/** Six beats of the soundtrack. */
+const SCENE_MS = 3750;
+
+/** Stops the player that plays now, so two recaps never play at the same time. */
+let stopOther: (() => void) | null = null;
 
 function Stat({ value, unit, note }: { value: string; unit: string; note?: string }) {
   return (
@@ -52,6 +57,8 @@ export function RecapPlayer({ entry }: { entry: LeaderboardEntry }) {
   const last = scenes.length - 1;
   const [scene, setScene] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [music, setMusic] = useState(true);
+  const soundtrack = useRef<ReturnType<typeof createSoundtrack> | null>(null);
 
   useEffect(() => {
     if (!playing) return;
@@ -62,7 +69,33 @@ export function RecapPlayer({ entry }: { entry: LeaderboardEntry }) {
     return () => clearTimeout(timer);
   }, [playing, scene, last]);
 
+  useEffect(() => {
+    if (playing && music) soundtrack.current?.play();
+    else soundtrack.current?.pause(scene === last ? 2 : 0.3);
+  }, [playing, music, scene, last]);
+
+  useEffect(() => {
+    if (playing) soundtrack.current?.chime();
+  }, [playing, scene]);
+
+  useEffect(() => {
+    const stop = () => setPlaying(false);
+    const stopWhenHidden = () => document.hidden && stop();
+    if (playing) {
+      stopOther?.();
+      stopOther = stop;
+      document.addEventListener('visibilitychange', stopWhenHidden);
+    }
+    return () => {
+      if (stopOther === stop) stopOther = null;
+      document.removeEventListener('visibilitychange', stopWhenHidden);
+    };
+  }, [playing]);
+
+  useEffect(() => () => soundtrack.current?.close(), []);
+
   function toggle() {
+    soundtrack.current ??= createSoundtrack();
     if (!playing && scene === last) setScene(0);
     setPlaying(!playing);
   }
@@ -73,6 +106,10 @@ export function RecapPlayer({ entry }: { entry: LeaderboardEntry }) {
         {scenes.map((_, index) => (
           <span key={index} data-state={index < scene ? 'done' : index === scene ? 'current' : 'next'} />
         ))}
+      </div>
+      <div className="rp-top">
+        <span><i aria-hidden="true">›_</i>Agent Wrapped</span>
+        <button type="button" onClick={() => setMusic(!music)} aria-pressed={music}>Music: {music ? 'on' : 'off'}</button>
       </div>
       <div className="rp-scene" key={scene}>{scenes[scene]}</div>
       <div className="rp-controls">

@@ -42,7 +42,9 @@ const { metafile } = await build({
 });
 
 // render.mjs reads these at runtime, relative to its own location.
-copyFileSync(join(root, 'packages/story/src/projects.mjs'), join(dist, 'bin/projects.mjs'));
+for (const helper of ['projects.mjs', 'soundtrack.mjs']) {
+  copyFileSync(join(root, 'packages/story/src', helper), join(dist, 'bin', helper));
+}
 copyFileSync(join(root, 'packages/story/template/story.html'), join(dist, 'template/story.html'));
 
 const notices = bundledPackageDirs(metafile.inputs).map(licenseNotice);

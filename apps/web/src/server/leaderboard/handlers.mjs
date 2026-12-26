@@ -13,12 +13,18 @@ async function isRateLimited(request, limiter) {
   return !success;
 }
 
+/** Stops reading at the limit, because the content-length header can be missing or wrong. */
 async function readSmallJson(request) {
-  if (Number(request.headers.get('content-length')) > MAX_BODY_BYTES) return null;
-  const text = await request.text();
-  if (text.length > MAX_BODY_BYTES) return null;
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = '';
+  for await (const chunk of request.body ?? []) {
+    size += chunk.byteLength;
+    if (size > MAX_BODY_BYTES) return null;
+    text += decoder.decode(chunk, { stream: true });
+  }
   try {
-    return JSON.parse(text);
+    return JSON.parse(text + decoder.decode());
   } catch {
     return null;
   }
