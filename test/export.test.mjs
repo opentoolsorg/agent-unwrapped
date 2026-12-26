@@ -3,7 +3,15 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, chmodSync, readFileSync, existsSync, writeFileSync, statSync, unlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { captionFor, cardSvg, exportStory } from '../lib/export.mjs';
+import {
+  captionFor,
+  cardSvg,
+  exportStory,
+  buildCaptions,
+  formatCaptionsFile,
+  formatMetadataSidecar,
+  EXPORT_FORMATS,
+} from '../lib/export.mjs';
 import { demoStory } from '../lib/demo.mjs';
 
 test('caption and card SVG escape user-influenced text', () => {
@@ -15,6 +23,39 @@ test('caption and card SVG escape user-influenced text', () => {
   assert.ok(svg.includes('&lt;script&gt;'));
 });
 
+test('social caption variants include platform-specific copy', () => {
+  const story = demoStory({ now: 1800000000000 });
+  const caps = buildCaptions(story);
+  assert.match(caps.default, /agent-unwrapped/);
+  assert.match(caps.linkedin, /Computed locally/);
+  assert.match(caps.instagram, /#AI/);
+  const file = formatCaptionsFile(story);
+  assert.match(file, /\[twitter\]/);
+  assert.match(file, /\[linkedin\]/);
+  assert.ok(file.includes(caps.threads));
+});
+
+test('format sidecars describe 4:5 and 9:16 assets with caption hints', () => {
+  const story = demoStory({ now: 1800000000000 });
+  const feed = JSON.parse(formatMetadataSidecar(story, '4x5'));
+  const portrait = JSON.parse(formatMetadataSidecar(story, '9x16'));
+  assert.equal(feed.aspectRatio, '4:5');
+  assert.equal(feed.width, EXPORT_FORMATS['4x5'].width);
+  assert.equal(feed.assets.card, 'card.png');
+  assert.ok(feed.captions.linkedin);
+  assert.equal(portrait.aspectRatio, '9:16');
+  assert.equal(portrait.slideWidth, 540);
+  assert.equal(portrait.slideHeight, 960);
+  assert.equal(portrait.assets.slidesDir, 'slides');
+});
+
+test('card SVG supports portrait 9:16 dimensions', () => {
+  const story = demoStory({ now: 1800000000000 });
+  const svg = cardSvg(story, '9x16');
+  assert.match(svg, /width="1080" height="1920"/);
+  assert.match(svg, /viewBox="0 0 1080 1920"/);
+});
+
 test('export writes core artifacts even without a browser', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'agent-unwrapped-export-'));
   const story = demoStory({ now: 1800000000000 });
@@ -23,7 +64,11 @@ test('export writes core artifacts even without a browser', async () => {
   assert.match(result.warning, /Chrome/);
   assert.ok(existsSync(join(dir, 'out', 'story.html')));
   assert.ok(existsSync(join(dir, 'out', 'post.txt')));
+  assert.ok(existsSync(join(dir, 'out', 'captions.txt')));
   assert.ok(existsSync(join(dir, 'out', 'card.svg')));
+  assert.ok(existsSync(join(dir, 'out', 'card-9x16.svg')));
+  assert.ok(existsSync(join(dir, 'out', '4x5.sidecar.json')));
+  assert.ok(existsSync(join(dir, 'out', '9x16.sidecar.json')));
   assert.equal(statSync(join(dir, 'out', 'story.html')).mode & 0o777, 0o600);
   assert.equal(statSync(join(dir, 'out')).mode & 0o777, 0o700);
 });
@@ -39,8 +84,10 @@ test('export uses injected screenshot implementation when browser exists', async
   });
   assert.equal(result.browser, true);
   assert.equal(result.slides.length, 2);
-  assert.equal(calls.length, 3);
-  assert.match(readFileSync(join(dir, 'out', 'post.txt'), 'utf8'), /agent-unwrapped/);
+  assert.equal(calls.length, 4);
+  assert.match(readFileSync(join(dir, 'out', 'captions.txt'), 'utf8'), /\[bluesky\]/);
+  assert.ok(existsSync(join(dir, 'out', 'card.png')));
+  assert.ok(existsSync(join(dir, 'out', 'card-9x16.png')));
 });
 
 test('export does not chmod a preexisting shared export directory', async () => {
