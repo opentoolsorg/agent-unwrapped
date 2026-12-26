@@ -12,7 +12,8 @@
     },
     "./tokens.json": "./src/tokens.json",
     "./css": "./src/css.mjs",
-    "./video": "./src/video.mjs"
+    "./video": "./src/video.mjs",
+    "./story-styles": "./src/story-styles.mjs"
   },
   "files": [
     "src",

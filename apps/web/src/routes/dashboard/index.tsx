@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import type { PublishedWrappedSummary } from '../../server/moderation/index.ts';
-import { loadDashboardPublished } from './-server.ts';
+import type { PublishedWrappedSummary } from '../../server/moderation/index';
+import { loadDashboardPublished } from './-server';
 
 export const Route = createFileRoute('/dashboard/')({
   component: DashboardIndex,

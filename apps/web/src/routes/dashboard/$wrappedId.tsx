@@ -4,8 +4,8 @@ import {
   deleteDashboardWrapped,
   loadDashboardWrapped,
   unpublishDashboardWrapped,
-} from './-server.ts';
-import type { ModerationResult } from '../../server/moderation/index.ts';
+} from './-server';
+import type { ModerationResult } from '../../server/moderation/index';
 
 export const Route = createFileRoute('/dashboard/$wrappedId')({
   component: DashboardWrappedManage,

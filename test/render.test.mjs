@@ -29,6 +29,8 @@ test('render includes player controls and share canvas', () => {
   assert.ok(html.includes('save image'));
   assert.ok(html.includes('copy caption'));
   assert.ok(html.includes('prefers-reduced-motion'));
+  assert.ok(html.includes('theme-bar'));
+  assert.ok(html.includes('--primary: #3074fe') || html.includes('--primary:#3074fe'));
   assert.ok(html.includes('compact(s.totals.tokens)'));
   assert.ok(html.includes('measureText(next).width'));
   assert.ok(html.includes("btn.textContent='copied!'"));

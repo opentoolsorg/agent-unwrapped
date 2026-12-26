@@ -3,7 +3,7 @@ import type {
   ModerationActor,
   ModerationResult,
   PublishedWrappedSummary,
-} from './types.ts';
+} from './types';
 
 /** In-memory stub until D1 schema (P4-3) lands. Not durable across Worker isolates. */
 const published = new Map<string, PublishedWrappedSummary & { ownerId: string }>();

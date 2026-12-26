@@ -1,0 +1,1 @@
+export function mirrorSkillMarkdown(content: string, siteUrl: string): string;

@@ -45,10 +45,15 @@ export function brandGradient(direction = '90deg') {
 /** Body background matching the story stage wrapper. */
 export function stageBackground() {
   const { gradientHero } = color;
-  const purple = gradientHero.purple;
-  const teal = gradientHero.teal;
+  const blue = gradientHero.blue;
+  const violet = gradientHero.violet;
   return [
-    `radial-gradient(circle at ${purple.at}, ${purple.color} 0, ${purple.fadeTo} ${purple.fadeAt})`,
-    `radial-gradient(circle at ${teal.at}, ${teal.color} 0, ${teal.fadeTo} ${teal.fadeAt})`,
+    `radial-gradient(circle at ${blue.at}, ${blue.color} 0, ${blue.fadeTo} ${blue.fadeAt})`,
+    `radial-gradient(circle at ${violet.at}, ${violet.color} 0, ${violet.fadeTo} ${violet.fadeAt})`,
   ].join(', ');
+}
+
+/** Web/marketing semantic palette (GitUnwrapped-inspired chrome). */
+export function webColors() {
+  return tokens.colors;
 }

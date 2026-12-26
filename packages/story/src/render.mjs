@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { storyStylesheet } from '@agent-unwrapped/design/story-styles';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -14,5 +15,6 @@ export function render(story) {
   const json = JSON.stringify(story).replace(/</g, '\\u003c');
   return template
     .replace('/*__STORY__*/null', () => json)
-    .replace('/*__PROJECTS_HELPERS__*/', () => storyClientHelpers());
+    .replace('/*__PROJECTS_HELPERS__*/', () => storyClientHelpers())
+    .replace('/*__STORY_STYLES__*/', () => storyStylesheet());
 }

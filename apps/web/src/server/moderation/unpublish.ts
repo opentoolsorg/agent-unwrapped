@@ -1,5 +1,5 @@
-import { unpublishInputSchema, type ModerationActor, type ModerationResult } from './types.ts';
-import { unpublishWrapped as unpublishInStore } from './stub-store.ts';
+import { unpublishInputSchema, type ModerationActor, type ModerationResult } from './types';
+import { unpublishWrapped as unpublishInStore } from './stub-store';
 
 /**
  * Remove a Wrapped from the public community gallery (keeps unlisted link until deleted).

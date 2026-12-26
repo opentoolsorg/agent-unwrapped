@@ -1,61 +1,62 @@
 .aw-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
+  margin-top: 1.35rem;
   width: 100%;
-  max-width: 28rem;
-  margin: 0 auto;
+  max-width: 34rem;
 }
 
 .aw-copy-label {
+  display: block;
   font-size: 0.75rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--aw-muted);
+  color: var(--aw-muted, var(--muted));
+  margin-bottom: 0.45rem;
 }
 
 .aw-copy-row {
   display: flex;
   width: 100%;
   align-items: stretch;
-  border-radius: 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(18, 18, 26, 0.95);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(21, 21, 24, 0.82);
   overflow: hidden;
-  box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
 }
 
 .aw-copy-code {
   flex: 1;
-  padding: 0.85rem 1rem;
-  font-family: var(--aw-font-mono);
+  padding: 0.95rem 1rem;
+  font-family: var(--aw-font-mono, var(--font-mono));
   font-size: 0.92rem;
   text-align: left;
-  color: var(--aw-text);
+  color: var(--aw-text, var(--text));
   overflow-x: auto;
 }
 
 .aw-copy-btn {
   flex-shrink: 0;
-  padding: 0 1.1rem;
+  padding: 0 1.15rem;
   border: none;
   border-left: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(167, 139, 250, 0.12);
-  color: var(--aw-accent);
-  font-family: var(--aw-font-sans);
-  font-size: 0.85rem;
-  font-weight: 600;
+  background: var(--aw-accent, var(--accent));
+  color: #fff;
+  font-family: var(--aw-font-sans, var(--font-sans));
+  font-size: 0.88rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: background 150ms ease;
+  transition: filter 150ms ease;
 }
 
 .aw-copy-btn:hover {
-  background: rgba(167, 139, 250, 0.22);
+  filter: brightness(1.06);
 }
 
 .aw-copy-status {
+  display: block;
   min-height: 1.25rem;
+  margin-top: 0.35rem;
   font-size: 0.8rem;
   color: #34d399;
 }

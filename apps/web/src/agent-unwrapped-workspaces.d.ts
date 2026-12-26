@@ -1,3 +1,11 @@
+declare module '@agent-unwrapped/core' {
+  export function demoStory(options?: Record<string, unknown>): Record<string, unknown>;
+  export function normalizeCcusage(
+    report: Record<string, unknown>,
+    options?: Record<string, unknown>,
+  ): Record<string, unknown>;
+}
+
 declare module '@agent-unwrapped/core/archetype' {
   export const ARCHETYPES: Array<{
     id: string;
