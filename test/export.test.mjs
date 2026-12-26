@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { captionFor, cardSvg, exportStory } from '../lib/export.mjs';
 import { demoStory } from '../lib/demo.mjs';
+import { assertMode, modeBits } from './helpers/permissions.mjs';
 
 test('caption and card SVG escape user-influenced text', () => {
   const story = demoStory({ now: 1800000000000 });
@@ -24,8 +25,8 @@ test('export writes core artifacts even without a browser', async () => {
   assert.ok(existsSync(join(dir, 'out', 'story.html')));
   assert.ok(existsSync(join(dir, 'out', 'post.txt')));
   assert.ok(existsSync(join(dir, 'out', 'card.svg')));
-  assert.equal(statSync(join(dir, 'out', 'story.html')).mode & 0o777, 0o600);
-  assert.equal(statSync(join(dir, 'out')).mode & 0o777, 0o700);
+  assertMode(join(dir, 'out', 'story.html'), 0o600);
+  assertMode(join(dir, 'out'), 0o700);
 });
 
 test('export uses injected screenshot implementation when browser exists', async () => {
@@ -49,7 +50,7 @@ test('export does not chmod a preexisting shared export directory', async () => 
   mkdirSync(dir, { mode: 0o755 });
   chmodSync(dir, 0o755);
   await exportStory(demoStory({ now: 1800000000000 }), '<html></html>', dir, { browser: null });
-  assert.equal(statSync(dir).mode & 0o777, 0o755);
+  assert.equal(modeBits(dir), 0o755);
 });
 
 test('export clears numbered slides left by an older longer story', async () => {
@@ -68,6 +69,6 @@ test('overwriting a readable story artifact leaves the replacement private', asy
   writeFileSync(join(dir, 'story.html'), 'old', { mode: 0o644 });
   chmodSync(join(dir, 'story.html'), 0o644);
   await exportStory(demoStory({ now: 1800000000000 }), '<html>new</html>', dir, { browser: null });
-  assert.equal(statSync(join(dir, 'story.html')).mode & 0o777, 0o600);
+  assertMode(join(dir, 'story.html'), 0o600);
   assert.equal(readFileSync(join(dir, 'story.html'), 'utf8'), '<html>new</html>');
 });

@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { materializeClaudeExtrasFixture } from './helpers/fixtures.mjs';
 import {
   buildClaudeExtras,
   catchphrase,
@@ -70,17 +71,7 @@ test('streak counts consecutive active days', () => {
 
 test('builds private extras without project or full file names', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'agent-unwrapped-claude-'));
-  mkdirSync(join(dir, 'projects', 'x'), { recursive: true });
-  mkdirSync(join(dir, 'workrepo'), { recursive: true });
-  writeFileSync(join(dir, 'workrepo', 'package.json'), '{}');
-  const editTool = { type: 'tool_use', id: 'tool1', name: 'Write', input: { file_path: join(dir, 'workrepo', 'secret-file.js'), content: 'a\nb' } };
-  const rows = [
-    user('u1', 'continue', '10:00:00'),
-    user('u2', 'continue', '10:01:00'),
-    user('u3', 'continue', '10:02:00'),
-    assistant('a1', 'm1', '10:03:00', [{ type: 'text', text: 'done now' }, editTool], 's1', { input_tokens: 1, output_tokens: 1 }, { cwd: join(dir, 'workrepo') }),
-  ];
-  writeFileSync(join(dir, 'projects', 'x', 's.jsonl'), rows.map((r) => JSON.stringify(r)).join('\n'));
+  materializeClaudeExtrasFixture(dir);
   const extras = await readClaudeExtras({ roots: [dir], private: true });
   assert.equal(extras.prompts, 3);
   assert.equal(extras.catchphrase.text, 'continue');
