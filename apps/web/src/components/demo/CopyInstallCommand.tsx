@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const setupCommand = 'git clone https://github.com/opentoolsorg/agent-unwrapped.git && cd agent-unwrapped && npm install && node bin/agent-unwrapped.mjs --private';
+const setupCommand = 'npx agent-unwrapped';
 
 export function CopyInstallCommand() {
   const [status, setStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
@@ -17,9 +17,9 @@ export function CopyInstallCommand() {
   return (
     <div className="aw-copy">
       <div className="aw-copy-row">
-        <span aria-hidden="true" className="aw-terminal-label">›_ agent-unwrapped</span>
+        <span aria-hidden="true" className="aw-terminal-label">›_ npx agent-unwrapped</span>
         <button type="button" className="aw-copy-btn" onClick={copy}>
-          Copy setup command <span aria-hidden="true">→</span>
+          Copy command <span aria-hidden="true">→</span>
         </button>
       </div>
       <span className="aw-copy-status" role="status">

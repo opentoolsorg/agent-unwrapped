@@ -16,6 +16,7 @@ import { Route as DocsRouteRouteImport } from './routes/docs/route'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SkillDotmdRouteImport } from './routes/skill[.]md'
+import { Route as ApiLeaderboardRouteImport } from './routes/api/leaderboard'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardWrappedIdRouteImport } from './routes/dashboard/$wrappedId'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
@@ -24,6 +25,7 @@ import { Route as DocsPrivacyRouteImport } from './routes/docs/privacy'
 import { Route as SkillMdRouteImport } from './routes/skill.md'
 import { Route as UUserRouteImport } from './routes/u/$user'
 import { Route as WIdRouteImport } from './routes/w/$id'
+import { Route as ApiLeaderboardIdRouteImport } from './routes/api/leaderboard.$id'
 import { Route as ApiOgIndexRouteImport } from './routes/api/og/index'
 import { Route as ApiOgDemoRouteImport } from './routes/api/og/demo'
 import { Route as DashboardReportWrappedIdRouteImport } from './routes/dashboard/report.$wrappedId'
@@ -63,6 +65,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const SkillDotmdRoute = SkillDotmdRouteImport.update({
   id: '/skill.md',
   path: '/skill.md',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLeaderboardRoute = ApiLeaderboardRouteImport.update({
+  id: '/api/leaderboard',
+  path: '/api/leaderboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
@@ -105,6 +112,11 @@ const WIdRoute = WIdRouteImport.update({
   path: '/w/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLeaderboardIdRoute = ApiLeaderboardIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiLeaderboardRoute,
+} as any)
 const ApiOgIndexRoute = ApiOgIndexRouteImport.update({
   id: '/api/og/',
   path: '/api/og/',
@@ -140,6 +152,7 @@ export interface FileRoutesByFullPath {
   '/explore': typeof ExploreRoute
   '/privacy': typeof PrivacyRoute
   '/skill.md': typeof SkillDotmdRoute
+  '/api/leaderboard': typeof ApiLeaderboardRouteWithChildren
   '/dashboard/$wrappedId': typeof DashboardWrappedIdRoute
   '/docs/install': typeof DocsInstallRoute
   '/docs/privacy': typeof DocsPrivacyRoute
@@ -148,6 +161,7 @@ export interface FileRoutesByFullPath {
   '/w/$id': typeof WIdRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/docs/': typeof DocsIndexRoute
+  '/api/leaderboard/$id': typeof ApiLeaderboardIdRoute
   '/api/og/demo': typeof ApiOgDemoRoute
   '/dashboard/report/$wrappedId': typeof DashboardReportWrappedIdRoute
   '/api/og/': typeof ApiOgIndexRoute
@@ -160,6 +174,7 @@ export interface FileRoutesByTo {
   '/explore': typeof ExploreRoute
   '/privacy': typeof PrivacyRoute
   '/skill.md': typeof SkillDotmdRoute
+  '/api/leaderboard': typeof ApiLeaderboardRouteWithChildren
   '/dashboard/$wrappedId': typeof DashboardWrappedIdRoute
   '/docs/install': typeof DocsInstallRoute
   '/docs/privacy': typeof DocsPrivacyRoute
@@ -168,6 +183,7 @@ export interface FileRoutesByTo {
   '/w/$id': typeof WIdRoute
   '/dashboard': typeof DashboardIndexRoute
   '/docs': typeof DocsIndexRoute
+  '/api/leaderboard/$id': typeof ApiLeaderboardIdRoute
   '/api/og/demo': typeof ApiOgDemoRoute
   '/dashboard/report/$wrappedId': typeof DashboardReportWrappedIdRoute
   '/api/og': typeof ApiOgIndexRoute
@@ -183,6 +199,7 @@ export interface FileRoutesById {
   '/explore': typeof ExploreRoute
   '/privacy': typeof PrivacyRoute
   '/skill.md': typeof SkillDotmdRoute
+  '/api/leaderboard': typeof ApiLeaderboardRouteWithChildren
   '/dashboard/$wrappedId': typeof DashboardWrappedIdRoute
   '/docs/install': typeof DocsInstallRoute
   '/docs/privacy': typeof DocsPrivacyRoute
@@ -191,6 +208,7 @@ export interface FileRoutesById {
   '/w/$id': typeof WIdRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/docs/': typeof DocsIndexRoute
+  '/api/leaderboard/$id': typeof ApiLeaderboardIdRoute
   '/api/og/demo': typeof ApiOgDemoRoute
   '/dashboard/report/$wrappedId': typeof DashboardReportWrappedIdRoute
   '/api/og/': typeof ApiOgIndexRoute
@@ -207,6 +225,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/privacy'
     | '/skill.md'
+    | '/api/leaderboard'
     | '/dashboard/$wrappedId'
     | '/docs/install'
     | '/docs/privacy'
@@ -215,6 +234,7 @@ export interface FileRouteTypes {
     | '/w/$id'
     | '/dashboard/'
     | '/docs/'
+    | '/api/leaderboard/$id'
     | '/api/og/demo'
     | '/dashboard/report/$wrappedId'
     | '/api/og/'
@@ -227,6 +247,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/privacy'
     | '/skill.md'
+    | '/api/leaderboard'
     | '/dashboard/$wrappedId'
     | '/docs/install'
     | '/docs/privacy'
@@ -235,6 +256,7 @@ export interface FileRouteTypes {
     | '/w/$id'
     | '/dashboard'
     | '/docs'
+    | '/api/leaderboard/$id'
     | '/api/og/demo'
     | '/dashboard/report/$wrappedId'
     | '/api/og'
@@ -249,6 +271,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/privacy'
     | '/skill.md'
+    | '/api/leaderboard'
     | '/dashboard/$wrappedId'
     | '/docs/install'
     | '/docs/privacy'
@@ -257,6 +280,7 @@ export interface FileRouteTypes {
     | '/w/$id'
     | '/dashboard/'
     | '/docs/'
+    | '/api/leaderboard/$id'
     | '/api/og/demo'
     | '/dashboard/report/$wrappedId'
     | '/api/og/'
@@ -272,6 +296,7 @@ export interface RootRouteChildren {
   ExploreRoute: typeof ExploreRoute
   PrivacyRoute: typeof PrivacyRoute
   SkillDotmdRoute: typeof SkillDotmdRoute
+  ApiLeaderboardRoute: typeof ApiLeaderboardRouteWithChildren
   SkillMdRoute: typeof SkillMdRoute
   UUserRoute: typeof UUserRoute
   WIdRoute: typeof WIdRoute
@@ -332,6 +357,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SkillDotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/leaderboard': {
+      id: '/api/leaderboard'
+      path: '/api/leaderboard'
+      fullPath: '/api/leaderboard'
+      preLoaderRoute: typeof ApiLeaderboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard/': {
       id: '/dashboard/'
       path: '/'
@@ -387,6 +419,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/w/$id'
       preLoaderRoute: typeof WIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/leaderboard/$id': {
+      id: '/api/leaderboard/$id'
+      path: '/$id'
+      fullPath: '/api/leaderboard/$id'
+      preLoaderRoute: typeof ApiLeaderboardIdRouteImport
+      parentRoute: typeof ApiLeaderboardRoute
     }
     '/api/og/': {
       id: '/api/og/'
@@ -458,6 +497,18 @@ const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
   DashboardRouteChildren,
 )
 
+interface ApiLeaderboardRouteChildren {
+  ApiLeaderboardIdRoute: typeof ApiLeaderboardIdRoute
+}
+
+const ApiLeaderboardRouteChildren: ApiLeaderboardRouteChildren = {
+  ApiLeaderboardIdRoute: ApiLeaderboardIdRoute,
+}
+
+const ApiLeaderboardRouteWithChildren = ApiLeaderboardRoute._addFileChildren(
+  ApiLeaderboardRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DocsRouteRoute: DocsRouteRouteWithChildren,
@@ -466,6 +517,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExploreRoute: ExploreRoute,
   PrivacyRoute: PrivacyRoute,
   SkillDotmdRoute: SkillDotmdRoute,
+  ApiLeaderboardRoute: ApiLeaderboardRouteWithChildren,
   SkillMdRoute: SkillMdRoute,
   UUserRoute: UUserRoute,
   WIdRoute: WIdRoute,

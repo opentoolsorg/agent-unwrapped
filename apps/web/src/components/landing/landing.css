@@ -121,7 +121,7 @@
 .aw-terminal-label {
   padding-inline: 0.7rem;
   color: var(--aw-muted);
-  font: 600 0.95rem/1 var(--aw-mono);
+  font: 600 clamp(0.72rem, 1.5vw, 0.95rem)/1 var(--aw-mono);
   white-space: nowrap;
 }
 
@@ -133,6 +133,7 @@
   background: var(--aw-ink);
   color: var(--aw-lime);
   font: 800 0.95rem/1.2 var(--aw-display);
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -303,5 +304,5 @@
   .aw-brand img { width: 1.6rem; height: 1.6rem; }
   .aw-nav-links a { font-size: 0.63rem; letter-spacing: 0.03em; }
   .aw-copy-btn { font-size: 0.82rem; padding-inline: 0.65rem; }
-  .aw-terminal-label { font-size: 0.75rem; padding-inline: 0.5rem; }
+  .aw-terminal-label { padding-inline: 0.5rem 0; }
 }

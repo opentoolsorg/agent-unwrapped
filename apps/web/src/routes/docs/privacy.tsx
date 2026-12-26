@@ -84,17 +84,20 @@ function PrivacyDocsPage() {
       </ol>
       <CopyBlock command="Make my Agent Wrapped. Read https://agent-wrapped.princepal.dev/skill.md and follow it. Ask me about privacy, projects and video preferences before generating." />
 
-      <h3>Optional community publishing (later)</h3>
+      <h3>Optional public leaderboard</h3>
       <p>
-        The public gallery will accept only statistics and rendered media you review in the browser
-        before confirming. Unpublish and delete flows are part of the product plan. Until that ships,
-        treat every artifact as local-only.
+        An interactive run asks if you want to join the public <a href="/explore">leaderboard</a>.
+        The default answer is no. If you say yes, the CLI asks for a name and sends only these values:
       </p>
       <ul>
-        <li>Keep local — files never leave your machine</li>
-        <li>Unlisted link — share a URL without listing in the gallery (planned)</li>
-        <li>Publish to community — visible in Explore after explicit confirmation (planned)</li>
+        <li>The name you enter</li>
+        <li>Tokens, estimated cost, sessions, active days and period length</li>
+        <li>Agent names with their token counts, and your archetype</li>
       </ul>
+      <p>
+        Prompts, code, project names and file names are never sent. To remove your entry, run{' '}
+        <code>npx agent-unwrapped --leave-leaderboard</code> on the same machine.
+      </p>
 
       <h3>Website vs CLI</h3>
       <p>

@@ -24,7 +24,9 @@ Supported agent usage comes from ccusage, including Claude Code, Codex, OpenCode
 
 ## Privacy
 
-- No account and no upload step.
+- No account. Nothing is uploaded unless you say yes to the public leaderboard.
+- The leaderboard gets only your chosen name, tokens, estimated cost, sessions, active days, period length, agent names with tokens, and archetype.
+- Remove your entry at any time with `npx agent-unwrapped --leave-leaderboard`.
 - Telemetry is disabled for the ccusage subprocess.
 - The HTML story is self-contained and uses system fonts.
 - Project/file names can be hidden with `--private`.

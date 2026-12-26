@@ -151,7 +151,7 @@ export async function maybePublishAfterExport({ opts, story, exportDir, ask, dep
 
   const tty = process.stdin.isTTY && process.stdout.isTTY;
   if (!visibility) {
-    if (opts.yes || !tty || process.env.CI) {
+    if (opts.yes || !ask || !tty || process.env.CI) {
       visibility = 'local';
     } else {
       let choice = await ask(publishChoicePrompt());
