@@ -1,0 +1,22 @@
+# Optional: verify apps/web in CI (runs on PRs; does not deploy).
+name: Web build
+
+on:
+  pull_request:
+    paths:
+      - 'apps/web/**'
+      - 'package-lock.json'
+      - '.github/workflows/web-build.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @agent-unwrapped/web

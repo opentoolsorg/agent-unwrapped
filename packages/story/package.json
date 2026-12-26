@@ -1,0 +1,17 @@
+{
+  "name": "@agent-unwrapped/story",
+  "version": "0.1.0",
+  "description": "Self-contained interactive HTML story renderer for Agent Wrapped",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src",
+    "template"
+  ],
+  "scripts": {
+    "build": "node -e \"console.log('@agent-unwrapped/story ready')\""
+  }
+}

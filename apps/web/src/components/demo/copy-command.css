@@ -1,0 +1,61 @@
+.aw-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.aw-copy-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--aw-muted);
+}
+
+.aw-copy-row {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 18, 26, 0.95);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.08);
+}
+
+.aw-copy-code {
+  flex: 1;
+  padding: 0.85rem 1rem;
+  font-family: var(--aw-font-mono);
+  font-size: 0.92rem;
+  text-align: left;
+  color: var(--aw-text);
+  overflow-x: auto;
+}
+
+.aw-copy-btn {
+  flex-shrink: 0;
+  padding: 0 1.1rem;
+  border: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(167, 139, 250, 0.12);
+  color: var(--aw-accent);
+  font-family: var(--aw-font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.aw-copy-btn:hover {
+  background: rgba(167, 139, 250, 0.22);
+}
+
+.aw-copy-status {
+  min-height: 1.25rem;
+  font-size: 0.8rem;
+  color: #34d399;
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@agent-unwrapped/shared",
+  "version": "0.1.0",
+  "description": "Canonical Wrapped JSON schema and validation for Agent Wrapped",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src"
+  ],
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('@agent-unwrapped/shared ready')\""
+  }
+}

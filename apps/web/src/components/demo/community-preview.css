@@ -1,0 +1,51 @@
+.aw-community-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.aw-community-card {
+  border-radius: var(--aw-radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(18, 18, 26, 0.75);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+
+.aw-community-card:hover {
+  border-color: rgba(167, 139, 250, 0.35);
+  transform: translateY(-2px);
+}
+
+.aw-community-thumb {
+  aspect-ratio: 16 / 10;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(16, 163, 127, 0.15));
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--aw-muted);
+}
+
+.aw-community-stat {
+  font-family: var(--aw-font-display);
+  font-size: 1.35rem;
+}
+
+.aw-community-meta {
+  font-size: 0.8rem;
+  color: var(--aw-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+}
+
+.aw-community-handle {
+  color: var(--aw-accent);
+  font-weight: 600;
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@agent-unwrapped/core",
+  "version": "0.1.0",
+  "description": "Stats aggregation and normalization for Agent Wrapped",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./dates": "./src/dates.mjs",
+    "./normalize": "./src/normalize.mjs",
+    "./demo": "./src/demo.mjs",
+    "./archetype": "./src/archetype.mjs",
+    "./team": "./src/team.mjs",
+    "./periods": "./src/periods.mjs",
+    "./hourly": "./src/hourly.mjs",
+    "./pricing": "./src/pricing.mjs",
+    "./conversation-insights": "./src/conversation-insights.mjs"
+  },
+  "files": [
+    "src"
+  ],
+  "dependencies": {
+    "@agent-unwrapped/shared": "*"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('@agent-unwrapped/core ready')\""
+  }
+}

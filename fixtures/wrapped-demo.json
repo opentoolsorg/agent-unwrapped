@@ -1,0 +1,756 @@
+{
+  "version": 1,
+  "generatedAt": 1766745600000,
+  "private": false,
+  "range": {
+    "first": 1759795200000,
+    "last": 1766620800000,
+    "days": 84
+  },
+  "totals": {
+    "tokens": 11066931,
+    "inputTokens": 1217362,
+    "outputTokens": 885354,
+    "cacheCreationTokens": 996024,
+    "cacheReadTokens": 7968190,
+    "cost": 89.67,
+    "sessions": 214,
+    "activeDays": 59
+  },
+  "agents": [
+    {
+      "id": "claude",
+      "tokens": 6418820,
+      "cost": 55.5954,
+      "sessions": 141,
+      "share": 0.5800000018071858
+    },
+    {
+      "id": "codex",
+      "tokens": 3209410,
+      "cost": 24.210900000000002,
+      "sessions": 55,
+      "share": 0.2900000009035929
+    },
+    {
+      "id": "opencode",
+      "tokens": 1438701,
+      "cost": 9.8637,
+      "sessions": 18,
+      "share": 0.12999999728922138
+    }
+  ],
+  "models": [
+    {
+      "name": "claude-sonnet-4-20250514",
+      "tokens": 4648111,
+      "cost": 40.3515,
+      "agents": [
+        "claude",
+        "opencode"
+      ]
+    },
+    {
+      "name": "gpt-5-codex",
+      "tokens": 3209410,
+      "cost": 24.210900000000002,
+      "agents": [
+        "codex"
+      ]
+    },
+    {
+      "name": "claude-opus-4-20250514",
+      "tokens": 1770709,
+      "cost": 15.243900000000002,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "name": "qwen3-coder",
+      "tokens": 1438701,
+      "cost": 9.8637,
+      "agents": [
+        "opencode"
+      ]
+    }
+  ],
+  "daily": [
+    {
+      "date": "2025-10-07",
+      "tokens": 290520,
+      "cost": 2.29,
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ]
+    },
+    {
+      "date": "2025-10-09",
+      "tokens": 32569,
+      "cost": 0.17,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-10-10",
+      "tokens": 250629,
+      "cost": 3,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-10-11",
+      "tokens": 206784,
+      "cost": 2.21,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-10-12",
+      "tokens": 124915,
+      "cost": 0.72,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-10-13",
+      "tokens": 251930,
+      "cost": 1.61,
+      "agents": [
+        "claude",
+        "opencode"
+      ]
+    },
+    {
+      "date": "2025-10-17",
+      "tokens": 84344,
+      "cost": 0.61,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-10-18",
+      "tokens": 138720,
+      "cost": 1.27,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-10-19",
+      "tokens": 236138,
+      "cost": 2.64,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-10-23",
+      "tokens": 259542,
+      "cost": 1.52,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-10-24",
+      "tokens": 233659,
+      "cost": 1.42,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-10-25",
+      "tokens": 180292,
+      "cost": 1.31,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-10-26",
+      "tokens": 133758,
+      "cost": 0.69,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-10-27",
+      "tokens": 169933,
+      "cost": 1.97,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-10-28",
+      "tokens": 262042,
+      "cost": 1.68,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-10-29",
+      "tokens": 280470,
+      "cost": 1.33,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-10-30",
+      "tokens": 56071,
+      "cost": 0.45,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-10-31",
+      "tokens": 86865,
+      "cost": 0.78,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-11-01",
+      "tokens": 222844,
+      "cost": 2.14,
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ]
+    },
+    {
+      "date": "2025-11-02",
+      "tokens": 297132,
+      "cost": 2.48,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-11-03",
+      "tokens": 203688,
+      "cost": 1.57,
+      "agents": [
+        "claude",
+        "opencode"
+      ]
+    },
+    {
+      "date": "2025-11-04",
+      "tokens": 363352,
+      "cost": 3.72,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-11-05",
+      "tokens": 243203,
+      "cost": 1.84,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-11-06",
+      "tokens": 164411,
+      "cost": 1.95,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-11-07",
+      "tokens": 58113,
+      "cost": 0.27,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-11-08",
+      "tokens": 223136,
+      "cost": 1.48,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-11-09",
+      "tokens": 142590,
+      "cost": 1.43,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-11-10",
+      "tokens": 109479,
+      "cost": 0.97,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-11-11",
+      "tokens": 335814,
+      "cost": 1.52,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-11-12",
+      "tokens": 205148,
+      "cost": 1.16,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-11-16",
+      "tokens": 106190,
+      "cost": 0.53,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-11-17",
+      "tokens": 73247,
+      "cost": 0.84,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-11-18",
+      "tokens": 336979,
+      "cost": 2.75,
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ]
+    },
+    {
+      "date": "2025-11-19",
+      "tokens": 92946,
+      "cost": 0.89,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-11-21",
+      "tokens": 79189,
+      "cost": 0.46,
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ]
+    },
+    {
+      "date": "2025-11-22",
+      "tokens": 104786,
+      "cost": 0.91,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-11-25",
+      "tokens": 340170,
+      "cost": 3.5,
+      "agents": [
+        "claude",
+        "opencode"
+      ]
+    },
+    {
+      "date": "2025-11-26",
+      "tokens": 192139,
+      "cost": 0.77,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-11-27",
+      "tokens": 101624,
+      "cost": 0.95,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-11-29",
+      "tokens": 248802,
+      "cost": 1.18,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-12-01",
+      "tokens": 268901,
+      "cost": 2.61,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-12-02",
+      "tokens": 238525,
+      "cost": 2.08,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-12-05",
+      "tokens": 102250,
+      "cost": 1.17,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-12-06",
+      "tokens": 268393,
+      "cost": 2.4,
+      "agents": [
+        "claude",
+        "opencode"
+      ]
+    },
+    {
+      "date": "2025-12-08",
+      "tokens": 94243,
+      "cost": 1.06,
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ]
+    },
+    {
+      "date": "2025-12-09",
+      "tokens": 126414,
+      "cost": 1.04,
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ]
+    },
+    {
+      "date": "2025-12-10",
+      "tokens": 235880,
+      "cost": 1.16,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-12-12",
+      "tokens": 279249,
+      "cost": 2.83,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-12-13",
+      "tokens": 163511,
+      "cost": 1.74,
+      "agents": [
+        "claude"
+      ]
+    },
+    {
+      "date": "2025-12-15",
+      "tokens": 226840,
+      "cost": 1.32,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-12-16",
+      "tokens": 287538,
+      "cost": 2.03,
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ]
+    },
+    {
+      "date": "2025-12-17",
+      "tokens": 158890,
+      "cost": 1.53,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-12-18",
+      "tokens": 292033,
+      "cost": 3.35,
+      "agents": [
+        "claude",
+        "opencode"
+      ]
+    },
+    {
+      "date": "2025-12-19",
+      "tokens": 153042,
+      "cost": 0.96,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-12-20",
+      "tokens": 248105,
+      "cost": 1.68,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-12-21",
+      "tokens": 240303,
+      "cost": 2.24,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-12-22",
+      "tokens": 33650,
+      "cost": 0.14,
+      "agents": [
+        "claude",
+        "opencode"
+      ]
+    },
+    {
+      "date": "2025-12-24",
+      "tokens": 52896,
+      "cost": 0.51,
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "date": "2025-12-25",
+      "tokens": 72105,
+      "cost": 0.84,
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ]
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2025-10",
+      "tokens": 3279181,
+      "cost": 25.69
+    },
+    {
+      "month": "2025-11",
+      "tokens": 4244982,
+      "cost": 33.31
+    },
+    {
+      "month": "2025-12",
+      "tokens": 3542768,
+      "cost": 30.7
+    }
+  ],
+  "highlights": {
+    "peakDay": {
+      "date": "2025-11-04",
+      "tokens": 363352,
+      "cost": 3.72,
+      "agents": [
+        "claude"
+      ]
+    },
+    "peakMonth": {
+      "month": "2025-11",
+      "tokens": 4244982,
+      "cost": 33.31
+    },
+    "topAgent": {
+      "id": "claude",
+      "tokens": 6418820
+    },
+    "topModel": {
+      "name": "claude-sonnet-4-20250514"
+    },
+    "cacheShare": 0.72,
+    "unpricedModels": [],
+    "estimatedModels": []
+  },
+  "claudeExtras": {
+    "filesRead": 318,
+    "sessions": 141,
+    "hours": 86.6,
+    "sessionHours": 138.6,
+    "parallel": 1.6,
+    "peakParallel": 4,
+    "peakParallelAt": 1765968000000,
+    "streak": {
+      "days": 11,
+      "end": "2025-12-17"
+    },
+    "prompts": 1284,
+    "promptWords": 38420,
+    "avgPromptWords": 29.9,
+    "medianPromptWords": 18,
+    "claudeWords": 214500,
+    "wordsPerPromptWord": 5.58,
+    "thinkingBlocks": 927,
+    "catchphrase": {
+      "text": "ok ship it",
+      "count": 57
+    },
+    "tools": [
+      {
+        "name": "Edit",
+        "count": 930
+      },
+      {
+        "name": "Bash",
+        "count": 722
+      },
+      {
+        "name": "Read",
+        "count": 510
+      },
+      {
+        "name": "Write",
+        "count": 203
+      }
+    ],
+    "commands": [
+      {
+        "name": "npm",
+        "count": 211
+      },
+      {
+        "name": "git",
+        "count": 164
+      },
+      {
+        "name": "node",
+        "count": 118
+      }
+    ],
+    "linesAdded": 48210,
+    "linesRemoved": 17904,
+    "files": 412,
+    "topFile": {
+      "name": "README.md",
+      "edits": 49
+    },
+    "projects": [
+      {
+        "name": "agent-unwrapped",
+        "edits": 260
+      },
+      {
+        "name": "aicmohq",
+        "edits": 138
+      },
+      {
+        "name": "jobclaw",
+        "edits": 82
+      }
+    ],
+    "projectCount": 3,
+    "subagents": 74,
+    "headless": 132,
+    "interrupts": 91,
+    "rejections": 24,
+    "webSearches": 143,
+    "activeDays": 45,
+    "hourCounts": [
+      8,
+      5,
+      2,
+      1,
+      0,
+      0,
+      0,
+      2,
+      9,
+      25,
+      42,
+      55,
+      48,
+      39,
+      45,
+      51,
+      48,
+      42,
+      38,
+      49,
+      62,
+      74,
+      51,
+      23
+    ]
+  },
+  "video": {
+    "archetype": "The Orchestrator",
+    "catchphraseApproved": true,
+    "displayName": "Demo Developer",
+    "handle": "@demo-dev"
+  }
+}

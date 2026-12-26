@@ -4,6 +4,10 @@
   "description": "Your AI coding agents, unwrapped: a local-first Wrapped for Claude Code, Codex, OpenCode, and more.",
   "type": "module",
   "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "bin": {
     "agent-unwrapped": "bin/agent-unwrapped.mjs"
   },
@@ -13,18 +17,27 @@
   "files": [
     "bin",
     "lib",
-    "template",
+    "packages",
+    "fixtures",
     "skill.md",
     "llms.txt",
     "skills",
     ".well-known"
   ],
   "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "build:web": "npm run build -w @agent-unwrapped/web",
     "test": "node --test test/*.test.mjs",
-    "start": "node bin/agent-unwrapped.mjs"
+    "start": "node bin/agent-unwrapped.mjs",
+    "video:studio": "npm run studio -w @agent-unwrapped/video"
   },
   "dependencies": {
-    "ccusage": "^20.1.3"
+    "@agent-unwrapped/cli": "*",
+    "@agent-unwrapped/collectors": "*",
+    "@agent-unwrapped/core": "*",
+    "@agent-unwrapped/design": "*",
+    "@agent-unwrapped/shared": "*",
+    "@agent-unwrapped/story": "*"
   },
   "keywords": [
     "claude-code",

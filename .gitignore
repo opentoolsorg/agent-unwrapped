@@ -2,5 +2,9 @@ node_modules/
 wrapped*.html
 agent-unwrapped*.html
 dist/
+.output/
+.wrangler/
+.cloudflare/
 coverage/
 .DS_Store
+**/.dev.vars

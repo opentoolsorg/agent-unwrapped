@@ -1,0 +1,2 @@
+{"uuid":"{{SESSION_B}}-user","type":"user","timestamp":"{{SESSION_B_TS}}","sessionId":"{{SESSION_B}}","message":{"content":"please fix this bug"}}
+{"uuid":"{{SESSION_B}}-assistant","type":"assistant","timestamp":"{{SESSION_B_TS}}","sessionId":"{{SESSION_B}}","requestId":"{{REQ_B}}","message":{"id":"{{MSG_B}}","model":"claude-sonnet-4-20250514","content":[],"usage":{"input_tokens":2000,"output_tokens":1000}}}

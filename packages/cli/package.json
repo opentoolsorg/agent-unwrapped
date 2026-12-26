@@ -1,0 +1,24 @@
+{
+  "name": "@agent-unwrapped/cli",
+  "version": "0.1.0",
+  "description": "CLI entry and onboarding for Agent Wrapped",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src"
+  ],
+  "dependencies": {
+    "@agent-unwrapped/collectors": "*",
+    "@agent-unwrapped/core": "*",
+    "@agent-unwrapped/shared": "*",
+    "@agent-unwrapped/story": "*",
+    "@agent-unwrapped/video": "*",
+    "@clack/prompts": "^0.11.0"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('@agent-unwrapped/cli ready')\""
+  }
+}

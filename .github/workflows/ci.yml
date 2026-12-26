@@ -3,11 +3,15 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, devin/base-scaffold, devin/integration]
+    branches: [main, devin/base-scaffold, devin/integration, feat/monorepo-foundation]
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -15,6 +19,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run build
       - run: npm test
       - name: CLI smoke test
-        run: node bin/agent-unwrapped.mjs --demo --json --no-open > /tmp/agent-unwrapped-smoke.json && node -e "const x=require('/tmp/agent-unwrapped-smoke.json'); if(!x.totals) process.exit(1)"
+        run: node bin/agent-unwrapped.mjs --demo --json --no-open > "${{ runner.temp }}/agent-unwrapped-smoke.json" && node -e "const x=require('${{ runner.temp }}/agent-unwrapped-smoke.json'); if(!x.totals) process.exit(1)"

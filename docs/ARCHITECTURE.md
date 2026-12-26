@@ -1,40 +1,44 @@
-# agent-unwrapped architecture
+# Agent Wrapped architecture
 
-Local-first CLI. It never uploads prompts, transcripts, code, or repository content.
+Local-first npm monorepo. Raw prompts, transcripts, code, and repository content are never uploaded.
+
+## Package layout
+
+| Package | Role |
+| --- | --- |
+| `@agent-unwrapped/cli` | `npx agent-unwrapped` entry, prompts, export folder, terminal summary |
+| `@agent-unwrapped/core` | ccusage normalization, date/period windows, deterministic demo story |
+| `@agent-unwrapped/collectors` | `ccusage` subprocess + Claude Code JSONL extras |
+| `@agent-unwrapped/story` | Self-contained `story.html` renderer |
+| `@agent-unwrapped/shared` | Zod schema, `WRAPPED_VERSION`, publish-safe contract types |
+| `@agent-unwrapped/design` | Shared color, typography, and motion tokens |
+| `@agent-unwrapped/video` | Remotion MP4 export (portrait + feed); optional dep, lazy-loaded from CLI |
+
+Planned but out of scope for this foundation PR: `apps/web` (gallery site), `skills/agent-unwrapped/`, `tests/` at repo root.
+
+Legacy `lib/*.mjs` files re-export workspace packages so existing imports keep working.
 
 ## Data flow
 
-1. `lib/ccusage.mjs` runs the `ccusage` dependency as a subprocess with JSON output and disabled telemetry.
-2. `lib/normalize.mjs` converts ccusage daily/monthly/session sections into one canonical Wrapped model.
-3. `lib/claude-extras.mjs` optionally scans Claude Code JSONL logs for behavioral details ccusage does not expose: active time, parallel sessions, catchphrase, tools, files, projects, lines changed, and headless runs.
-4. `lib/render.mjs` injects escaped JSON into `template/story.html`.
-5. `bin/agent-unwrapped.mjs` writes/opens the HTML story, prints a terminal summary, and can emit normalized JSON.
+1. `@agent-unwrapped/collectors` runs `ccusage` with JSON output and disabled telemetry.
+2. `@agent-unwrapped/core` converts daily/monthly/session sections into one canonical Wrapped model (`WRAPPED_VERSION` from `@agent-unwrapped/shared`).
+3. Collectors optionally scan Claude Code JSONL logs for behavioral details ccusage does not expose.
+4. `@agent-unwrapped/story` injects escaped JSON into `packages/story/template/story.html`.
+5. `bin/agent-unwrapped.mjs` writes/opens HTML, prints a terminal summary, and can emit normalized JSON.
 
 ## Canonical model
 
-```js
-{
-  version: 1,
-  generatedAt: number,
-  private: boolean,
-  range: { first: number|null, last: number|null, days: number },
-  totals: {
-    tokens: number, inputTokens: number, outputTokens: number,
-    cacheCreationTokens: number, cacheReadTokens: number,
-    cost: number, sessions: number, activeDays: number
-  },
-  agents: [{ id, tokens, cost, sessions, models, share }],
-  models: [{ name, tokens, cost, agents }],
-  daily: [{ date, tokens, cost, agents }],
-  monthly: [{ month, tokens, cost }],
-  highlights: { peakDay, peakMonth, topAgent, topModel, cacheShare },
-  claudeExtras: null | {
-    hours, sessionHours, parallel, peakParallel, streak,
-    prompts, promptWords, claudeWords, catchphrase,
-    tools, commands, linesAdded, linesRemoved, files, projects,
-    subagents, headless, interrupts, rejections
-  }
-}
+See `@agent-unwrapped/shared` (`wrappedModelSchema` / `validateWrappedModel`). Numbers are deterministic; never use an LLM to calculate usage.
+
+Publishing to the community gallery will use `publishedWrappedSchema` / `validatePublishedWrapped` (aggregated headline fields, `private: false`).
+
+## Development
+
+```bash
+npm ci
+npm run build   # workspace sanity scripts
+npm test
+node bin/agent-unwrapped.mjs --demo --no-open
 ```
 
-All numbers must be deterministic. Never use an LLM to calculate usage.
+Fixtures live under `fixtures/` (synthetic data only).
