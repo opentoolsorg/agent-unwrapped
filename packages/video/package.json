@@ -6,10 +6,13 @@
   "license": "MIT",
   "private": true,
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./composition": "./src/composition.tsx",
+    "./scenes": "./src/scenes/index.ts"
   },
   "files": [
     "src",
+    "assets",
     "remotion.config.ts",
     "LICENSE-NOTES.md",
     "README.md"
@@ -20,11 +23,17 @@
     "render:hello": "remotion render Hello out/hello.mp4"
   },
   "dependencies": {
+    "@agent-unwrapped/design": "*",
+    "@agent-unwrapped/shared": "*",
     "@remotion/cli": "4.0.551",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "remotion": "4.0.551",
     "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
     "@types/react": "^19.2.0",
