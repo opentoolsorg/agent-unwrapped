@@ -43,7 +43,7 @@ Usage data comes from [ccusage](https://github.com/ccusage/ccusage), which suppo
 
 The recap is generated locally without an account. Raw prompts, transcripts, code, and repository contents stay on your machine. The story may include a short, privacy-filtered repeated catchphrase. The CLI disables telemetry for the ccusage subprocess.
 
-If you opt in to the public leaderboard, your entry displays your chosen name, token counts, estimated cost, sessions, active days, recap period length, per-agent token counts, and archetype. Remove your entry from the machine where you joined with:
+The CLI asks if you want to join the public leaderboard. **Yes** is preselected, but nothing is sent until you confirm and enter a name. Use `--no-publish` to skip the question. If you join, your entry displays your chosen name, token counts, estimated cost, sessions, active days, recap period length, per-agent token counts, and archetype. Remove your entry from the machine where you joined with:
 
 ```sh
 npx agent-unwrapped --leave-leaderboard

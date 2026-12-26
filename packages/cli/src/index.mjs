@@ -22,4 +22,4 @@ export {
   maybePublishAfterExport,
 } from './publish.mjs';
 export { findBrowser, launch, captureScreenshot, screenshotFile } from './browser.mjs';
-export { leaveLeaderboard, offerLeaderboard, storyToLeaderboardEntry } from './leaderboard.mjs';
+export { askLeaderboard, leaveLeaderboard, offerLeaderboard, storyToLeaderboardEntry } from './leaderboard.mjs';

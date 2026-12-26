@@ -125,6 +125,43 @@ test('a failed upload does not fail the run', async () => {
   assert.match(await offerLeaderboard(story, { prompts: answers({ agree: true, name: 'Asha' }), fetch, home: tempHome() }), /not saved, offline/);
 });
 
+test('the setup steps ask once, with Yes selected', async (t) => {
+  const { CI } = process.env;
+  const cwd = process.cwd();
+  const site = website();
+  const home = tempHome();
+  t.after(() => {
+    process.chdir(cwd);
+    delete process.env.AGENT_UNWRAPPED_NO_OPEN;
+    if (CI === undefined) delete process.env.CI; else process.env.CI = CI;
+  });
+  delete process.env.CI;
+  process.env.AGENT_UNWRAPPED_NO_OPEN = '1';
+  process.chdir(home);
+  const questions = [];
+  const prompts = {
+    ...answers({ agree: true, name: 'Asha' }),
+    intro() {},
+    outro() {},
+    multiselect: async ({ message }) => (message.startsWith('Which agents') ? ['claude'] : ['story']),
+    select: async ({ options }) => options[0].value,
+    confirm: async (question) => { questions.push(question); return question.initialValue; },
+  };
+  const { stdout } = await main([], {
+    prompts,
+    home,
+    isCancel: () => false,
+    fetch: site.fetch,
+    isInteractive: true,
+    collectCcusage: async () => JSON.parse(readFileSync(new URL('../fixtures/ccusage-report.json', import.meta.url))),
+    readClaudeExtras: async () => null,
+    render: () => '',
+  });
+  assert.deepEqual(questions.map(({ message, initialValue }) => [message, initialValue]), [['Add your recap to the public leaderboard?', true]]);
+  assert.equal(site.requests.length, 1);
+  assert.match(stdout, /leaderboard: https:/);
+});
+
 test('main asks only in an interactive run with real data', async (t) => {
   const { CI } = process.env;
   t.after(() => { if (CI === undefined) delete process.env.CI; else process.env.CI = CI; });

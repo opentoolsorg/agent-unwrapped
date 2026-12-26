@@ -3,6 +3,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import * as p from '@clack/prompts';
 import { collectCcusage, defaultRoots, readClaudeExtras } from '@agent-unwrapped/collectors';
+import { askLeaderboard } from './leaderboard.mjs';
 
 export const AGENT_LABELS = {
   claude: 'Claude Code',
@@ -103,6 +104,7 @@ export function applyOnboardingChoices(opts, choices) {
   opts.noVideo = !outputs.includes('video');
   if (choices.videoFormat) opts.videoFormat = choices.videoFormat;
   if (choices.includeMusic != null) opts.includeMusic = choices.includeMusic;
+  if (choices.leaderboardName !== undefined) opts.leaderboardName = choices.leaderboardName;
   return opts;
 }
 
@@ -266,6 +268,8 @@ export async function runOnboarding(deps = {}) {
     }
   }
 
+  const leaderboardName = process.env.CI ? null : await (deps.askLeaderboard || askLeaderboard)(deps);
+
   prompt.outro('Got it — generating your wrapped locally…');
 
   return {
@@ -276,6 +280,7 @@ export async function runOnboarding(deps = {}) {
     outputs,
     videoFormat,
     includeMusic,
+    leaderboardName,
     ...period,
   };
 }
