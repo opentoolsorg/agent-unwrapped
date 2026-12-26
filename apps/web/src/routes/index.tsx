@@ -1,10 +1,10 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { PlaceholderPage } from '../components/PlaceholderPage'
+import { createFileRoute } from '@tanstack/react-router';
+import { LandingPage } from '../components/landing/LandingPage';
 
 export const Route = createFileRoute('/')({
-  component: HomePage,
-})
+  component: Home,
+});
 
-function HomePage() {
-  return <PlaceholderPage title="Agent Wrapped" />
+function Home() {
+  return <LandingPage />;
 }
