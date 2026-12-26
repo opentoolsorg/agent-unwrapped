@@ -39,5 +39,6 @@ export function render(story) {
     .replace('/*__STORY__*/null', () => json)
     .replace('/*__STORY_HELPERS__*/', () => storyClientHelpers())
     .replace('/*__STORY_SHARE__*/', () => shareClientSource)
+    .replace('/*__EXPORT_META__*/null', 'null')
     .replace('/*__STORY_STYLES__*/', () => storyStylesheet());
 }
