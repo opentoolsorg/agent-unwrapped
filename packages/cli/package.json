@@ -13,11 +13,8 @@
   "dependencies": {
     "@agent-unwrapped/collectors": "*",
     "@agent-unwrapped/core": "*",
-    "@agent-unwrapped/story": "*",
-    "@clack/prompts": "^0.11.0"
-  },
-  "optionalDependencies": {
-    "@agent-unwrapped/video": "*"
+    "@agent-unwrapped/shared": "*",
+    "@agent-unwrapped/story": "*"
   },
   "scripts": {
     "build": "node -e \"console.log('@agent-unwrapped/cli ready')\""
