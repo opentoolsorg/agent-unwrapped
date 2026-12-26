@@ -8,7 +8,9 @@
     ".": "./src/index.mjs",
     "./dates": "./src/dates.mjs",
     "./normalize": "./src/normalize.mjs",
-    "./demo": "./src/demo.mjs"
+    "./demo": "./src/demo.mjs",
+    "./hourly": "./src/hourly.mjs",
+    "./conversation-insights": "./src/conversation-insights.mjs"
   },
   "files": [
     "src"

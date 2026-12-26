@@ -1,4 +1,6 @@
 import { WRAPPED_VERSION } from '@agent-unwrapped/shared';
+import { buildHourly } from './hourly.mjs';
+import { buildConversationInsights } from './conversation-insights.mjs';
 
 function lcg(seed) {
   let state = seed >>> 0;
@@ -35,6 +37,49 @@ export function demoStory({ now = Date.now(), privateMode = false } = {}) {
   const monthly = [...monthlyMap.values()].map((m) => ({ ...m, cost: Math.round(m.cost * 100) / 100 }));
   const peakDay = daily.reduce((best, d) => (!best || d.tokens > best.tokens ? d : best), null);
   const peakMonth = monthly.reduce((best, m) => (!best || m.tokens > best.tokens ? m : best), null);
+  const claudeExtras = {
+    filesRead: 318,
+    sessions: 141,
+    hours: 86.6,
+    sessionHours: 138.6,
+    parallel: 1.6,
+    peakParallel: 4,
+    peakParallelAt: now - 9 * 24 * 60 * 60 * 1000,
+    streak: { days: 11, end: daily.at(-8)?.date },
+    prompts: 1284,
+    promptWords: 38_420,
+    avgPromptWords: 29.9,
+    medianPromptWords: 18,
+    claudeWords: 214_500,
+    wordsPerPromptWord: 5.58,
+    thinkingBlocks: 927,
+    catchphrase: { text: 'ok ship it', count: 57 },
+    tools: [{ name: 'Edit', count: 930 }, { name: 'Bash', count: 722 }, { name: 'Read', count: 510 }, { name: 'Write', count: 203 }],
+    commands: [{ name: 'npm', count: 211 }, { name: 'git', count: 164 }, { name: 'node', count: 118 }],
+    linesAdded: 48_210,
+    linesRemoved: 17_904,
+    files: 412,
+    topFile: { name: privateMode ? 'one file' : 'README.md', edits: 49 },
+    projects: [
+      { name: privateMode ? 'project A' : 'agent-unwrapped', edits: 260 },
+      { name: privateMode ? 'project B' : 'aicmohq', edits: 138 },
+      { name: privateMode ? 'project C' : 'jobclaw', edits: 82 },
+    ],
+    projectCount: 3,
+    subagents: 74,
+    headless: 132,
+    interrupts: 91,
+    rejections: 24,
+    webSearches: 143,
+    activeDays: 45,
+    hourCounts: [8, 5, 2, 1, 0, 0, 0, 2, 9, 25, 42, 55, 48, 39, 45, 51, 48, 42, 38, 49, 62, 74, 51, 23],
+    weekdays: [40, 88, 97, 91, 84, 70, 31],
+    peakHour: 15,
+    busiestDay: { day: peakDay?.date || daily.at(-1)?.date, hours: 6.4 },
+    latestNight: now - 9 * 24 * 60 * 60 * 1000,
+    phrases: { please: 120, thanks: 88, stillBroken: 34, swears: 12, sorry: 41, why: 19 },
+  };
+
   return {
     version: WRAPPED_VERSION,
     demo: true,
@@ -65,42 +110,8 @@ export function demoStory({ now = Date.now(), privateMode = false } = {}) {
     daily,
     monthly,
     highlights: { peakDay, peakMonth, topAgent: { id: 'claude', tokens: claudeTokens }, topModel: { name: 'claude-sonnet-4-20250514' }, cacheShare: 0.72, unpricedModels: [], estimatedModels: [] },
-    claudeExtras: {
-      filesRead: 318,
-      sessions: 141,
-      hours: 86.6,
-      sessionHours: 138.6,
-      parallel: 1.6,
-      peakParallel: 4,
-      peakParallelAt: now - 9 * 24 * 60 * 60 * 1000,
-      streak: { days: 11, end: daily.at(-8)?.date },
-      prompts: 1284,
-      promptWords: 38_420,
-      avgPromptWords: 29.9,
-      medianPromptWords: 18,
-      claudeWords: 214_500,
-      wordsPerPromptWord: 5.58,
-      thinkingBlocks: 927,
-      catchphrase: { text: 'ok ship it', count: 57 },
-      tools: [{ name: 'Edit', count: 930 }, { name: 'Bash', count: 722 }, { name: 'Read', count: 510 }, { name: 'Write', count: 203 }],
-      commands: [{ name: 'npm', count: 211 }, { name: 'git', count: 164 }, { name: 'node', count: 118 }],
-      linesAdded: 48_210,
-      linesRemoved: 17_904,
-      files: 412,
-      topFile: { name: privateMode ? 'one file' : 'README.md', edits: 49 },
-      projects: [
-        { name: privateMode ? 'project A' : 'agent-unwrapped', edits: 260 },
-        { name: privateMode ? 'project B' : 'aicmohq', edits: 138 },
-        { name: privateMode ? 'project C' : 'jobclaw', edits: 82 },
-      ],
-      projectCount: 3,
-      subagents: 74,
-      headless: 132,
-      interrupts: 91,
-      rejections: 24,
-      webSearches: 143,
-      activeDays: 45,
-      hourCounts: [8, 5, 2, 1, 0, 0, 0, 2, 9, 25, 42, 55, 48, 39, 45, 51, 48, 42, 38, 49, 62, 74, 51, 23],
-    },
+    hourly: buildHourly(claudeExtras),
+    conversation: buildConversationInsights(claudeExtras),
+    claudeExtras,
   };
 }
