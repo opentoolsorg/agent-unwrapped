@@ -2,7 +2,7 @@
 
 Turn your AI coding history into an animated recap. See how you used Claude Code, Codex, OpenCode, and other coding agents, from your busiest days to your most-used models and estimated spend.
 
-[Explore the public leaderboard](https://agent-wrapped.princepal.dev/explore) · [princepal9120 on GitHub](https://github.com/princepal9120)
+[Explore the public leaderboard](https://agent-wrapped.princepal.dev/explore) 
 
 ## Quick start
 
