@@ -3,7 +3,7 @@
 > Local-first Wrapped for AI coding agents (Claude Code, Codex, OpenCode, and more). Agents: read the full skill before generating.
 
 - Skill (canonical): https://agent-wrapped.princepal.dev/skill.md
-- Repo skill: https://github.com/opentoolsorg/agent-unwrapped/blob/main/skill.md
+- Repo skill: https://github.com/princepal9120/agent-unwrapped/blob/main/skill.md
 - Agent skills index: /.well-known/agent-skills/index.json
 
 # agent-unwrapped

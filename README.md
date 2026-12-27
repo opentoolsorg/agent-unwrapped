@@ -2,7 +2,7 @@
 
 Turn your AI coding history into an animated recap. See how you used Claude Code, Codex, OpenCode, and other coding agents, from your busiest days to your most-used models and estimated spend.
 
-[Explore the public leaderboard](https://agent-wrapped.princepal.dev/explore) · [OpenTools on GitHub](https://github.com/opentoolsorg)
+[Explore the public leaderboard](https://agent-wrapped.princepal.dev/explore) · [princepal9120 on GitHub](https://github.com/princepal9120)
 
 ## Quick start
 
@@ -54,7 +54,7 @@ npx agent-unwrapped --leave-leaderboard
 Give your coding agent this prompt:
 
 ```text
-Make my agent-unwrapped recap. Read https://github.com/opentoolsorg/agent-unwrapped/blob/HEAD/skill.md and follow its instructions.
+Make my agent-unwrapped recap. Read https://github.com/princepal9120/agent-unwrapped/blob/HEAD/skill.md and follow its instructions.
 ```
 
 The repository also provides [`llms.txt`](./llms.txt).

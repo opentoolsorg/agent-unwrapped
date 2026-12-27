@@ -10,7 +10,7 @@ export function mirrorSkillMarkdown(raw, siteUrl) {
   const canonical = `${site}/skill.md`
 
   let content = raw.replace(
-    /https:\/\/github\.com\/opentoolsorg\/agent-unwrapped\/skill\.md/g,
+    /https:\/\/github\.com\/princepal9120\/agent-unwrapped\/skill\.md/g,
     canonical,
   )
 

@@ -72,8 +72,8 @@ function DocsIndexPage() {
 
       <p>
         Until the site route ships, the same instructions live in the repo:{' '}
-        <a href="https://github.com/opentoolsorg/agent-unwrapped/blob/main/skill.md">
-          github.com/opentoolsorg/agent-unwrapped/blob/main/skill.md
+        <a href="https://github.com/princepal9120/agent-unwrapped/blob/main/skill.md">
+          github.com/princepal9120/agent-unwrapped/blob/main/skill.md
         </a>
         .
       </p>
