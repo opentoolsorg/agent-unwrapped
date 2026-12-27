@@ -15,7 +15,7 @@ test('mirrorSkillMarkdown adds canonical site URL', () => {
   assert.match(out, /\*\*Canonical instructions:\*\* https:\/\/agent-wrapped\.princepal\.dev\/skill\.md/)
   assert.doesNotMatch(
     out,
-    /https:\/\/github\.com\/opentoolsorg\/agent-unwrapped\/skill\.md/,
+    /https:\/\/github\.com\/princepal9120\/agent-unwrapped\/skill\.md/,
   )
 })
 

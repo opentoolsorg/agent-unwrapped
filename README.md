@@ -54,7 +54,7 @@ npx agent-unwrapped --leave-leaderboard
 Give your coding agent this prompt:
 
 ```text
-Make my agent-unwrapped recap. Read https://github.com/opentoolsorg/agent-unwrapped/blob/HEAD/skill.md and follow its instructions.
+Make my agent-unwrapped recap. Read https://github.com/princepal9120/agent-unwrapped/blob/HEAD/skill.md and follow its instructions.
 ```
 
 The repository also provides [`llms.txt`](./llms.txt).
