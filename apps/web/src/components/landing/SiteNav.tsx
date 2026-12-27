@@ -1,4 +1,4 @@
-const GITHUB_URL = 'https://github.com/opentoolsorg/agent-unwrapped';
+const GITHUB_URL = 'https://github.com/princepal9120/agent-unwrapped';
 
 export function SiteNav() {
   return (

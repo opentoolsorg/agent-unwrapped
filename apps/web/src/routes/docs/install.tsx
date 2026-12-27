@@ -127,7 +127,7 @@ function InstallDocsPage() {
       <h3>Agent-assisted install</h3>
       <p>
         Coding agents should read{' '}
-        <a href="https://github.com/opentoolsorg/agent-unwrapped/blob/main/skill.md">skill.md</a>{' '}
+        <a href="https://github.com/princepal9120/agent-unwrapped/blob/main/skill.md">skill.md</a>{' '}
         and follow the privacy contract: ask whether names should be hidden, prefer{' '}
         <code>--demo</code> for previews, and never upload raw logs.
       </p>
@@ -135,7 +135,7 @@ function InstallDocsPage() {
 
       <h3>Develop from source</h3>
       <p>Contributors work inside the Agent Wrapped monorepo:</p>
-      <CopyBlock command={`git clone https://github.com/opentoolsorg/agent-unwrapped.git
+      <CopyBlock command={`git clone https://github.com/princepal9120/agent-unwrapped.git
 cd agent-unwrapped
 npm ci
 npm test

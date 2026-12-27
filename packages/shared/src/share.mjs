@@ -2,7 +2,7 @@
 
 export const TWITTER_MAX_TEXT = 280;
 
-const REPO_URL = 'https://github.com/opentoolsorg/agent-unwrapped';
+const REPO_URL = 'https://github.com/princepal9120/agent-unwrapped';
 const NPX_LINE = 'npx agent-unwrapped';
 
 /**

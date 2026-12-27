@@ -21,7 +21,7 @@ function initEndingUi(){
  const captions=meta.captions||{};
  const defaultKey=meta.defaultCaption||'twitter';
  const initial=captions[defaultKey]||captions.default||caption(story);
- const url=meta.shareUrl||'https://github.com/opentoolsorg/agent-unwrapped';
+ const url=meta.shareUrl||'https://github.com/princepal9120/agent-unwrapped';
  const getText=()=>{const area=$('#share-sheet [data-caption]');return(area&&area.value)||initial};
  const backdrop=$('#sheet-backdrop');
  const shareSheet=$('#share-sheet');

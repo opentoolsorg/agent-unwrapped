@@ -6,11 +6,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/opentoolsorg/agent-unwrapped.git"
+    "url": "git+https://github.com/princepal9120/agent-unwrapped.git"
   },
-  "homepage": "https://github.com/opentoolsorg/agent-unwrapped#readme",
+  "homepage": "https://github.com/princepal9120/agent-unwrapped#readme",
   "bugs": {
-    "url": "https://github.com/opentoolsorg/agent-unwrapped/issues"
+    "url": "https://github.com/princepal9120/agent-unwrapped/issues"
   },
   "workspaces": [
     "packages/*",
